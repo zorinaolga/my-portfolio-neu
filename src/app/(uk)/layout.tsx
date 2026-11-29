@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { fontVariables } from "./fonts";
-import "./globals.css";
+import { content } from "../content";
+import { fontVariables } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Olha Zorina",
-  description:
-    "Створюю сайти та візуальний контент для вашого бізнесу в єдиному стилі.",
+  description: content.uk.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

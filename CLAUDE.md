@@ -21,7 +21,7 @@
 
 - **Кольори:** `canvas` (фон), `surface` (картки, поля), `line` (лінії й рамки карток), `primary` (імʼя, ключові заголовки), `accent` (лише заливки й лінії, не текст: контраст 3,01), `ink` (текст), `ink-muted` (приглушений текст, межі полів), `danger` (помилка). Класи: `bg-canvas`, `text-ink`, `border-line` тощо. На акцентній заливці текст `ink`, не `canvas`.
 - **Шрифти:** `font-sans` (Manrope, весь текст) і `font-display` (Aboreto, лише імʼя). Підключені в `src/app/fonts.ts`.
-- **Текст:** `text-caption` (16), `text-body` (20), `text-lead` (24), `text-heading` (32), `text-display` (64). Висота рядка, трекінг і жирність задані парами в `@theme`. Додатково: `tracking-label` (напівжирні підписи), `tracking-caps` (великі літери).
+- **Текст:** `text-caption` (16), `text-body` (20), `text-lead` (24), `text-heading` (32), `text-display` (64), `text-hero` (40–160, лише імʼя на першому екрані; запропоновано, не з макета). Висота рядка, трекінг і жирність задані парами в `@theme`. Додатково: `tracking-label` (напівжирні підписи), `tracking-caps` (великі літери).
 - **Радіуси:** `rounded-control`, `rounded-card` (зараз обидва 0: кути прямі).
 - **Пропорції:** `aspect-hero`, `aspect-logo`, `aspect-cover`, `aspect-portrait`.
 - **Відступи:** тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8: `p-2`, `gap-4`).

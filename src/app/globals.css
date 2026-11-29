@@ -44,6 +44,11 @@
   --text-display--line-height: 1.2;
   --text-display--letter-spacing: 0em;
   --text-display--font-weight: 400;
+  /* Велике імʼя на першому екрані; росте разом із шириною вікна (запропоновано) */
+  --text-hero: clamp(2.5rem, 11vw, 10rem);
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: 0em;
+  --text-hero--font-weight: 400;
 
   /* Трекінг для окремих випадків: tracking-label, tracking-caps */
   --tracking-*: initial;
@@ -64,6 +69,8 @@
   /* Розкладка. Лише для сторінок, не для компонентів. */
   --container-page: 1240px; /* max-w-page: ширина контенту. Лише для сторінок, не для компонентів */
   --spacing-page: 100px; /* px-page: бічні поля сторінки. Лише для сторінок, не для компонентів */
+  /* Без цього рядка max-w-page бере --spacing-page (100px), а не ширину контенту. */
+  --max-width-page: var(--container-page);
   --spacing-section: 40px; /* py-section, gap-section: між великими секціями. Лише для сторінок, не для компонентів */
 }
 

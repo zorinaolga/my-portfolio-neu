@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Logo } from "@/components/Logo/Logo";
 import {
   Navigation,
   type NavigationItem,
@@ -25,7 +26,8 @@ export function SiteHeader({ items }: { items: NavigationItem[] }) {
         scrolled ? "border-line bg-canvas" : "border-transparent"
       }`}
     >
-      <div className="mx-auto max-w-page">
+      <div className="mx-auto flex max-w-page items-center justify-between gap-4">
+        <Logo />
         <Navigation items={items} />
       </div>
     </header>

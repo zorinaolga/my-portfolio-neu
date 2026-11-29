@@ -35,6 +35,7 @@
 - **WorkCard** (`src/components/WorkCard/WorkCard.tsx`): картка роботи: `cover` (імпорт з `src/assets`), `title`, `description`, `href`; уся картка є посиланням, стани default, hover, focus. Докладно: Storybook → Components/WorkCard → Docs.
 - **Navigation** (`src/components/Navigation/Navigation.tsx`): меню сайту: `activeHref` (активний пункт, `aria-current="page"`), `items`, `menuLabel`, `ariaLabel`; стани пункту default, hover, focus, активний; на вузькому екрані (нижче `md`) згортається в кнопку, меню відкривається поверх контенту й закривається клавішею Escape. Докладно: Storybook → Components/Navigation → Docs.
 - **Logo** (`src/components/Logo/Logo.tsx`): логотип-посилання на головну: `href` (за замовчуванням `/`), `label` (назва для скрінрідера); картинка в `src/assets/logo.svg`, один розмір, лише для світлого фону. Докладно: Storybook → Components/Logo → Docs.
+- **Language** (`src/components/Language/Language.tsx`): перемикач мови (UA, EN, DE): кнопка з поточною мовою та вертикальний випадний список; `value`, `onChange`, `ariaLabel`; закривається після вибору, клавішею Escape та клацанням поза ним; тексти сторінки сам не перекладає, у шапку ще не доданий. Докладно: Storybook → Components/Language → Docs.
 
 ## Правила
 

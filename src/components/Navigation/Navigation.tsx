@@ -41,7 +41,7 @@ const itemActive = "text-primary";
  * focus. Невидима копія тримає місце під більший текст, тому сусіди не
  * зсуваються.
  */
-function HoverLabel({
+export function HoverLabel({
   children,
   active = false,
 }: {

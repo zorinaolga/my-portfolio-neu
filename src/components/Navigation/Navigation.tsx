@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { Button } from "@/components/Button/Button";
 
 export interface NavigationItem {
   /** Напис пункту. */
@@ -28,12 +27,40 @@ export interface NavigationProps {
   ariaLabel?: string;
 }
 
-const itemBase =
-  "block border-b-2 px-4 py-3 font-sans text-caption rounded-control " +
-  "hover:bg-line outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
+const interactive =
+  "group font-sans text-caption rounded-control " +
+  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
-const itemDefault = "border-transparent text-ink";
-const itemActive = "border-accent text-primary";
+const itemBase = `${interactive} block px-4 py-3`;
+const itemDefault = "text-ink";
+const itemActive = "text-primary";
+// Активний пункт одразу більший і жирніший, щоб не покладатися лише на колір.
+
+/**
+ * Напис, що на hover стає більшим і жирнішим; підкреслений на hover і
+ * focus. Невидима копія тримає місце під більший текст, тому сусіди не
+ * зсуваються.
+ */
+function HoverLabel({
+  children,
+  active = false,
+}: {
+  children: string;
+  active?: boolean;
+}) {
+  return (
+    <span className="grid items-center justify-items-center whitespace-nowrap">
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead">
+        {children}
+      </span>
+      <span
+        className={`col-start-1 row-start-1 group-hover:text-lead group-hover:underline group-focus-visible:underline ${active ? "text-lead" : ""}`}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
 
 /**
  * Меню сайту. На широкому екрані пункти стоять у ряд, на вузькому
@@ -66,14 +93,16 @@ export function Navigation({
   return (
     <nav ref={navRef} aria-label={ariaLabel} className="relative flex justify-end">
       <div className="md:hidden">
-        <Button
-          variant="secondary"
+        {/* Не Button: її hover має заливку, якої в меню немає. */}
+        <button
+          type="button"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
+          className={`${interactive} border-2 border-ink-muted px-4 py-3 text-ink`}
         >
-          {menuLabel}
-        </Button>
+          <HoverLabel>{menuLabel}</HoverLabel>
+        </button>
       </div>
       <ul
         id={listId}
@@ -82,7 +111,7 @@ export function Navigation({
           "flex-col gap-2 md:flex md:flex-row",
           // Панель на вузькому екрані: absolute, тому не зсуває сторінку.
           "max-md:absolute max-md:top-full max-md:right-0 max-md:z-10 max-md:mt-2",
-          "max-md:w-max max-md:rounded-card max-md:border max-md:border-line",
+          "max-md:w-max max-md:rounded-card max-md:border max-md:border-ink-muted",
           "max-md:bg-surface max-md:p-2",
         ].join(" ")}
       >
@@ -96,7 +125,7 @@ export function Navigation({
                 onClick={() => setOpen(false)}
                 className={`${itemBase} ${active ? itemActive : itemDefault}`}
               >
-                {item.label}
+                <HoverLabel active={active}>{item.label}</HoverLabel>
               </Link>
             </li>
           );

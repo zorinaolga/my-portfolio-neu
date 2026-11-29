@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Language } from "@/components/Language/Language";
 import { Navigation, defaultNavigationItems } from "./Navigation";
 
 const description = `
@@ -12,6 +13,7 @@ const description = `
 | \`activeHref\` | \`href\` пункту поточної сторінки | немає активного |
 | \`menuLabel\` | напис кнопки на вузькому екрані | «Меню» |
 | \`ariaLabel\` | назва меню для скрінрідера | «Головне меню» |
+| \`extra\` | налаштування сайту, наприклад \`<Language />\` | немає |
 
 ## Варіанти
 
@@ -19,6 +21,8 @@ const description = `
 
 - **Широкий екран:** пункти в ряд, кнопки меню немає.
 - **Вузький екран:** є лише кнопка меню з рамкою \`ink-muted\`. Меню відкривається поверх контенту й не зсуває сторінку. Закривається клавішею Escape (фокус повертається на кнопку), повторним натисканням кнопки або вибором пункту.
+
+Те, що передано в \`extra\`, на широкому екрані стоїть у ряду після пунктів, а на вузькому внизу відкритого меню під роздільником \`line\`.
 
 ## Стани пункту
 
@@ -29,13 +33,13 @@ const description = `
 
 ## Токени
 
-Кольори: \`ink\`, \`ink-muted\`, \`primary\`, \`surface\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-caption\`, на hover і в активного пункту \`text-lead\`, шрифт \`font-sans\`. Відступи: пункт \`px-4 py-3\`, між пунктами \`gap-2\`, панель \`p-2\` і \`mt-2\`.
+Кольори: \`ink\`, \`ink-muted\`, \`line\`, \`primary\`, \`surface\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-caption\`, на hover і в активного пункту \`text-lead\`, шрифт \`font-sans\`. Відступи: пункт \`px-4 py-3\`, між пунктами \`gap-2\`, панель \`p-2\` і \`mt-2\`.
 
 ## Коли використовувати
 
 - Один раз на сторінці, у шапці, праворуч.
 - Не для посилань у тексті чи підвалі (Impressum, Datenschutz).
-- Перемикачі мови та теми в компонент не входять.
+- Перемикачі мови та теми в компонент не вбудовані: їх передають через \`extra\`.
 
 ## Як брати в код
 
@@ -71,8 +75,17 @@ const meta = {
     items: { control: false },
     menuLabel: { control: "text" },
     ariaLabel: { control: "text" },
+    extra: {
+      name: "Перемикач мови",
+      control: { type: "boolean" },
+    },
   },
+  // У Controls це перемикач так/ні, а компонент отримує готовий елемент.
+  render: ({ extra, ...args }) => (
+    <Navigation {...args} extra={extra ? <Language /> : undefined} />
+  ),
   args: {
+    extra: true,
     activeHref: "/design",
     menuLabel: "Меню",
     ariaLabel: "Головне меню",

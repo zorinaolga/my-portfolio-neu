@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { Language, type LanguageCode } from "@/components/Language/Language";
 import { Logo } from "@/components/Logo/Logo";
 import {
   Navigation,
@@ -19,6 +20,8 @@ export function SiteHeader({ items }: { items: NavigationItem[] }) {
     () => window.scrollY > 0,
     () => false,
   );
+  // Перекладів ще немає: вибір змінює лише напис на перемикачі.
+  const [language, setLanguage] = useState<LanguageCode>("uk");
 
   return (
     <header
@@ -28,7 +31,10 @@ export function SiteHeader({ items }: { items: NavigationItem[] }) {
     >
       <div className="mx-auto flex max-w-page items-center justify-between gap-4">
         <Logo />
-        <Navigation items={items} />
+        <Navigation
+          items={items}
+          extra={<Language value={language} onChange={setLanguage} />}
+        />
       </div>
     </header>
   );

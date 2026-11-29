@@ -39,8 +39,8 @@ export default function Home() {
       <SiteHeader items={navigationItems} />
 
       <main>
-        {/* На горизонтальних екранах не нижче 16:10, щоб імʼя не лягало на предмети. */}
-        <section className="relative min-h-svh w-full landscape:aspect-16/10">
+        {/* Не нижче 16:10 (горизонтально) і 4:5 (вертикально), щоб тексти не лягали на предмети. */}
+        <section className="relative min-h-svh w-full landscape:aspect-16/10 portrait:aspect-portrait">
           <picture>
             <source
               media="(orientation: landscape)"

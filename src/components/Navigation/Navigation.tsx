@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 export interface NavigationItem {
   /** Напис пункту. */
@@ -25,6 +25,11 @@ export interface NavigationProps {
   menuLabel?: string;
   /** Назва меню для скрінрідера. */
   ariaLabel?: string;
+  /**
+   * Налаштування сайту (наприклад, перемикач мови): на широкому екрані після
+   * пунктів, на вузькому внизу відкритого меню під роздільником.
+   */
+  extra?: ReactNode;
 }
 
 const interactive =
@@ -71,6 +76,7 @@ export function Navigation({
   activeHref,
   menuLabel = "Меню",
   ariaLabel = "Головне меню",
+  extra,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
@@ -104,33 +110,41 @@ export function Navigation({
           <HoverLabel>{menuLabel}</HoverLabel>
         </button>
       </div>
-      <ul
+      <div
         id={listId}
         className={[
           open ? "flex" : "hidden",
-          "flex-col gap-2 md:flex md:flex-row",
+          "flex-col gap-2 md:flex md:flex-row md:items-center",
           // Панель на вузькому екрані: absolute, тому не зсуває сторінку.
           "max-md:absolute max-md:top-full max-md:right-0 max-md:z-10 max-md:mt-2",
           "max-md:w-max max-md:rounded-card max-md:border max-md:border-ink-muted",
           "max-md:bg-surface max-md:p-2",
         ].join(" ")}
       >
-        {items.map((item) => {
-          const active = item.href === activeHref;
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={`${itemBase} ${active ? itemActive : itemDefault}`}
-              >
-                <HoverLabel active={active}>{item.label}</HoverLabel>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+        <ul className="flex flex-col gap-2 md:flex-row">
+          {items.map((item) => {
+            const active = item.href === activeHref;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`${itemBase} ${active ? itemActive : itemDefault}`}
+                >
+                  <HoverLabel active={active}>{item.label}</HoverLabel>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        {/* Налаштування: у ряду після пунктів, на телефоні під роздільником. */}
+        {extra && (
+          <div className="max-md:border-t max-md:border-line max-md:pt-2">
+            {extra}
+          </div>
+        )}
+      </div>
     </nav>
   );
 }

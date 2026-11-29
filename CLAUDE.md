@@ -24,9 +24,10 @@
 - **Текст:** `text-caption` (16), `text-body` (20), `text-lead` (24), `text-heading` (32), `text-display` (64), `text-hero` (40–160, лише імʼя на першому екрані; запропоновано, не з макета). Висота рядка, трекінг і жирність задані парами в `@theme`. Додатково: `tracking-label` (напівжирні підписи), `tracking-caps` (великі літери).
 - **Радіуси:** `rounded-control`, `rounded-card` (зараз обидва 0: кути прямі).
 - **Пропорції:** `aspect-hero`, `aspect-logo`, `aspect-cover`, `aspect-portrait`.
+- **Рух:** `animate-ribbon` (повільний рух стрічки з текстом по колу, 40 с).
 - **Відступи:** тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8: `p-2`, `gap-4`).
 - **Розкладка (лише для сторінок, не для компонентів):** `max-w-page` (1240), `px-page` (100), `py-section` / `gap-section` (40).
-- **Запропоновано, не з макета:** `surface`, `ink-muted`, `danger`, радіуси, `aspect-cover`, `aspect-portrait`, `py-section` для інших секцій. Темної теми в токенах поки немає.
+- **Запропоновано, не з макета:** `surface`, `ink-muted`, `danger`, радіуси, `aspect-cover`, `aspect-portrait`, `animate-ribbon`, `py-section` для інших секцій. Темної теми в токенах поки немає.
 
 ## Компоненти
 
@@ -36,6 +37,7 @@
 - **Navigation** (`src/components/Navigation/Navigation.tsx`): меню сайту: `activeHref` (активний пункт, `aria-current="page"`), `items`, `menuLabel`, `ariaLabel`, `extra` (налаштування: після пунктів, на телефоні внизу меню під роздільником); стани пункту default, hover, focus, активний; на вузькому екрані (нижче `md`) згортається в кнопку, меню відкривається поверх контенту й закривається клавішею Escape. Докладно: Storybook → Components/Navigation → Docs.
 - **Logo** (`src/components/Logo/Logo.tsx`): логотип-посилання на головну: `href` (за замовчуванням `/`), `label` (назва для скрінрідера); картинка в `src/assets/logo.svg`, один розмір, лише для світлого фону. Докладно: Storybook → Components/Logo → Docs.
 - **Language** (`src/components/Language/Language.tsx`): перемикач мови (UA, EN, DE): кнопка з поточною мовою та вертикальний випадний список; `value`, `onChange`, `ariaLabel`; закривається після вибору, клавішею Escape та клацанням поза ним; тексти сторінки сам не перекладає; доданий у шапку: UA (`/`), EN (`/en`) і DE (`/de`) перемикають сторінку, тексти в `src/app/content.ts`. Докладно: Storybook → Components/Language → Docs.
+- **Ribbon** (`src/components/Ribbon/Ribbon.tsx`): декоративна стрічка з текстом на всю ширину (текст не клікається): `items` (слова по черзі, між ними крапка), `moving` (рух, за замовчуванням увімкнено; зупиняється при зменшенні руху в системі); заливка `accent`, текст `ink`; текст прихований від скрінрідера; праворуч кнопка паузи (WCAG 2.2.2), назви для скрінрідера `pauseLabel`, `playLabel`; на сторінку ще не додана. Докладно: Storybook → Components/Ribbon → Docs.
 
 ## Правила
 

@@ -93,5 +93,5 @@
 ## Посилання
 
 - План сайту: [План сайту-портфоліо — Olha Zorina (v2).md](<./План сайту-портфоліо — Olha Zorina (v2).md>)
-- Storybook (локально): `npm run storybook` → http://localhost:6006. Опублікованої адреси в проєкті немає.
+- Storybook (локально): `npm run storybook` → http://localhost:6006. Опублікований: https://my-portfolio-neu.vercel.app/storybook (відкритий для всіх; оновлюється разом із сайтом після пушу в `main`).
 - Сторінка токенів: Storybook → Foundations/Tokens (`src/stories/Tokens.mdx`).

@@ -19,7 +19,7 @@ export interface ButtonProps
 }
 
 const base =
-  "inline-flex items-center justify-center font-sans text-ink rounded-control " +
+  "inline-flex items-center justify-center gap-3 border-2 bg-transparent font-sans uppercase rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
 const sizes: Record<ButtonSize, string> = {
@@ -27,20 +27,44 @@ const sizes: Record<ButtonSize, string> = {
   lg: "px-8 py-4 text-body",
 };
 
+// Жирніший текст із трекінгом при наведенні, однаково для всіх варіантів.
+const hoverText = "hover:font-strong hover:tracking-hover";
+
+// Обводка при наведенні товщає всередину (inset-ring), тому кнопка не стрибає.
 const variants: Record<ButtonVariant, { active: string; disabled: string }> = {
   primary: {
-    active: "bg-accent hover:bg-primary hover:text-canvas",
-    disabled: "bg-line text-ink-muted cursor-not-allowed",
+    active: `border-accent text-ink inset-ring-accent hover:inset-ring-2 ${hoverText}`,
+    disabled: "border-line text-ink-muted cursor-not-allowed",
   },
   secondary: {
-    active: "border-2 border-ink-muted bg-transparent hover:bg-line",
-    disabled: "border-2 border-line bg-transparent text-ink-muted cursor-not-allowed",
+    active: `border-ink-muted text-ink inset-ring-ink-muted hover:inset-ring-2 ${hoverText}`,
+    disabled: "border-line text-ink-muted cursor-not-allowed",
   },
   text: {
-    active: "bg-transparent text-primary underline hover:bg-line",
-    disabled: "bg-transparent text-ink-muted underline cursor-not-allowed",
+    active: `border-transparent text-primary ${hoverText}`,
+    disabled: "border-transparent text-ink-muted cursor-not-allowed",
   },
 };
+
+// Фігурна стрілка текстової кнопки: прикраса, скрінрідер її не читає.
+function Arrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 48 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-8 shrink-0"
+    >
+      <path d="M2 12h43" />
+      <path d="M34 4c2 5 6 7 11 8-5 1-9 3-11 8" />
+    </svg>
+  );
+}
 
 /**
  * Кнопка дизайн-системи: три варіанти, два розміри, стани default,
@@ -86,7 +110,18 @@ export function Button({
       onClick={handleClick}
       className={classes}
     >
-      {children}
+      {/* Невидима копія тримає ширину жирного тексту, щоб кнопка не росла. */}
+      {/* У текстової текст притиснутий до стрілки, щоб проміжок не змінювався. */}
+      <span className={`grid ${variant === "text" ? "justify-items-end" : "justify-items-center"}`}>
+        <span
+          aria-hidden="true"
+          className="invisible col-start-1 row-start-1 font-strong tracking-hover"
+        >
+          {children}
+        </span>
+        <span className="col-start-1 row-start-1">{children}</span>
+      </span>
+      {variant === "text" && <Arrow />}
     </button>
   );
 

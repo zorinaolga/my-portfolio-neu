@@ -58,7 +58,7 @@
 - **Пропорції:** `aspect-hero` (27:11), `aspect-hero-min` (16:10, найменша висота першого екрана горизонтально), `aspect-logo` (52:66), `aspect-cover` (4:3, обкладинка), `aspect-portrait` (4:5). З макета лише `hero` і `logo`.
 - **Значки:** `size-icon-sm` (16), `size-icon` (24), `size-icon-lg` (32); витягнутий: `h-icon-sm w-icon-lg`. Не для відступів.
 - **Рух:** `animate-ribbon` (40 с по колу, запропоновано).
-- **Розкладка сторінки:** `max-w-page` (1240), `px-page` (100), `py-section` / `gap-section` (40).
+- **Розкладка сторінки:** `max-w-page` (1240), `px-page` (100), `py-section` / `gap-section` (80).
 
 ## Компоненти
 
@@ -70,7 +70,7 @@
 - **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.
 - **Logo**: посилання на головну: `href`, `label`. Один розмір, лише для світлого фону. Стани: default, focus.
 - **Language**: перемикач UA / EN / DE з випадним списком: `value`, `onChange`, `ariaLabel`. Стани: default, hover, focus, відкритий, вибрана мова. Закривається після вибору, Escape, клацанням або фокусом поза ним. Тексти сам не перекладає; стоїть у шапці.
-- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus. Рух зупиняється при зменшенні руху в системі. На сторінки ще не додана.
+- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus. Рух зупиняється при зменшенні руху в системі. Стоїть на головній перед відгуками.
 
 ## Правила
 

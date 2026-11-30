@@ -35,6 +35,11 @@ export const content = {
       "ШІ-зображення та каруселі",
       "Короткі ШІ-відео",
     ],
+    ribbon: {
+      items: ["UX/UI дизайн", "ШІ-контент"],
+      pauseLabel: "Зупинити стрічку",
+      playLabel: "Запустити стрічку",
+    },
     testimonials: {
       title: "Відгуки",
       note: "Це приклади-заглушки: імена й тексти вигадані. Справжні відгуки зʼявляться пізніше.",
@@ -86,6 +91,11 @@ export const content = {
       "AI-generated images and carousel posts",
       "Short AI-generated videos",
     ],
+    ribbon: {
+      items: ["UX/UI Design", "AI Content"],
+      pauseLabel: "Pause the ribbon",
+      playLabel: "Play the ribbon",
+    },
     testimonials: {
       title: "Testimonials",
       note: "These are placeholders: the names and texts are made up. Real testimonials will follow.",
@@ -137,6 +147,11 @@ export const content = {
       "KI-generierte Bilder und Carousel-Posts",
       "Kurze KI-generierte Videos",
     ],
+    ribbon: {
+      items: ["UX/UI-Design", "KI-Content"],
+      pauseLabel: "Laufband anhalten",
+      playLabel: "Laufband starten",
+    },
     testimonials: {
       title: "Kundenstimmen",
       note: "Dies sind Platzhalter: Namen und Texte sind erfunden. Echte Kundenstimmen folgen später.",

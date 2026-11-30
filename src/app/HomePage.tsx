@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import { Button } from "@/components/Button/Button";
+import { Ribbon } from "@/components/Ribbon/Ribbon";
 import heroTall from "@/assets/hero-tall.webp";
 import heroWide from "@/assets/hero-wide.webp";
 import { content, type Locale } from "./content";
@@ -54,7 +55,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="px-4 py-section md:px-8 lg:px-page">
-          <div className="mx-auto flex max-w-page flex-col gap-8 py-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mx-auto flex max-w-page flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <p className="text-heading lg:w-6/11">
               {text.intro}
             </p>
@@ -65,6 +66,12 @@ export function HomePage({ locale }: { locale: Locale }) {
             </ul>
           </div>
         </section>
+
+        <Ribbon
+          items={text.ribbon.items}
+          pauseLabel={text.ribbon.pauseLabel}
+          playLabel={text.ribbon.playLabel}
+        />
 
         {/* Відгуки поки вигадані: замінити в content.ts і прибрати примітку. */}
         <section

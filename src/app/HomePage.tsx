@@ -26,7 +26,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <main>
         {/* Не нижче 16:10 (горизонтально) і 4:5 (вертикально), щоб тексти не лягали на предмети. */}
-        <section className="relative min-h-svh w-full landscape:aspect-16/10 portrait:aspect-portrait">
+        <section className="relative min-h-svh w-full landscape:aspect-hero-min portrait:aspect-portrait">
           <picture>
             <source
               media="(orientation: landscape)"
@@ -53,7 +53,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="px-4 py-section md:px-8 lg:px-page">
-          <div className="mx-auto flex max-w-page flex-col gap-8 py-8 lg:flex-row lg:items-start lg:justify-between">
+          <div className="mx-auto flex max-w-page flex-col gap-8 py-8 lg:flex-row lg:items-end lg:justify-between">
             <p className="text-heading lg:w-6/11">
               {text.intro}
             </p>

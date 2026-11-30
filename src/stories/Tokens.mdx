@@ -68,6 +68,16 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <div className="bg-accent text-ink text-caption rounded-card p-4">rounded-card</div>
 </div>
 
+## Значки
+
+Розміри лише для значків: `size-icon-sm`, `size-icon`, `size-icon-lg`.
+
+<div className="sb-unstyled font-sans flex items-end gap-6">
+  <div className="bg-accent size-icon-sm"></div>
+  <div className="bg-accent size-icon"></div>
+  <div className="bg-accent size-icon-lg"></div>
+</div>
+
 ## Рух
 
 `animate-ribbon`: повільний зсув по колу для стрічки з текстом.
@@ -80,6 +90,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 <div className="sb-unstyled font-sans flex flex-col gap-6">
   <div className="bg-line text-ink text-caption p-2 w-full aspect-hero">aspect-hero</div>
+  <div className="bg-line text-ink text-caption p-2 w-full aspect-hero-min">aspect-hero-min</div>
   <div className="grid grid-cols-3 gap-6">
     <div className="bg-line text-ink text-caption p-2 w-full aspect-logo">aspect-logo</div>
     <div className="bg-line text-ink text-caption p-2 w-full aspect-cover">aspect-cover</div>

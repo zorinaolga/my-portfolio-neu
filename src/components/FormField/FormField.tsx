@@ -120,7 +120,9 @@ const states = {
   default:
     "border-ink-muted bg-surface text-ink " +
     "hover:border-ink hover:placeholder:text-ink",
-  error: "border-danger bg-surface text-ink",
+  // Обводка при наведенні товщає на 1 px всередину, тому поле не стрибає.
+  error:
+    "border-danger bg-surface text-ink inset-ring-danger hover:inset-ring-1",
   disabled:
     "border-ink-muted bg-transparent text-ink-muted cursor-not-allowed",
 };
@@ -263,7 +265,7 @@ export function FormField({
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className="h-4 w-4"
+              className="size-icon-sm"
             >
               <circle cx="8" cy="8" r="7" />
               <path d="M8 4v5M8 11v1.5" />

@@ -11,7 +11,7 @@
   --color-canvas: #fffaf5; /* фон сторінки */
   --color-surface: #ffffff; /* картки й поля (запропоновано) */
   --color-line: #fbd6ce; /* декоративні лінії й рамки карток */
-  --color-primary: #173f36; /* основний: імʼя, ключові заголовки */
+  --color-primary: #173f3b; /* основний: імʼя, ключові заголовки */
   --color-accent: #ed685a; /* акцент: лише заливки й лінії, не текст */
   --color-ink: #222222; /* текст */
   --color-ink-muted: #5f5f5f; /* приглушений текст і межі полів (запропоновано) */
@@ -66,9 +66,15 @@
 
   /* Пропорції картинок */
   --aspect-hero: 27 / 11; /* з макета */
+  --aspect-hero-min: 16 / 10; /* найменша висота першого екрана, горизонтально (запропоновано) */
   --aspect-logo: 52 / 66; /* з макета */
   --aspect-cover: 4 / 3; /* обкладинка роботи (запропоновано) */
   --aspect-portrait: 4 / 5; /* портрет (запропоновано) */
+
+  /* Розміри значків: size-icon-sm, size-icon, size-icon-lg. Лише для значків. */
+  --spacing-icon-sm: 1rem;
+  --spacing-icon: 1.5rem;
+  --spacing-icon-lg: 2rem;
 
   /* Рух рядка з текстом: animate-ribbon (запропоновано) */
   --animate-ribbon: ribbon 40s linear infinite;

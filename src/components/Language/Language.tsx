@@ -21,7 +21,7 @@ export interface LanguageProps {
 }
 
 const itemBase =
-  "group font-sans text-caption rounded-card px-3 py-3 " +
+  "group cursor-pointer font-sans text-caption rounded-card px-3 py-3 " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
 /**

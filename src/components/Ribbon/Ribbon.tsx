@@ -58,9 +58,9 @@ export function Ribbon({
           type="button"
           aria-label={paused ? playLabel : pauseLabel}
           onClick={() => setPaused((isPaused) => !isPaused)}
-          className="mx-2 shrink-0 rounded-control p-3 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-reduce:hidden"
+          className="mx-2 shrink-0 cursor-pointer rounded-control p-3 inset-ring-ink hover:inset-ring-2 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-reduce:hidden"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-6">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-icon">
             <path d={paused ? "M7 5l12 7-12 7z" : "M6 5h4v14H6zM14 5h4v14h-4z"} />
           </svg>
         </button>

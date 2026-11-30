@@ -23,11 +23,12 @@
 - **Шрифти:** `font-sans` (Manrope, весь текст) і `font-display` (Aboreto, лише імʼя). Підключені в `src/app/fonts.ts`.
 - **Текст:** `text-caption` (16), `text-body` (20), `text-lead` (24), `text-heading` (32), `text-display` (64), `text-hero` (40–160, лише імʼя на першому екрані; запропоновано, не з макета). Висота рядка, трекінг і жирність задані парами в `@theme`. Додатково: `tracking-label` (напівжирні підписи), `tracking-caps` (великі літери), `tracking-hover` і `font-strong` (кнопка при наведенні).
 - **Радіуси:** `rounded-control`, `rounded-card` (зараз обидва 0: кути прямі).
-- **Пропорції:** `aspect-hero`, `aspect-logo`, `aspect-cover`, `aspect-portrait`.
+- **Пропорції:** `aspect-hero`, `aspect-hero-min` (16:10, найменша висота першого екрана горизонтально), `aspect-logo`, `aspect-cover`, `aspect-portrait`.
+- **Значки:** `size-icon-sm` (16), `size-icon` (24), `size-icon-lg` (32); для витягнутих `h-icon-sm w-icon-lg`. Лише для значків, не для відступів.
 - **Рух:** `animate-ribbon` (повільний рух стрічки з текстом по колу, 40 с).
 - **Відступи:** тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8: `p-2`, `gap-4`).
 - **Розкладка (лише для сторінок, не для компонентів):** `max-w-page` (1240), `px-page` (100), `py-section` / `gap-section` (40).
-- **Запропоновано, не з макета:** `surface`, `ink-muted`, `danger`, радіуси, `aspect-cover`, `aspect-portrait`, `animate-ribbon`, `py-section` для інших секцій. Темної теми в токенах поки немає.
+- **Запропоновано, не з макета:** `surface`, `ink-muted`, `danger`, радіуси, `aspect-hero-min`, `aspect-cover`, `aspect-portrait`, `animate-ribbon`, `py-section` для інших секцій. Темної теми в токенах поки немає.
 
 ## Компоненти
 
@@ -41,7 +42,8 @@
 
 ## Правила
 
-Заповнимо далі.
+- **Частки в розкладці:** на сторінках (`src/app`) ширину й висоту блоків можна задавати частками (`h-1/2`, `lg:w-6/11`, `lg:min-w-1/3`).
+- **Курсор:** на кнопках `cursor-pointer` тимчасово. Коли зʼявиться курсор-крапка з плану сайту, ці класи прибрати або замінити.
 
 ## Посилання
 

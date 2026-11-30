@@ -33,15 +33,15 @@ const hoverText = "hover:font-strong hover:tracking-hover";
 // Обводка при наведенні товщає всередину (inset-ring), тому кнопка не стрибає.
 const variants: Record<ButtonVariant, { active: string; disabled: string }> = {
   primary: {
-    active: `border-accent text-ink inset-ring-accent hover:inset-ring-2 ${hoverText}`,
+    active: `cursor-pointer border-accent text-ink inset-ring-accent hover:inset-ring-2 ${hoverText}`,
     disabled: "border-line text-ink-muted cursor-not-allowed",
   },
   secondary: {
-    active: `border-ink-muted text-ink inset-ring-ink-muted hover:inset-ring-2 ${hoverText}`,
+    active: `cursor-pointer border-ink-muted text-ink inset-ring-ink-muted hover:inset-ring-2 ${hoverText}`,
     disabled: "border-line text-ink-muted cursor-not-allowed",
   },
   text: {
-    active: `border-transparent text-primary ${hoverText}`,
+    active: `cursor-pointer border-transparent text-primary ${hoverText}`,
     disabled: "border-transparent text-ink-muted cursor-not-allowed",
   },
 };
@@ -58,7 +58,7 @@ function Arrow() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-8 shrink-0"
+      className="h-icon-sm w-icon-lg shrink-0"
     >
       <path d="M2 12h43" />
       <path d="M34 4c2 5 6 7 11 8-5 1-9 3-11 8" />

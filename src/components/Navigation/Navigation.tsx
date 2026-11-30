@@ -105,7 +105,7 @@ export function Navigation({
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
-          className={`${interactive} border-2 border-ink-muted px-4 py-3 text-ink`}
+          className={`${interactive} cursor-pointer border-2 border-ink-muted px-4 py-3 text-ink`}
         >
           <HoverLabel>{menuLabel}</HoverLabel>
         </button>

@@ -35,6 +35,32 @@ export const content = {
       "ШІ-зображення та каруселі",
       "Короткі ШІ-відео",
     ],
+    testimonials: {
+      title: "Відгуки",
+      note: "Це приклади-заглушки: імена й тексти вигадані. Справжні відгуки зʼявляться пізніше.",
+      items: [
+        {
+          name: "Марина Приклад",
+          role: "власниця квіткової майстерні",
+          quote:
+            "Тепер клієнти з першого екрана розуміють, що ми пропонуємо. Сайт виглядає спокійно й цілісно.",
+        },
+        {
+          name: "Андрій Зразок",
+          role: "приватний репетитор",
+          quote:
+            "Мені допомогли впорядкувати послуги й пояснити їх простими словами. Запити стали набагато конкретнішими.",
+        },
+        {
+          name: "Софія Тестова",
+          role: "координаторка громадської організації",
+          quote:
+            "Зображення та каруселі нарешті в одному стилі із сайтом. Працювати було легко й зрозуміло.",
+        },
+      ],
+      button: "Написати мені",
+      buttonReason: "Звʼязок через сайт ще готується.",
+    },
   },
   en: {
     description:
@@ -60,6 +86,32 @@ export const content = {
       "AI-generated images and carousel posts",
       "Short AI-generated videos",
     ],
+    testimonials: {
+      title: "Testimonials",
+      note: "These are placeholders: the names and texts are made up. Real testimonials will follow.",
+      items: [
+        {
+          name: "Maryna Example",
+          role: "flower studio owner",
+          quote:
+            "Clients now understand what we offer from the very first screen. The site looks calm and consistent.",
+        },
+        {
+          name: "Andrii Sample",
+          role: "private tutor",
+          quote:
+            "I got help organising my services and explaining them in plain words. Enquiries are much clearer now.",
+        },
+        {
+          name: "Sofiia Test",
+          role: "non-profit coordinator",
+          quote:
+            "Our images and carousel posts finally match the website. Working together was easy and clear.",
+        },
+      ],
+      button: "Write to me",
+      buttonReason: "Contact through the site is not ready yet.",
+    },
   },
   de: {
     description:
@@ -85,5 +137,31 @@ export const content = {
       "KI-generierte Bilder und Carousel-Posts",
       "Kurze KI-generierte Videos",
     ],
+    testimonials: {
+      title: "Kundenstimmen",
+      note: "Dies sind Platzhalter: Namen und Texte sind erfunden. Echte Kundenstimmen folgen später.",
+      items: [
+        {
+          name: "Maryna Beispiel",
+          role: "Inhaberin eines Blumenateliers",
+          quote:
+            "Unsere Kundschaft versteht jetzt auf den ersten Blick, was wir anbieten. Die Website wirkt ruhig und stimmig.",
+        },
+        {
+          name: "Andrii Muster",
+          role: "privater Nachhilfelehrer",
+          quote:
+            "Ich bekam Hilfe, meine Leistungen zu ordnen und einfach zu erklären. Die Anfragen sind jetzt viel klarer.",
+        },
+        {
+          name: "Sofiia Test",
+          role: "Koordinatorin eines Vereins",
+          quote:
+            "Bilder und Carousel-Posts passen endlich zur Website. Die Zusammenarbeit war unkompliziert und klar.",
+        },
+      ],
+      button: "Schreiben Sie mir",
+      buttonReason: "Die Kontaktaufnahme über die Website ist noch in Arbeit.",
+    },
   },
 } as const;

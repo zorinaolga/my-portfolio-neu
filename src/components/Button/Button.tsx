@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, type ComponentPropsWithoutRef, type MouseEvent } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "text";
@@ -16,6 +18,8 @@ export interface ButtonProps
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою; зв'язується через `aria-describedby`. */
   disabledReason?: string;
+  /** Вирівнювання вимкненої кнопки та її пояснення: ліворуч або по центру. */
+  align?: "start" | "center";
 }
 
 const base =
@@ -75,6 +79,7 @@ export function Button({
   size = "md",
   disabled = false,
   disabledReason,
+  align = "start",
   className,
   onClick,
   children,
@@ -128,7 +133,9 @@ export function Button({
   if (!hasReason) return button;
 
   return (
-    <div className="inline-flex flex-col items-start gap-2">
+    <div
+      className={`inline-flex flex-col gap-2 ${align === "center" ? "items-center text-center" : "items-start"}`}
+    >
       {button}
       <p id={reasonId} className="font-sans text-caption text-ink-muted">
         {disabledReason}

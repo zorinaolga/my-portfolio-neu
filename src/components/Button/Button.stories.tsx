@@ -12,6 +12,7 @@ const description = `
 | \`size\` | \`md\`, \`lg\` | \`md\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під вимкненою кнопкою | немає |
+| \`align\` | \`start\`, \`center\`: вирівнювання вимкненої кнопки з поясненням | \`start\` |
 
 Решта атрибутів \`<button>\` (\`onClick\`, \`type\`, \`aria-*\`) передаються далі.
 
@@ -67,12 +68,14 @@ const meta = {
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    align: { control: "select", options: ["start", "center"] },
   },
   args: {
     children: "Написати мені",
     variant: "primary",
     size: "md",
     disabled: false,
+    align: "start",
     disabledReason: "Заповніть форму, щоб надіслати повідомлення.",
   },
 } satisfies Meta<typeof Button>;

@@ -12,6 +12,8 @@ const description = `
 | \`value\` | \`uk\`, \`en\`, \`de\` | \`uk\` |
 | \`onChange\` | функція, отримує код вибраної мови | немає |
 | \`ariaLabel\` | назва перемикача для скрінрідера | «Мова сайту» |
+| \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`disabledReason\` | текст пояснення під вимкненим перемикачем | немає |
 
 ## Варіанти
 
@@ -28,6 +30,7 @@ const description = `
 - **hover**: напис стає більшим і жирнішим (\`text-lead\`) та підкресленим. Місце під більший текст зарезервоване.
 - **focus** (клавіша Tab): підкреслений напис і контур \`ink\` завтовшки 2 px з відступом.
 - **поточна мова в списку**: текст \`primary\`, більший і жирніший (\`text-lead\`). Має \`aria-current="true"\`; її вибір лише закриває список.
+- **disabled**: текст \`ink-muted\`, курсор «заборонено», hover вимкнено, список не відкривається. Кнопка має \`aria-disabled\` і лишається у фокусі; пояснення (\`disabledReason\`) стоїть під нею.
 
 Скрінрідер читає скорочення й повну назву мови.
 
@@ -72,10 +75,14 @@ const meta = {
     },
     onChange: { control: false },
     ariaLabel: { control: "text" },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
   },
   args: {
     value: "uk",
     ariaLabel: "Мова сайту",
+    disabled: false,
+    disabledReason: "Переклади ще готуються.",
   },
   // Текст під перемикачем показує, що список лягає поверх нього.
   decorators: [

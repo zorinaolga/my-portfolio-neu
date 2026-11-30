@@ -18,11 +18,21 @@ export interface LanguageProps {
   onChange?: (code: LanguageCode) => void;
   /** Назва перемикача для скрінрідера. */
   ariaLabel?: string;
+  /**
+   * Вимкнений перемикач. Це `aria-disabled`: кнопка лишається у фокусі,
+   * але список не відкривається.
+   */
+  disabled?: boolean;
+  /** Пояснення під вимкненим перемикачем; зв'язується через `aria-describedby`. */
+  disabledReason?: string;
 }
 
 const itemBase =
-  "group cursor-pointer font-sans text-caption rounded-card px-3 py-3 " +
+  "font-sans text-caption rounded-card px-3 py-3 " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
+
+// group вмикає hover напису (HoverLabel), тому вимкнена кнопка його не має.
+const itemActiveState = "group cursor-pointer";
 
 /**
  * Перемикач мови сайту: кнопка з поточною мовою, під нею випадний список
@@ -32,8 +42,13 @@ export function Language({
   value = "uk",
   onChange,
   ariaLabel = "Мова сайту",
+  disabled = false,
+  disabledReason,
 }: LanguageProps) {
   const [open, setOpen] = useState(false);
+  const expanded = open && !disabled;
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -69,18 +84,31 @@ export function Language({
         ref={buttonRef}
         type="button"
         aria-label={`${ariaLabel}: ${current.label}, ${current.name}`}
-        aria-expanded={open}
+        aria-expanded={expanded}
         aria-controls={listId}
-        onClick={() => setOpen((isOpen) => !isOpen)}
-        className={`${itemBase} flex items-center gap-2 text-ink`}
+        aria-disabled={disabled || undefined}
+        aria-describedby={hasReason ? reasonId : undefined}
+        onClick={() => {
+          if (!disabled) setOpen((isOpen) => !isOpen);
+        }}
+        className={`${itemBase} flex items-center gap-2 ${
+          disabled
+            ? "cursor-not-allowed text-ink-muted"
+            : `${itemActiveState} text-ink`
+        }`}
       >
         <HoverLabel>{current.label}</HoverLabel>
-        <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+        <span aria-hidden="true">{expanded ? "▴" : "▾"}</span>
       </button>
+      {hasReason && (
+        <p id={reasonId} className="font-sans text-caption text-ink-muted">
+          {disabledReason}
+        </p>
+      )}
       <ul
         id={listId}
         className={[
-          open ? "flex" : "hidden",
+          expanded ? "flex" : "hidden",
           // absolute: список лягає поверх контенту й не зсуває сторінку.
           "absolute top-full right-0 z-10 mt-2 flex-col gap-2 p-2",
           "rounded-card border border-ink-muted bg-surface",
@@ -100,7 +128,7 @@ export function Language({
                   buttonRef.current?.focus();
                   if (!active) onChange?.(language.code);
                 }}
-                className={`${itemBase} block w-full ${active ? "text-primary" : "text-ink"}`}
+                className={`${itemBase} ${itemActiveState} block w-full ${active ? "text-primary" : "text-ink"}`}
               >
                 <HoverLabel active={active}>{language.label}</HoverLabel>
               </button>

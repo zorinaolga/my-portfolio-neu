@@ -66,11 +66,13 @@
 
 - **Button**: варіанти `primary` (обводка `accent`), `secondary` (обводка `ink-muted`), `text` (фігурна стрілка праворуч); розміри `md`, `lg`. Без заливки, великі літери. Стани: default, hover (жирніший текст, товща обводка), focus, disabled (`disabled` + `disabledReason`).
 - **FormField**: поле форми запиту; варіанти `name`, `email`, `interest` (список), `project` (до 1000 символів), `company` (до 250). Стани: default, hover, focus, заповнене, disabled (атрибут `disabled`), помилка (`error` + `errorText`, лише `name`, `email`, `interest`).
-- **WorkCard**: картка-посилання: `cover`, `title`, `description`, `href`. Стани: default, hover, focus.
-- **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.
-- **Logo**: посилання на головну: `href`, `label`. Один розмір, лише для світлого фону. Стани: default, focus.
-- **Language**: перемикач UA / EN / DE з випадним списком: `value`, `onChange`, `ariaLabel`. Стани: default, hover, focus, відкритий, вибрана мова. Закривається після вибору, Escape, клацанням або фокусом поза ним. Тексти сам не перекладає; стоїть у шапці.
-- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus. Рух зупиняється при зменшенні руху в системі. Стоїть на головній перед відгуками.
+- **WorkCard**: картка-посилання: `cover`, `title`, `description`, `href`. Стани: default, hover, focus, disabled.
+- **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`), disabled (усе меню). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.
+- **Logo**: посилання на головну: `href`, `label`. Один розмір, лише для світлого фону. Стани: default, hover (лінія `accent`), focus, disabled.
+- **Language**: перемикач UA / EN / DE з випадним списком: `value`, `onChange`, `ariaLabel`. Стани: default, hover, focus, відкритий, вибрана мова, disabled. Закривається після вибору, Escape, клацанням або фокусом поза ним. Тексти сам не перекладає; стоїть у шапці.
+- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus, disabled (стрічка тоді стоїть). Рух зупиняється при зменшенні руху в системі. Стоїть на головній перед відгуками.
+
+Вимкнений стан у всіх, крім FormField: `disabled` + `disabledReason`.
 
 ## Правила
 
@@ -85,7 +87,7 @@
 - Готові компоненти використовувати замість нових.
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку (крім `project` і `company`: їх захищає ліміт символів).
 - Фокус: `outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink`.
-- Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`, звʼязане `aria-describedby`), не через атрибут `disabled`.
+- Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`, звʼязане `aria-describedby`), не через атрибут `disabled`. Вимкнене посилання так само: `aria-disabled`, `role="link"`, `tabIndex={0}`, без `href`.
 - Картинки лежать у `src/assets` та імпортуються: `import logo from "@/assets/logo.svg"`.
 - Після змін у компонентах оновлювати його історію й документацію в Storybook (одна історія на компонент, стани через Controls). Після змін у `@theme` оновлювати `src/stories/Tokens.mdx`.
 - `cursor-pointer` на кнопках тимчасовий: коли зʼявиться курсор-крапка з плану сайту, прибрати або замінити.

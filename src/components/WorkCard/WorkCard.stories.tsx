@@ -13,6 +13,8 @@ const description = `
 | \`title\` | назва роботи | обовʼязковий |
 | \`description\` | одне речення про роботу | обовʼязковий |
 | \`href\` | адреса сторінки кейсу | обовʼязковий |
+| \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`disabledReason\` | текст пояснення внизу вимкненої картки | немає |
 
 Картка займає всю ширину свого контейнера: ширину задає сітка сторінки.
 
@@ -25,6 +27,7 @@ const description = `
 - **default**: фон \`surface\`, рамка \`line\`.
 - **hover**: рамка стає \`accent\`, назва підкреслюється.
 - **focus** (клавіша Tab): контур \`ink\` завтовшки 2 px з відступом, контраст з фоном \`canvas\` 15,34:1 (вимога 3:1).
+- **disabled**: без заливки, обкладинка напівпрозора, назва \`ink-muted\`, курсор «заборонено», hover вимкнено. Це \`aria-disabled\` без адреси: картка лишається у фокусі, але нікуди не веде. Пояснення (\`disabledReason\`, текст \`ink\`) стоїть під описом.
 
 Обкладинка декоративна (порожній \`alt\`). Скрінрідер називає посилання за назвою роботи, а опис читає як пояснення.
 
@@ -70,12 +73,16 @@ const meta = {
     title: { control: "text" },
     description: { control: "text" },
     href: { control: "text" },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
   },
   args: {
     cover,
     title: "Miorra",
     description: "Навчальний веб-сервіс: UX/UI-дизайн.",
     href: "#",
+    disabled: false,
+    disabledReason: "Кейс ще готується.",
   },
 } satisfies Meta<typeof WorkCard>;
 

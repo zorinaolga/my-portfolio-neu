@@ -30,13 +30,22 @@ export interface NavigationProps {
    * пунктів, на вузькому внизу відкритого меню під роздільником.
    */
   extra?: ReactNode;
+  /**
+   * Вимкнене меню: пункти й кнопка меню мають `aria-disabled`, лишаються у
+   * фокусі, але нікуди не ведуть і нічого не відкривають.
+   */
+  disabled?: boolean;
+  /** Пояснення під вимкненим меню; зв'язується через `aria-describedby`. */
+  disabledReason?: string;
 }
 
 const interactive =
-  "group font-sans text-caption rounded-control " +
+  "font-sans text-caption rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
 const itemBase = `${interactive} block px-4 py-3`;
+// group вмикає hover напису (HoverLabel), тому вимкнені елементи його не мають.
+const itemDisabled = "cursor-not-allowed text-ink-muted";
 const itemDefault = "text-ink";
 const itemActive = "text-primary";
 // Активний пункт одразу більший і жирніший, щоб не покладатися лише на колір.
@@ -77,8 +86,14 @@ export function Navigation({
   menuLabel = "Меню",
   ariaLabel = "Головне меню",
   extra,
+  disabled = false,
+  disabledReason,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
+  const expanded = open && !disabled;
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
+  const describedBy = hasReason ? reasonId : undefined;
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
 
@@ -97,15 +112,27 @@ export function Navigation({
   }, [open]);
 
   return (
-    <nav ref={navRef} aria-label={ariaLabel} className="relative flex justify-end">
+    <nav
+      ref={navRef}
+      aria-label={ariaLabel}
+      className={`relative flex ${hasReason ? "flex-col items-end gap-2" : "justify-end"}`}
+    >
       <div className="md:hidden">
         {/* Не Button: її hover має заливку, якої в меню немає. */}
         <button
           type="button"
-          aria-expanded={open}
+          aria-expanded={expanded}
           aria-controls={listId}
-          onClick={() => setOpen((value) => !value)}
-          className={`${interactive} cursor-pointer border-2 border-ink-muted px-4 py-3 text-ink`}
+          aria-disabled={disabled || undefined}
+          aria-describedby={describedBy}
+          onClick={() => {
+            if (!disabled) setOpen((value) => !value);
+          }}
+          className={`${interactive} border-2 px-4 py-3 ${
+            disabled
+              ? `${itemDisabled} border-line`
+              : "group cursor-pointer border-ink-muted text-ink"
+          }`}
         >
           <HoverLabel>{menuLabel}</HoverLabel>
         </button>
@@ -113,7 +140,7 @@ export function Navigation({
       <div
         id={listId}
         className={[
-          open ? "flex" : "hidden",
+          expanded ? "flex" : "hidden",
           "flex-col gap-2 md:flex md:flex-row md:items-center",
           // Панель на вузькому екрані: absolute, тому не зсуває сторінку.
           "max-md:absolute max-md:top-full max-md:right-0 max-md:z-10 max-md:mt-2",
@@ -124,16 +151,32 @@ export function Navigation({
         <ul className="flex flex-col gap-2 md:flex-row">
           {items.map((item) => {
             const active = item.href === activeHref;
+            const label = (
+              <HoverLabel active={active}>{item.label}</HoverLabel>
+            );
             return (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className={`${itemBase} ${active ? itemActive : itemDefault}`}
-                >
-                  <HoverLabel active={active}>{item.label}</HoverLabel>
-                </Link>
+                {disabled ? (
+                  <a
+                    role="link"
+                    aria-disabled="true"
+                    aria-current={active ? "page" : undefined}
+                    aria-describedby={describedBy}
+                    tabIndex={0}
+                    className={`${itemBase} ${itemDisabled}`}
+                  >
+                    {label}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`${itemBase} group ${active ? itemActive : itemDefault}`}
+                  >
+                    {label}
+                  </Link>
+                )}
               </li>
             );
           })}
@@ -145,6 +188,11 @@ export function Navigation({
           </div>
         )}
       </div>
+      {hasReason && (
+        <p id={reasonId} className="font-sans text-caption text-ink-muted">
+          {disabledReason}
+        </p>
+      )}
     </nav>
   );
 }

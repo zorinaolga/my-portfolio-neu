@@ -10,6 +10,8 @@ const description = `
 | --- | --- | --- |
 | \`href\` | адреса, куди веде логотип | \`/\` |
 | \`label\` | назва посилання для скрінрідера | «Olha Zorina, на головну» |
+| \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`disabledReason\` | текст пояснення під вимкненим логотипом | немає |
 
 ## Варіанти
 
@@ -19,11 +21,12 @@ const description = `
 
 - **default**: знак без рамки й заливки.
 - **focus** (клавіша Tab): контур \`ink\` завтовшки 2 px з відступом.
-- Окремого вигляду на hover немає, змінюється лише курсор.
+- **hover**: під знаком зʼявляється лінія \`accent\`.
+- **disabled**: знак напівпрозорий, курсор «заборонено», лінії на hover немає. Це \`aria-disabled\` без адреси: елемент лишається у фокусі, але нікуди не веде. Пояснення (\`disabledReason\`) стоїть під знаком.
 
 ## Токени
 
-Колір контуру фокусу: \`ink\`. Пропорція: \`aspect-logo\`. Висота: \`h-16\`.
+Контур фокусу: \`ink\`. Лінія на hover: \`accent\`. Пояснення: \`text-caption\`, \`ink-muted\`, \`gap-2\`. Пропорція: \`aspect-logo\`. Висота: \`h-16\`.
 
 ## Коли використовувати
 
@@ -48,10 +51,14 @@ const meta = {
   argTypes: {
     href: { control: "text" },
     label: { control: "text" },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
   },
   args: {
     href: "/",
     label: "Olha Zorina, на головну",
+    disabled: false,
+    disabledReason: "Ви вже на головній.",
   },
 } satisfies Meta<typeof Logo>;
 

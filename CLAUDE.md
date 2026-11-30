@@ -2,12 +2,12 @@
 
 # Olha Zorina — сайт-портфоліо
 
-## Стек
+## Проєкт і стек
 
-- Next.js (App Router), код у `src/app`
-- TypeScript
-- Tailwind CSS
-- Аліас імпортів: `@/*` → `src/*`
+- Портфоліо з головною сторінкою трьома мовами: `/` (UA), `/en`, `/de`; тексти в `src/app/content.ts`.
+- Next.js (App Router, код у `src/app`), React, TypeScript, Tailwind CSS v4, Storybook.
+- Аліас імпортів: `@/*` → `src/*`.
+- Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook`.
 
 ## Робота з Git
 
@@ -15,36 +15,83 @@
 - Нових гілок не створюй, поки користувач прямо не попросить.
 - Пуш у `main` публікує сайт (Vercel), тому перед пушем завжди питай користувача.
 
-## Токени
+## Кольори
 
-Єдине джерело значень — блок `@theme` у `src/app/globals.css`. Стандартні палітра, розміри тексту й радіуси Tailwind скинуто: класи на кшталт `bg-blue-600`, `text-sm`, `text-white` не працюють і не повідомляють про помилку. Hex, rgb і значення в квадратних дужках (`p-[13px]`) у компонентах заборонені.
+Єдине джерело значень дизайн-системи: блок `@theme` у `src/app/globals.css`. Стандартну палітру скинуто. Темної теми немає.
 
-- **Кольори:** `canvas` (фон), `surface` (картки, поля), `line` (лінії й рамки карток), `primary` (імʼя, ключові заголовки), `accent` (лише заливки й лінії, не текст: контраст 3,01), `ink` (текст), `ink-muted` (приглушений текст, межі полів), `danger` (помилка). Класи: `bg-canvas`, `text-ink`, `border-line` тощо. На акцентній заливці текст `ink`, не `canvas`.
-- **Шрифти:** `font-sans` (Manrope, весь текст) і `font-display` (Aboreto, лише імʼя). Підключені в `src/app/fonts.ts`.
-- **Текст:** `text-caption` (16), `text-body` (20), `text-lead` (24), `text-heading` (32), `text-display` (64), `text-hero` (40–160, лише імʼя на першому екрані; запропоновано, не з макета). Висота рядка, трекінг і жирність задані парами в `@theme`. Додатково: `tracking-label` (напівжирні підписи), `tracking-caps` (великі літери), `tracking-hover` і `font-strong` (кнопка при наведенні).
-- **Радіуси:** `rounded-control`, `rounded-card` (зараз обидва 0: кути прямі).
-- **Пропорції:** `aspect-hero`, `aspect-hero-min` (16:10, найменша висота першого екрана горизонтально), `aspect-logo`, `aspect-cover`, `aspect-portrait`.
-- **Значки:** `size-icon-sm` (16), `size-icon` (24), `size-icon-lg` (32); для витягнутих `h-icon-sm w-icon-lg`. Лише для значків, не для відступів.
-- **Рух:** `animate-ribbon` (повільний рух стрічки з текстом по колу, 40 с).
-- **Відступи:** тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8: `p-2`, `gap-4`).
-- **Розкладка (лише для сторінок, не для компонентів):** `max-w-page` (1240), `px-page` (100), `py-section` / `gap-section` (40).
-- **Запропоновано, не з макета:** `surface`, `ink-muted`, `danger`, радіуси, `aspect-hero-min`, `aspect-cover`, `aspect-portrait`, `animate-ribbon`, `py-section` для інших секцій. Темної теми в токенах поки немає.
+| Токен | Для чого | Приклад |
+| --- | --- | --- |
+| `canvas` | фон сторінки | `bg-canvas` |
+| `surface` | картки, поля, випадні меню | `bg-surface` |
+| `line` | декоративні лінії, рамки карток | `border-line` |
+| `primary` | імʼя, ключові заголовки, активний пункт | `text-primary` |
+| `accent` | лише заливки й лінії | `bg-accent`, `border-accent` |
+| `ink` | текст, контур фокусу | `text-ink`, `outline-ink` |
+| `ink-muted` | приглушений текст, межі полів і кнопок | `text-ink-muted`, `border-ink-muted` |
+| `danger` | помилка | `text-danger`, `border-danger` |
+
+- `accent` не використовувати для тексту: контраст 3,01. На `bg-accent` текст `text-ink`, не `text-canvas`.
+- `surface`, `ink-muted`, `danger` запропоновані, не з макета.
+
+## Типографіка
+
+- `font-sans` (Manrope, латиниця й кирилиця): увесь текст.
+- `font-display` (Aboreto, лише латиниця): тільки імʼя.
+- Шрифти підключені в `src/app/fonts.ts`.
+
+| Клас | px | Де |
+| --- | --- | --- |
+| `text-caption` | 16 | підписи, поля, меню, кнопка `md` |
+| `text-body` | 20 | основний текст, кнопка `lg` |
+| `text-lead` | 24 | назва картки, активний пункт меню |
+| `text-heading` | 32 | великий текст секції |
+| `text-display` | 64 | на сайті й у компонентах поки не використовується |
+| `text-hero` | 40–160 | лише імʼя на першому екрані (запропоновано) |
+
+- Висота рядка, трекінг і жирність уже задані в кожному `text-*`.
+- Окремо: `tracking-label` (напівжирні підписи), `tracking-caps` (великі літери), `tracking-hover` і `font-strong` (кнопка при наведенні).
+
+## Відступи, радіуси й пропорції
+
+- **Відступи:** 8, 12, 16, 24, 32 px: `p-2`, `p-3`, `gap-4`, `gap-6`, `px-8`.
+- **Радіуси:** `rounded-control` (кнопки, поля), `rounded-card` (картки, меню). Обидва 0: кути прямі (запропоновано).
+- **Пропорції:** `aspect-hero` (27:11), `aspect-hero-min` (16:10, найменша висота першого екрана горизонтально), `aspect-logo` (52:66), `aspect-cover` (4:3, обкладинка), `aspect-portrait` (4:5). З макета лише `hero` і `logo`.
+- **Значки:** `size-icon-sm` (16), `size-icon` (24), `size-icon-lg` (32); витягнутий: `h-icon-sm w-icon-lg`. Не для відступів.
+- **Рух:** `animate-ribbon` (40 с по колу, запропоновано).
+- **Розкладка сторінки:** `max-w-page` (1240), `px-page` (100), `py-section` / `gap-section` (40).
 
 ## Компоненти
 
-- **Button** (`src/components/Button/Button.tsx`): варіанти `primary` (обводка `accent`), `secondary` (обводка `ink-muted`), `text` (з фігурною стрілкою праворуч); без заливки, текст великими літерами, при наведенні жирніший; розміри `md`, `lg`; `disabled` через `aria-disabled` + `disabledReason` (`aria-describedby`). Докладно: Storybook → Components/Button → Docs.
-- **FormField** (`src/components/FormField/FormField.tsx`): поле форми запиту; варіанти `name`, `email`, `interest` (список), `project` (до 1000 символів), `company` (до 250); `error` + `errorText` лише в `name`, `email`, `interest`; `disabled`. Докладно: Storybook → Components/FormField → Docs.
-- **WorkCard** (`src/components/WorkCard/WorkCard.tsx`): картка роботи: `cover` (імпорт з `src/assets`), `title`, `description`, `href`; уся картка є посиланням, стани default, hover, focus. Докладно: Storybook → Components/WorkCard → Docs.
-- **Navigation** (`src/components/Navigation/Navigation.tsx`): меню сайту: `activeHref` (активний пункт, `aria-current="page"`), `items`, `menuLabel`, `ariaLabel`, `extra` (налаштування: після пунктів, на телефоні внизу меню під роздільником); стани пункту default, hover, focus, активний; на вузькому екрані (нижче `md`) згортається в кнопку, меню відкривається поверх контенту й закривається клавішею Escape. Докладно: Storybook → Components/Navigation → Docs.
-- **Logo** (`src/components/Logo/Logo.tsx`): логотип-посилання на головну: `href` (за замовчуванням `/`), `label` (назва для скрінрідера); картинка в `src/assets/logo.svg`, один розмір, лише для світлого фону. Докладно: Storybook → Components/Logo → Docs.
-- **Language** (`src/components/Language/Language.tsx`): перемикач мови (UA, EN, DE): кнопка з поточною мовою та вертикальний випадний список; `value`, `onChange`, `ariaLabel`; закривається після вибору, клавішею Escape та клацанням поза ним; тексти сторінки сам не перекладає; доданий у шапку: UA (`/`), EN (`/en`) і DE (`/de`) перемикають сторінку, тексти в `src/app/content.ts`. Докладно: Storybook → Components/Language → Docs.
-- **Ribbon** (`src/components/Ribbon/Ribbon.tsx`): декоративна стрічка з текстом на всю ширину (текст не клікається): `items` (слова по черзі, між ними крапка), `moving` (рух, за замовчуванням увімкнено; зупиняється при зменшенні руху в системі); заливка `accent`, текст `ink`; текст прихований від скрінрідера; праворуч кнопка паузи (WCAG 2.2.2), назви для скрінрідера `pauseLabel`, `playLabel`; на сторінку ще не додана. Докладно: Storybook → Components/Ribbon → Docs.
+Лежать у `src/components/<Назва>/`: `<Назва>.tsx` і `<Назва>.stories.tsx`. Параметри й приклади: Storybook → Components/<Назва> → Docs.
+
+- **Button**: варіанти `primary` (обводка `accent`), `secondary` (обводка `ink-muted`), `text` (фігурна стрілка праворуч); розміри `md`, `lg`. Без заливки, великі літери. Стани: default, hover (жирніший текст, товща обводка), focus, disabled (`disabled` + `disabledReason`).
+- **FormField**: поле форми запиту; варіанти `name`, `email`, `interest` (список), `project` (до 1000 символів), `company` (до 250). Стани: default, hover, focus, заповнене, disabled (атрибут `disabled`), помилка (`error` + `errorText`, лише `name`, `email`, `interest`).
+- **WorkCard**: картка-посилання: `cover`, `title`, `description`, `href`. Стани: default, hover, focus.
+- **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.
+- **Logo**: посилання на головну: `href`, `label`. Один розмір, лише для світлого фону. Стани: default, focus.
+- **Language**: перемикач UA / EN / DE з випадним списком: `value`, `onChange`, `ariaLabel`. Стани: default, hover, focus, відкритий, вибрана мова. Закривається після вибору, Escape, клацанням або фокусом поза ним. Тексти сам не перекладає; стоїть у шапці.
+- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus. Рух зупиняється при зменшенні руху в системі. На сторінки ще не додана.
 
 ## Правила
 
-- **Частки в розкладці:** на сторінках (`src/app`) ширину й висоту блоків можна задавати частками (`h-1/2`, `lg:w-6/11`, `lg:min-w-1/3`).
-- **Курсор:** на кнопках `cursor-pointer` тимчасово. Коли зʼявиться курсор-крапка з плану сайту, ці класи прибрати або замінити.
+- Кольори, розміри тексту, радіуси й пропорції тільки з токенів `@theme`.
+- Класів, яких немає в `@theme` (`text-white`, `bg-black`, `bg-blue-600`, `text-sm`, `rounded-lg`), не використовувати: вони мовчки не працюють.
+- Hex і rgb у компонентах не писати.
+- Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
+- Нових кольорів не додавати.
+- Відступи в компонентах тільки з кроків 8, 12, 16, 24, 32 px: числа 2, 3, 4, 6, 8 у класах.
+- Токени розкладки (`max-w-page`, `px-page`, `py-section`, `gap-section`) тільки на сторінках (`src/app`), не в компонентах.
+- На сторінках ширину й висоту блоків можна задавати частками (`h-1/2`, `lg:w-6/11`, `lg:min-w-1/3`).
+- Готові компоненти використовувати замість нових.
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку (крім `project` і `company`: їх захищає ліміт символів).
+- Фокус: `outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink`.
+- Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`, звʼязане `aria-describedby`), не через атрибут `disabled`.
+- Картинки лежать у `src/assets` та імпортуються: `import logo from "@/assets/logo.svg"`.
+- Після змін у компонентах оновлювати його історію й документацію в Storybook (одна історія на компонент, стани через Controls). Після змін у `@theme` оновлювати `src/stories/Tokens.mdx`.
+- `cursor-pointer` на кнопках тимчасовий: коли зʼявиться курсор-крапка з плану сайту, прибрати або замінити.
 
 ## Посилання
 
 - План сайту: [План сайту-портфоліо — Olha Zorina (v2).md](<./План сайту-портфоліо — Olha Zorina (v2).md>)
+- Storybook (локально): `npm run storybook` → http://localhost:6006. Опублікованої адреси в проєкті немає.
+- Сторінка токенів: Storybook → Foundations/Tokens (`src/stories/Tokens.mdx`).

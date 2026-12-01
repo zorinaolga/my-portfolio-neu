@@ -48,6 +48,7 @@ export const content = {
         "До цього я працювала в торгівлі та B2B-продажах. Цей досвід допомагає мені розуміти потреби бізнесу, очікування клієнтів і те, що впливає на їхній вибір.",
         "Сьогодні я створюю сайти та візуальний контент, які допомагають бізнесу зрозуміло й привабливо представляти свою пропозицію онлайн.",
       ],
+      button: "Обговорити проєкт",
       whyTitle: "Чому варто працювати зі мною",
       reasons: [
         {
@@ -128,6 +129,7 @@ export const content = {
         "Before that, I worked in commerce and B2B sales. This experience helps me understand what businesses need, what their customers expect, and what influences their decisions.",
         "Today, I create websites and visual content that help businesses present their offering clearly and attractively online.",
       ],
+      button: "Discuss your project",
       whyTitle: "Why work with me",
       reasons: [
         {
@@ -208,6 +210,7 @@ export const content = {
         "Zuvor war ich im Handel und im B2B-Vertrieb tätig. Diese Erfahrung hilft mir, die Bedürfnisse von Unternehmen, die Erwartungen ihrer Kundinnen und Kunden und die Faktoren hinter deren Entscheidungen zu verstehen.",
         "Heute erstelle ich Websites und visuelle Inhalte, mit denen Unternehmen ihr Angebot online verständlich und ansprechend präsentieren können.",
       ],
+      button: "Projekt besprechen",
       whyTitle: "Warum Sie mit mir arbeiten sollten",
       reasons: [
         {

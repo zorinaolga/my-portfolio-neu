@@ -119,6 +119,12 @@ export function HomePage({ locale }: { locale: Locale }) {
                 ))}
               </ul>
             </div>
+            {/* Веде до блоку контактів; запрацює, коли той зʼявиться. */}
+            <div className="self-center">
+              <Button href="#contacts" size="lg">
+                {text.about.button}
+              </Button>
+            </div>
           </div>
         </section>
 

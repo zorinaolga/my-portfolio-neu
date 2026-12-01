@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type ComponentPropsWithoutRef, type MouseEvent } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "text";
@@ -18,6 +19,8 @@ export interface ButtonProps
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою; зв'язується через `aria-describedby`. */
   disabledReason?: string;
+  /** Адреса. З нею кнопка стає посиланням (`<a>`) з тим самим виглядом. */
+  href?: string;
   /** Вирівнювання вимкненої кнопки та її пояснення: ліворуч або по центру. */
   align?: "start" | "center";
 }
@@ -79,6 +82,7 @@ export function Button({
   size = "md",
   disabled = false,
   disabledReason,
+  href,
   align = "start",
   className,
   onClick,
@@ -88,6 +92,8 @@ export function Button({
 }: ButtonProps) {
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
+
+  const describedBy = hasReason ? reasonId : rest["aria-describedby"];
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (disabled) {
@@ -106,15 +112,8 @@ export function Button({
     .filter(Boolean)
     .join(" ");
 
-  const button = (
-    <button
-      {...rest}
-      type={type}
-      aria-disabled={disabled || undefined}
-      aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
-      onClick={handleClick}
-      className={classes}
-    >
+  const content = (
+    <>
       {/* Невидима копія тримає ширину жирного тексту, щоб кнопка не росла. */}
       {/* У текстової текст притиснутий до стрілки, щоб проміжок не змінювався. */}
       <span className={`grid ${variant === "text" ? "justify-items-end" : "justify-items-center"}`}>
@@ -127,8 +126,52 @@ export function Button({
         <span className="col-start-1 row-start-1">{children}</span>
       </span>
       {variant === "text" && <Arrow />}
-    </button>
+    </>
   );
+
+  // Атрибути посилання; `type` йому не потрібен.
+  const linkProps = rest as unknown as ComponentPropsWithoutRef<"a">;
+
+  let button;
+  if (href === undefined) {
+    button = (
+      <button
+        {...rest}
+        type={type}
+        aria-disabled={disabled || undefined}
+        aria-describedby={describedBy}
+        onClick={handleClick}
+        className={classes}
+      >
+        {content}
+      </button>
+    );
+  } else if (disabled) {
+    // Вимкнене посилання: без `href`, але лишається у фокусі.
+    button = (
+      <a
+        {...linkProps}
+        role="link"
+        aria-disabled="true"
+        aria-describedby={describedBy}
+        tabIndex={0}
+        className={classes}
+      >
+        {content}
+      </a>
+    );
+  } else {
+    button = (
+      <Link
+        {...linkProps}
+        href={href}
+        onClick={onClick as unknown as ComponentPropsWithoutRef<"a">["onClick"]}
+        className={classes}
+      >
+        {content}
+      </Link>
+    );
+  }
 
   if (!hasReason) return button;
 

@@ -64,7 +64,7 @@
 
 Лежать у `src/components/<Назва>/`: `<Назва>.tsx` і `<Назва>.stories.tsx`. Параметри й приклади: Storybook → Components/<Назва> → Docs.
 
-- **Button**: варіанти `primary` (обводка `accent`), `secondary` (обводка `ink-muted`), `text` (фігурна стрілка праворуч); розміри `md`, `lg`. Без заливки, великі літери. Стани: default, hover (жирніший текст, товща обводка), focus, disabled (`disabled` + `disabledReason`).
+- **Button**: варіанти `primary` (обводка `accent`), `secondary` (обводка `ink-muted`), `text` (фігурна стрілка праворуч); розміри `md`, `lg`. Без заливки, великі літери. З `href` це посилання з тим самим виглядом. Стани: default, hover (жирніший текст, товща обводка), focus, disabled (`disabled` + `disabledReason`).
 - **FormField**: поле форми запиту; варіанти `name`, `email`, `interest` (список), `project` (до 1000 символів), `company` (до 250). Стани: default, hover, focus, заповнене, disabled (атрибут `disabled`), помилка (`error` + `errorText`, лише `name`, `email`, `interest`).
 - **WorkCard**: картка-посилання: `cover`, `title`, `description`, `href`. Стани: default, hover, focus, disabled.
 - **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`), disabled (усе меню). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.

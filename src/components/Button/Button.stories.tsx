@@ -13,6 +13,7 @@ const description = `
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під вимкненою кнопкою | немає |
 | \`align\` | \`start\`, \`center\`: вирівнювання вимкненої кнопки з поясненням | \`start\` |
+| \`href\` | адреса: кнопка стає посиланням | немає |
 
 Решта атрибутів \`<button>\` (\`onClick\`, \`type\`, \`aria-*\`) передаються далі.
 
@@ -40,7 +41,7 @@ const description = `
 - Основна: одна головна дія в блоці (наприклад, «Написати мені»).
 - Другорядна: додаткова дія поруч з основною.
 - Текстова: легка дія в тексті або третьорядна.
-- Для переходу на іншу сторінку краще посилання, а не кнопка.
+- Для переходу на сторінку чи якір передай \`href\`: вигляд той самий, а в коді це посилання. Вимкнене посилання не має \`href\`, але лишається у фокусі.
 - Вимикай кнопку лише з поясненням, чому дія недоступна.
 
 ## Як брати в код
@@ -50,6 +51,10 @@ import { Button } from "@/components/Button/Button";
 
 <Button variant="primary" size="lg" onClick={send}>
   Написати мені
+</Button>
+
+<Button href="#contacts" size="lg">
+  Обговорити проєкт
 </Button>
 
 <Button disabled disabledReason="Заповніть імʼя та пошту, щоб надіслати.">
@@ -68,6 +73,7 @@ const meta = {
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    href: { control: "text" },
     align: { control: "select", options: ["start", "center"] },
   },
   args: {
@@ -76,6 +82,7 @@ const meta = {
     size: "md",
     disabled: false,
     align: "start",
+    href: undefined,
     disabledReason: "Заповніть форму, щоб надіслати повідомлення.",
   },
 } satisfies Meta<typeof Button>;

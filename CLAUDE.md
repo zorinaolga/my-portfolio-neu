@@ -70,7 +70,7 @@
 - **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`), disabled (усе меню). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.
 - **Logo**: посилання на головну: `href`, `label`. Один розмір, лише для світлого фону. Стани: default, hover (лінія `accent`), focus, disabled.
 - **Language**: перемикач UA / EN / DE з випадним списком: `value`, `onChange`, `ariaLabel`. Стани: default, hover, focus, відкритий, вибрана мова, disabled. Закривається після вибору, Escape, клацанням або фокусом поза ним. Тексти сам не перекладає; стоїть у шапці.
-- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus, disabled (стрічка тоді стоїть). Рух зупиняється при зменшенні руху в системі. Стоїть на головній перед відгуками.
+- **Ribbon**: декоративна стрічка `bg-accent` з текстом: `items`, `moving`, `pauseLabel`, `playLabel`. Кнопка паузи (WCAG 2.2.2): default, hover, focus, disabled (стрічка тоді стоїть). Рух зупиняється при зменшенні руху в системі. Стоїть на головній перед секцією «Хто я».
 
 Вимкнений стан у всіх, крім FormField: `disabled` + `disabledReason`.
 

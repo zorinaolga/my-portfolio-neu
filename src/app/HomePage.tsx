@@ -1,10 +1,14 @@
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Button } from "@/components/Button/Button";
 import { Ribbon } from "@/components/Ribbon/Ribbon";
 import heroTall from "@/assets/hero-tall.webp";
 import heroWide from "@/assets/hero-wide.webp";
+import portrait from "@/assets/olha-portrait.webp";
 import { content, type Locale } from "./content";
 import { SiteHeader } from "./SiteHeader";
+
+// Відгуки сховані, доки немає справжніх: тексти в content.ts вигадані.
+const showTestimonials = false;
 
 /** Головна сторінка; тексти беруться з `content.ts` за мовою. */
 export function HomePage({ locale }: { locale: Locale }) {
@@ -73,50 +77,96 @@ export function HomePage({ locale }: { locale: Locale }) {
           playLabel={text.ribbon.playLabel}
         />
 
-        {/* Відгуки поки вигадані: замінити в content.ts і прибрати примітку. */}
         <section
-          aria-labelledby="testimonials-title"
+          aria-labelledby="about-title"
           className="px-4 py-section md:px-8 lg:px-page"
         >
-          <div className="mx-auto flex max-w-page flex-col gap-8">
-            <div className="flex flex-col gap-3">
-              <h2 id="testimonials-title" className="text-heading text-primary">
-                {text.testimonials.title}
-              </h2>
-              <p className="text-caption text-ink-muted">
-                {text.testimonials.note}
-              </p>
+          <div className="mx-auto flex max-w-page flex-col gap-section">
+            <div className="grid items-center gap-8 lg:grid-cols-2">
+              <div className="flex flex-col gap-6">
+                <h2 id="about-title" className="text-heading text-primary">
+                  {text.about.title}
+                </h2>
+                {text.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="text-body">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              {/* У DOM після тексту, щоб на телефоні заголовок ішов першим. */}
+              <div className="border-b border-line lg:order-first lg:w-4/5">
+                <Image
+                  src={portrait}
+                  alt={text.about.photoAlt}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="aspect-portrait h-auto w-full object-cover"
+                />
+              </div>
             </div>
-            <ul className="grid gap-6 lg:grid-cols-3">
-              {text.testimonials.items.map((item) => (
-                <li key={item.name}>
-                  <figure className="flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6">
-                    <blockquote className="text-body">
-                      <p>{item.quote}</p>
-                    </blockquote>
-                    <figcaption className="flex flex-col gap-2">
-                      <span className="text-lead text-primary">{item.name}</span>
-                      <span className="text-caption text-ink-muted">
-                        {item.role}
-                      </span>
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-            {/* Кнопка вимкнена, доки немає форми чи адреси для звʼязку. */}
-            <div className="self-center">
-              <Button
-                size="lg"
-                align="center"
-                disabled
-                disabledReason={text.testimonials.buttonReason}
-              >
-                {text.testimonials.button}
-              </Button>
+            <div className="flex flex-col gap-6">
+              <h2 className="text-heading text-primary">
+                {text.about.whyTitle}
+              </h2>
+              <ul className="grid gap-6 lg:grid-cols-3">
+                {text.about.reasons.map((reason) => (
+                  <li
+                    key={reason.title}
+                    className="flex flex-col gap-2 border-t border-line pt-4"
+                  >
+                    <h3 className="text-lead text-ink">{reason.title}</h3>
+                    <p className="text-body">{reason.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
+
+        {showTestimonials && (
+          <section
+            aria-labelledby="testimonials-title"
+            className="px-4 py-section md:px-8 lg:px-page"
+          >
+            <div className="mx-auto flex max-w-page flex-col gap-8">
+              <div className="flex flex-col gap-3">
+                <h2 id="testimonials-title" className="text-heading text-primary">
+                  {text.testimonials.title}
+                </h2>
+                <p className="text-caption text-ink-muted">
+                  {text.testimonials.note}
+                </p>
+              </div>
+              <ul className="grid gap-6 lg:grid-cols-3">
+                {text.testimonials.items.map((item) => (
+                  <li key={item.name}>
+                    <figure className="flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6">
+                      <blockquote className="text-body">
+                        <p>{item.quote}</p>
+                      </blockquote>
+                      <figcaption className="flex flex-col gap-2">
+                        <span className="text-lead text-primary">{item.name}</span>
+                        <span className="text-caption text-ink-muted">
+                          {item.role}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              {/* Кнопка вимкнена, доки немає форми чи адреси для звʼязку. */}
+              <div className="self-center">
+                <Button
+                  size="lg"
+                  align="center"
+                  disabled
+                  disabledReason={text.testimonials.buttonReason}
+                >
+                  {text.testimonials.button}
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
     </>
   );

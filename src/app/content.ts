@@ -40,6 +40,30 @@ export const content = {
       pauseLabel: "Зупинити стрічку",
       playLabel: "Запустити стрічку",
     },
+    about: {
+      title: "Хто я",
+      photoAlt: "Портрет Ольги",
+      paragraphs: [
+        "Мене звати Ольга. Після переїзду з України до Німеччини я вирішила професійно займатися дизайном.",
+        "До цього я працювала в торгівлі та B2B-продажах. Цей досвід допомагає мені розуміти потреби бізнесу, очікування клієнтів і те, що впливає на їхній вибір.",
+        "Сьогодні я створюю сайти та візуальний контент, які допомагають бізнесу зрозуміло й привабливо представляти свою пропозицію онлайн.",
+      ],
+      whyTitle: "Чому варто працювати зі мною",
+      reasons: [
+        {
+          title: "Сайт і контент в одному стилі.",
+          text: "Вам не доведеться пояснювати свою ідею кільком виконавцям та узгоджувати їхню роботу.",
+        },
+        {
+          title: "Починаю з вашого клієнта.",
+          text: "Спочатку зʼясовую, кому і що ви пропонуєте, а вже потім працюю над проєктом.",
+        },
+        {
+          title: "Зручність на будь-якому пристрої.",
+          text: "Проєктую сайт так, щоб ваші клієнти могли легко знайти потрібну інформацію та звʼязатися з вами як із телефона, так і з компʼютера.",
+        },
+      ],
+    },
     testimonials: {
       title: "Відгуки",
       note: "Це приклади-заглушки: імена й тексти вигадані. Справжні відгуки зʼявляться пізніше.",
@@ -96,6 +120,30 @@ export const content = {
       pauseLabel: "Pause the ribbon",
       playLabel: "Play the ribbon",
     },
+    about: {
+      title: "About me",
+      photoAlt: "Portrait of Olha",
+      paragraphs: [
+        "My name is Olha. After moving from Ukraine to Germany, I decided to pursue a career in design.",
+        "Before that, I worked in commerce and B2B sales. This experience helps me understand what businesses need, what their customers expect, and what influences their decisions.",
+        "Today, I create websites and visual content that help businesses present their offering clearly and attractively online.",
+      ],
+      whyTitle: "Why work with me",
+      reasons: [
+        {
+          title: "Your website and content, in one consistent style.",
+          text: "You won’t have to explain your vision to several providers or coordinate their work.",
+        },
+        {
+          title: "I start by understanding your customers.",
+          text: "First, I clarify who you serve and what you offer. Then I move on to the project.",
+        },
+        {
+          title: "Easy to use on any device.",
+          text: "I design websites so your customers can easily find the information they need and contact you on both their phones and computers.",
+        },
+      ],
+    },
     testimonials: {
       title: "Testimonials",
       note: "These are placeholders: the names and texts are made up. Real testimonials will follow.",
@@ -151,6 +199,30 @@ export const content = {
       items: ["UX/UI-Design", "KI-Content"],
       pauseLabel: "Laufband anhalten",
       playLabel: "Laufband starten",
+    },
+    about: {
+      title: "Über mich",
+      photoAlt: "Porträt von Olha",
+      paragraphs: [
+        "Ich heiße Olha. Nach meinem Umzug aus der Ukraine nach Deutschland habe ich mich entschieden, beruflich im Designbereich zu arbeiten.",
+        "Zuvor war ich im Handel und im B2B-Vertrieb tätig. Diese Erfahrung hilft mir, die Bedürfnisse von Unternehmen, die Erwartungen ihrer Kundinnen und Kunden und die Faktoren hinter deren Entscheidungen zu verstehen.",
+        "Heute erstelle ich Websites und visuelle Inhalte, mit denen Unternehmen ihr Angebot online verständlich und ansprechend präsentieren können.",
+      ],
+      whyTitle: "Warum Sie mit mir arbeiten sollten",
+      reasons: [
+        {
+          title: "Website und Content in einheitlichem Stil.",
+          text: "Sie müssen Ihre Idee nicht mehreren Dienstleistern erklären und deren Arbeit koordinieren.",
+        },
+        {
+          title: "Ich denke aus Sicht Ihrer Kundschaft.",
+          text: "Zuerst kläre ich, wer Ihre Kundinnen und Kunden sind und was Sie anbieten. Erst danach beginne ich mit der Gestaltung.",
+        },
+        {
+          title: "Auf jedem Gerät einfach zu nutzen.",
+          text: "Ich gestalte Ihre Website so, dass Ihre Kundinnen und Kunden die gewünschten Informationen sowohl auf dem Smartphone als auch am Computer leicht finden und Sie kontaktieren können.",
+        },
+      ],
     },
     testimonials: {
       title: "Kundenstimmen",

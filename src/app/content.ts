@@ -175,7 +175,7 @@ export const content = {
   },
   de: {
     description:
-      "Ich gestalte Websites und visuelle Inhalte für Ihr Unternehmen – in einem einheitlichen Stil.",
+      "Ich gestalte Websites und visuelle Inhalte für Ihr Unternehmen in einem einheitlichen Stil.",
     navigation: [
       { label: "UX/UI-Design", href: "#design" },
       { label: "KI-Content", href: "#ai-content" },
@@ -194,7 +194,7 @@ export const content = {
       "Landingpages für Ihre Dienstleistungen",
       "Kompakte Websites für Unternehmen",
       "Redesign bestehender Websites",
-      "KI-generierte Bilder und Carousel-Posts",
+      "KI-generierte Bilder und Carousel-\u2060Posts",
       "Kurze KI-generierte Videos",
     ],
     ribbon: {
@@ -247,7 +247,7 @@ export const content = {
           name: "Sofiia Test",
           role: "Koordinatorin eines Vereins",
           quote:
-            "Bilder und Carousel-Posts passen endlich zur Website. Die Zusammenarbeit war unkompliziert und klar.",
+            "Bilder und Carousel-\u2060Posts passen endlich zur Website. Die Zusammenarbeit war unkompliziert und klar.",
         },
       ],
       button: "Schreiben Sie mir",

@@ -70,38 +70,32 @@ export function Contact({ locale }: { locale: Locale }) {
       setErrors((current) => ({ ...current, [name]: undefined })),
   });
 
-  // Пошта стоїть двічі: у двох колонках над кнопкою, в одній під нею.
-  // Так порядок клавіші Tab збігається з видимим; схована копія (display:
-  // none) недоступна ні з клавіатури, ні скрінрідеру.
-  const emailBlock = (layout: string) => (
-    <div className={`flex-col gap-2 ${layout}`}>
-      <p className="text-caption text-ink-muted">{form.emailLabel}</p>
-      <a
-        href={`mailto:${email}`}
-        className="text-body underline outline-offset-2 hover:text-primary focus-visible:outline-2 focus-visible:outline-ink"
-      >
-        {email}
-      </a>
-    </div>
-  );
-
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
       className="px-4 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-8 md:w-3/4 lg:w-full">
-        <h2 id="contact-title" className="text-heading text-primary">
-          {title}
-        </h2>
+      <div className="mx-auto flex max-w-page flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <h2 id="contact-title" className="text-heading text-primary">
+            {title}
+          </h2>
+          <p className="text-caption text-ink-muted">{form.emailLabel}</p>
+          <a
+            href={`mailto:${email}`}
+            className="text-body underline outline-offset-2 hover:text-primary focus-visible:outline-2 focus-visible:outline-ink"
+          >
+            {email}
+          </a>
+        </div>
 
         <form
           noValidate
           onSubmit={handleSubmit}
-          className="grid items-start gap-8 lg:grid-cols-2"
+          className="flex w-full flex-col gap-6 border border-t-4 border-line border-t-accent bg-surface rounded-card p-4 md:w-3/4 md:p-8 xl:w-3/5"
         >
-          <div className="flex flex-col gap-6">
+          <div className="grid items-start gap-6 md:grid-cols-2">
             <FormField
               variant="name"
               label={form.name.label}
@@ -114,42 +108,42 @@ export function Contact({ locale }: { locale: Locale }) {
               placeholder={form.email.placeholder}
               {...field("email")}
             />
-            <FormField
-              variant="interest"
-              label={form.interest.label}
-              placeholder={form.interest.placeholder}
-              options={[...form.interest.options]}
-              {...field("interest")}
-            />
-            <FormField
-              variant="project"
-              required
-              label={form.message.label}
-              placeholder={form.message.placeholder}
-              counterText={form.counter}
-              {...field("message")}
-            />
           </div>
-
-          <div className="flex flex-col items-start gap-6">
-            {emailBlock("hidden items-start lg:flex")}
-            <div className="flex flex-col items-start gap-3">
-              <Button type="submit" size="lg" disabled={status === "sending"}>
-                {status === "sending" ? form.sending : form.submit}
-              </Button>
-              <p className="text-caption text-ink-muted">{form.note}</p>
-              {/* Посиланням на Datenschutz стане, коли буде сторінка. */}
-              <p className="text-caption text-ink-muted">{form.privacy}</p>
-              {/* Область завжди в DOM, щоб скрінрідер прочитав результат. */}
-              <p
-                role="status"
-                className={`text-body ${status === "failure" ? "text-danger" : "text-ink"}`}
-              >
-                {status === "success" && form.success}
-                {status === "failure" && form.failure}
-              </p>
-            </div>
-            {emailBlock("flex items-center self-stretch text-center lg:hidden")}
+          <FormField
+            variant="interest"
+            label={form.interest.label}
+            placeholder={form.interest.placeholder}
+            options={[...form.interest.options]}
+            {...field("interest")}
+          />
+          <FormField
+            variant="project"
+            required
+            label={form.message.label}
+            placeholder={form.message.placeholder}
+            counterText={form.counter}
+            {...field("message")}
+          />
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            disabled={status === "sending"}
+          >
+            {status === "sending" ? form.sending : form.submit}
+          </Button>
+          <div className="flex flex-col gap-3 text-center">
+            <p className="text-caption text-ink-muted">{form.note}</p>
+            {/* Посиланням на Datenschutz стане, коли буде сторінка. */}
+            <p className="text-caption text-ink-muted">{form.privacy}</p>
+            {/* Область завжди в DOM, щоб скрінрідер прочитав результат. */}
+            <p
+              role="status"
+              className={`text-body empty:-mt-3 ${status === "failure" ? "text-danger" : "text-ink"}`}
+            >
+              {status === "success" && form.success}
+              {status === "failure" && form.failure}
+            </p>
           </div>
         </form>
       </div>

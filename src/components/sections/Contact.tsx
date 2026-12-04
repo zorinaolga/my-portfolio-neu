@@ -59,8 +59,11 @@ export function Contact({ locale }: { locale: Locale }) {
   };
 
   // Помилка зникає, щойно людина виправляє поле.
+  // id сталий, щоб на поле можна було послатися (#contact-email).
   const field = (name: Field) => ({
+    id: `contact-${name}`,
     name,
+    errorPrefix: form.errorPrefix,
     error: Boolean(errors[name]),
     errorText: errors[name],
     onChange: () =>

@@ -103,6 +103,8 @@ export interface FormFieldProps
   error?: boolean;
   /** Текст помилки; порожній означає текст варіанта. */
   errorText?: string;
+  /** Префікс перед текстом помилки, який чує лише скрінрідер. */
+  errorPrefix?: string;
   /** Вимкнене поле (атрибут `disabled`); помилка тоді не показується. */
   disabled?: boolean;
   /** Шаблон лічильника з `{length}` і `{limit}`, для інших мов. */
@@ -147,6 +149,7 @@ export function FormField({
   placeholder,
   error = false,
   errorText,
+  errorPrefix = "Помилка:",
   counterText = "{length} з {limit} символів",
   disabled = false,
   options = interestOptions,
@@ -276,7 +279,10 @@ export function FormField({
               <path d="M8 4v5M8 11v1.5" />
             </svg>
           </span>
-          <span>{message}</span>
+          <span>
+            <span className="sr-only">{errorPrefix} </span>
+            {message}
+          </span>
         </p>
       )}
 

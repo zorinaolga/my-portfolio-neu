@@ -14,6 +14,8 @@ const description = `
 | \`defaultValue\` | початкове значення поля | порожнє |
 | \`error\` | \`true\`, \`false\` (для \`project\` і \`company\` лише разом з \`errorText\`) | \`false\` |
 | \`errorText\` | текст помилки під полем | з варіанта |
+| \`errorPrefix\` | префікс помилки, який чує лише скрінрідер | \`Помилка:\` |
+| \`id\` | id поля, щоб на нього можна було послатися | генерується |
 | \`counterText\` | шаблон лічильника з \`{length}\` і \`{limit}\` | \`{length} з {limit} символів\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`maxLength\` | найбільша кількість символів | 1000 для \`project\`, 250 для \`company\`, інакше без обмеження |
@@ -47,7 +49,7 @@ const description = `
 - **hover**: межа й підказка темнішають до \`ink\`.
 - **focus** (клавіша Tab або клік): контур \`ink\` завтовшки 2 px з відступом, контраст з фоном 15,34:1 (вимога 3:1).
 - **заповнене**: значення текстом \`ink\`. У Controls перемикається полем \`defaultValue\` (для списку впишіть пункт точно, наприклад «Редизайн сайту»).
-- **помилка** (\`name\`, \`email\`, \`interest\`; \`project\` і \`company\` лише з \`errorText\`): межа \`danger\`, при наведенні обводка товща на 1 px; під полем іконка й текст кольором \`danger\` (7,10:1 на canvas). Поле отримує \`aria-invalid\`, а текст прив'язаний через \`aria-describedby\`.
+- **помилка** (\`name\`, \`email\`, \`interest\`; \`project\` і \`company\` лише з \`errorText\`): межа \`danger\`, при наведенні обводка товща на 1 px; під полем іконка й текст кольором \`danger\` (7,10:1 на canvas). Поле отримує \`aria-invalid\`, а текст прив'язаний через \`aria-describedby\`. Перед текстом стоїть візуально прихований префікс «Помилка:» (\`errorPrefix\`), щоб скрінрідер назвав це помилкою.
 - **disabled**: без заливки, межа, підпис і текст \`ink-muted\`, курсор «заборонено», hover вимкнено. Це атрибут \`disabled\`: поле не отримує фокус, а його значення не надсилається з формою. Помилка в цьому стані не показується.
 
 ## Токени
@@ -89,6 +91,7 @@ const meta = {
     defaultValue: { control: "text" },
     error: { control: "boolean" },
     errorText: { control: "text" },
+    errorPrefix: { control: "text" },
     counterText: { control: "text" },
     disabled: { control: "boolean" },
     options: { table: { disable: true } },
@@ -102,6 +105,7 @@ const meta = {
     defaultValue: "",
     error: false,
     errorText: "",
+    errorPrefix: "Помилка:",
     counterText: "{length} з {limit} символів",
     disabled: false,
   },

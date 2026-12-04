@@ -129,6 +129,7 @@ export const content = {
         sending: "Надсилаємо заявку…",
         note: "Відповім на вашу електронну пошту протягом одного робочого дня.",
         privacy: "Дані з форми я використовую, щоб відповісти на вашу заявку. Докладніше в політиці конфіденційності.",
+        errorPrefix: "Помилка:",
         errors: {
           name: "Введіть ваше імʼя.",
           emailEmpty: "Введіть електронну пошту.",
@@ -259,6 +260,7 @@ export const content = {
         sending: "Sending your enquiry…",
         note: "I’ll reply to your email address within one business day.",
         privacy: "I use the data from this form to reply to your enquiry. More in the privacy policy.",
+        errorPrefix: "Error:",
         errors: {
           name: "Enter your name.",
           emailEmpty: "Enter your email address.",
@@ -389,6 +391,7 @@ export const content = {
         sending: "Anfrage wird gesendet …",
         note: "Ich antworte Ihnen innerhalb eines Werktags per E-Mail.",
         privacy: "Ich verwende Ihre Angaben aus dem Formular, um Ihre Anfrage zu beantworten. Mehr dazu in der Datenschutzerklärung.",
+        errorPrefix: "Fehler:",
         errors: {
           name: "Geben Sie Ihren Namen ein.",
           emailEmpty: "Geben Sie Ihre E-Mail-Adresse ein.",

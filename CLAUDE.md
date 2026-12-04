@@ -65,7 +65,7 @@
 Лежать у `src/components/<Назва>/`: `<Назва>.tsx` і `<Назва>.stories.tsx`. Параметри й приклади: Storybook → Components/<Назва> → Docs.
 
 - **Button**: варіанти `primary` (обводка `accent`), `secondary` (обводка `ink-muted`), `text` (фігурна стрілка праворуч); розміри `md`, `lg`. Без заливки, великі літери. З `href` це посилання з тим самим виглядом. Стани: default, hover (жирніший текст, товща обводка), focus, disabled (`disabled` + `disabledReason`).
-- **FormField**: поле форми запиту; варіанти `name`, `email`, `interest` (список), `project` (до 1000 символів), `company` (до 250). Стани: default, hover, focus, заповнене, disabled (атрибут `disabled`), помилка (`error` + `errorText`, лише `name`, `email`, `interest`).
+- **FormField**: поле форми запиту; варіанти `name`, `email`, `interest` (список), `project` (до 1000 символів), `company` (до 250). Стани: default, hover, focus, заповнене, disabled (атрибут `disabled`), помилка (`error`; у `project` і `company` лише з `errorText`). Тексти для інших мов: `label`, `placeholder`, `options`, `errorText`, `counterText`. Випадний список завширшки як поле: стилі `.field-select` у `globals.css` (`base-select`; старіші браузери показують системний).
 - **WorkCard**: картка-посилання: `cover`, `title`, `description`, `href`. Стани: default, hover, focus, disabled.
 - **Navigation** (+ `HoverLabel`): `items`, `activeHref`, `menuLabel`, `ariaLabel`, `extra` (налаштування після пунктів). Стани пункту: default, hover, focus, активний (`aria-current="page"`), disabled (усе меню). Нижче `md` згортається в кнопку; меню поверх контенту, закривається Escape.
 - **Logo**: посилання на головну: `href`, `label`. Один розмір, лише для світлого фону. Стани: default, hover (лінія `accent`), focus, disabled.
@@ -84,8 +84,10 @@
 - Відступи в компонентах тільки з кроків 8, 12, 16, 24, 32 px: числа 2, 3, 4, 6, 8 у класах.
 - Токени розкладки (`max-w-page`, `px-page`, `py-section`, `gap-section`) тільки на сторінках (`src/app`), не в компонентах.
 - На сторінках ширину й висоту блоків можна задавати частками (`h-1/2`, `lg:w-6/11`, `lg:min-w-1/3`).
+- Ширини курсу: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
+- Секції сторінки лежать у `src/components/sections/`; це не компоненти системи, історій у Storybook вони не потребують. Токени розкладки в них дозволені.
 - Готові компоненти використовувати замість нових.
-- Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку (крім `project` і `company`: їх захищає ліміт символів).
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку (`project` і `company` захищає ліміт символів; помилка там лише з власним `errorText`, наприклад для порожнього повідомлення).
 - Фокус: `outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink`.
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`, звʼязане `aria-describedby`), не через атрибут `disabled`. Вимкнене посилання так само: `aria-disabled`, `role="link"`, `tabIndex={0}`, без `href`.
 - Картинки лежать у `src/assets` та імпортуються: `import logo from "@/assets/logo.svg"`.

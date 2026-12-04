@@ -97,3 +97,62 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/*
+  Випадний список FormField (variant="interest"): завширшки як саме поле.
+  Системний список браузера так налаштувати не можна, тому там, де є
+  base-select, його малює сайт. Старіші браузери показують системний.
+*/
+@supports (appearance: base-select) {
+  .field-select,
+  .field-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .field-select {
+    min-block-size: 0;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .field-select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    min-width: anchor-size(width);
+    max-width: anchor-size(width);
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--color-ink-muted);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .field-select option {
+    min-block-size: 0;
+    padding: 0.75rem 1rem;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .field-select option::checkmark {
+    display: none;
+  }
+
+  .field-select option:checked {
+    background: var(--color-line);
+  }
+
+  .field-select option:hover,
+  .field-select option:focus-visible {
+    background: var(--color-line);
+    outline: 2px solid var(--color-ink);
+    outline-offset: -2px;
+  }
+
+  .field-select option:disabled {
+    background: transparent;
+    outline: none;
+    color: var(--color-ink-muted);
+    cursor: default;
+  }
+}

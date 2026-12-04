@@ -97,13 +97,16 @@ export interface FormFieldProps
   placeholder?: string;
   /**
    * Поле з помилкою: межа `danger`, під полем іконка й текст.
-   * У `project` і `company` стану помилки немає: їх захищає ліміт символів.
+   * `project` і `company` не мають свого тексту помилки (їх захищає ліміт
+   * символів), тому помилка там зʼявляється лише з `errorText`.
    */
   error?: boolean;
   /** Текст помилки; порожній означає текст варіанта. */
   errorText?: string;
   /** Вимкнене поле (атрибут `disabled`); помилка тоді не показується. */
   disabled?: boolean;
+  /** Шаблон лічильника з `{length}` і `{limit}`, для інших мов. */
+  counterText?: string;
   /** Пункти списку для варіанта `interest`. */
   options?: string[];
   /** Тип `<input>`; за замовчуванням з варіанта. */
@@ -144,6 +147,7 @@ export function FormField({
   placeholder,
   error = false,
   errorText,
+  counterText = "{length} з {limit} символів",
   disabled = false,
   options = interestOptions,
   id,
@@ -164,7 +168,8 @@ export function FormField({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
-  const showError = error && !disabled && preset.errorText !== undefined;
+  const message = errorText || preset.errorText;
+  const showError = error && !disabled && message !== undefined;
   const state = disabled ? "disabled" : showError ? "error" : "default";
   const hint = placeholder || preset.placeholder;
   const limit = maxLength ?? preset.maxLength;
@@ -224,7 +229,7 @@ export function FormField({
           defaultValue={
             value === undefined ? (defaultValue ?? "") : undefined
           }
-          className={classes(selectStates[state])}
+          className={classes("field-select", selectStates[state])}
         >
           <option value="" disabled>
             {hint}
@@ -271,7 +276,7 @@ export function FormField({
               <path d="M8 4v5M8 11v1.5" />
             </svg>
           </span>
-          <span>{errorText || preset.errorText}</span>
+          <span>{message}</span>
         </p>
       )}
 
@@ -280,7 +285,9 @@ export function FormField({
           id={counterId}
           className="self-end font-sans text-caption text-ink-muted"
         >
-          {length} з {limit} символів
+          {counterText
+            .replace("{length}", String(length))
+            .replace("{limit}", String(limit))}
         </p>
       )}
     </div>

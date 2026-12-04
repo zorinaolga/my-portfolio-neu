@@ -155,7 +155,7 @@ export function Navigation({
               <HoverLabel active={active}>{item.label}</HoverLabel>
             );
             return (
-              <li key={item.href}>
+              <li key={item.label}>
                 {disabled ? (
                   <a
                     role="link"

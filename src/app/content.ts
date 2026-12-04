@@ -9,15 +9,15 @@ export const homePaths = {
   de: "/de",
 } as const satisfies Record<Locale, string>;
 
-// Сторінок напрямів і блоку контактів ще немає, тому пункти меню ведуть на якорі.
+// Сторінок напрямів ще немає, тому пункти меню ведуть на якорі секцій.
 export const content = {
   uk: {
     description:
       "Створюю сайти та візуальний контент для вашого бізнесу в єдиному стилі.",
     navigation: [
-      { label: "UX/UI Дизайн", href: "#design" },
-      { label: "ШІ Контент", href: "#ai-content" },
-      { label: "Контакти", href: "#contacts" },
+      { label: "UX/UI Дизайн", href: "#works" },
+      { label: "ШІ Контент", href: "#works" },
+      { label: "Контакти", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, на головну",
     menuLabel: "Меню",
@@ -91,14 +91,63 @@ export const content = {
       button: "Написати мені",
       buttonReason: "Звʼязок через сайт ще готується.",
     },
+    works: {
+      title: "Вибрані роботи",
+    },
+    contact: {
+      title: "Розкажіть про проєкт",
+      form: {
+        emailLabel: "або напишіть мені на пошту",
+        name: {
+          label: "Ваше імʼя",
+          placeholder: "Наприклад, Олена"
+        },
+        email: {
+          label: "Електронна пошта",
+          placeholder: "name@example.com"
+        },
+        interest: {
+          label: "Що вас цікавить?",
+          placeholder: "Оберіть напрям",
+          options: [
+            "Лендінг",
+            "Багатосторінковий сайт",
+            "Редизайн сайту",
+            "Створення зображень",
+            "Створення відео",
+            "Комплексне рішення",
+            "Інше завдання",
+            "Потрібна консультація"
+          ]
+        },
+        message: {
+          label: "Повідомлення",
+          placeholder: "Розкажіть про ваш бізнес і завдання, яке хочете вирішити"
+        },
+        counter: "{length} з {limit} символів",
+        submit: "Надіслати заявку на обговорення",
+        sending: "Надсилаємо заявку…",
+        note: "Відповім на вашу електронну пошту протягом одного робочого дня.",
+        privacy: "Дані з форми я використовую, щоб відповісти на вашу заявку. Докладніше в політиці конфіденційності.",
+        errors: {
+          name: "Введіть ваше імʼя.",
+          emailEmpty: "Введіть електронну пошту.",
+          emailFormat: "Електронна пошта має бути у форматі name@example.com.",
+          interest: "Оберіть, що вас цікавить.",
+          message: "Опишіть коротко вашу ідею в повідомленні."
+        },
+        success: "Заявку надіслано. Я прочитаю її й відповім на вашу електронну пошту протягом одного робочого дня.",
+        failure: "Заявка не надіслалася через збій. Спробуйте ще раз або напишіть на olha@olhazorina.de."
+      },
+    },
   },
   en: {
     description:
       "I create websites and visual content for your business in one consistent style.",
     navigation: [
-      { label: "UX/UI Design", href: "#design" },
-      { label: "AI Content", href: "#ai-content" },
-      { label: "Contact", href: "#contacts" },
+      { label: "UX/UI Design", href: "#works" },
+      { label: "AI Content", href: "#works" },
+      { label: "Contact", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, home",
     menuLabel: "Menu",
@@ -172,14 +221,63 @@ export const content = {
       button: "Write to me",
       buttonReason: "Contact through the site is not ready yet.",
     },
+    works: {
+      title: "Selected work",
+    },
+    contact: {
+      title: "Tell me about your project",
+      form: {
+        emailLabel: "or email me",
+        name: {
+          label: "Your name",
+          placeholder: "For example, Helen"
+        },
+        email: {
+          label: "Email address",
+          placeholder: "name@example.com"
+        },
+        interest: {
+          label: "What are you interested in?",
+          placeholder: "Choose a service",
+          options: [
+            "Landing page",
+            "Multi-page website",
+            "Website redesign",
+            "Image creation",
+            "Video creation",
+            "Complete package",
+            "Something else",
+            "I need advice"
+          ]
+        },
+        message: {
+          label: "Message",
+          placeholder: "Tell me about your business and what you want to solve"
+        },
+        counter: "{length} of {limit} characters",
+        submit: "Send your project enquiry",
+        sending: "Sending your enquiry…",
+        note: "I’ll reply to your email address within one business day.",
+        privacy: "I use the data from this form to reply to your enquiry. More in the privacy policy.",
+        errors: {
+          name: "Enter your name.",
+          emailEmpty: "Enter your email address.",
+          emailFormat: "The email address needs the format name@example.com.",
+          interest: "Select what you are interested in.",
+          message: "Briefly describe your idea in the message."
+        },
+        success: "Your enquiry has been sent. I’ll read it and reply to your email address within one business day.",
+        failure: "Your enquiry wasn’t sent because of a technical problem. Try again or write to olha@olhazorina.de."
+      },
+    },
   },
   de: {
     description:
       "Ich gestalte Websites und visuelle Inhalte für Ihr Unternehmen in einem einheitlichen Stil.",
     navigation: [
-      { label: "UX/UI-Design", href: "#design" },
-      { label: "KI-Content", href: "#ai-content" },
-      { label: "Kontakt", href: "#contacts" },
+      { label: "UX/UI-Design", href: "#works" },
+      { label: "KI-Content", href: "#works" },
+      { label: "Kontakt", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, zur Startseite",
     menuLabel: "Menü",
@@ -252,6 +350,55 @@ export const content = {
       ],
       button: "Schreiben Sie mir",
       buttonReason: "Die Kontaktaufnahme über die Website ist noch in Arbeit.",
+    },
+    works: {
+      title: "Ausgewählte Arbeiten",
+    },
+    contact: {
+      title: "Erzählen Sie mir von Ihrem Projekt",
+      form: {
+        emailLabel: "oder schreiben Sie mir eine E-Mail",
+        name: {
+          label: "Ihr Name",
+          placeholder: "Zum Beispiel Helena"
+        },
+        email: {
+          label: "E-Mail-Adresse",
+          placeholder: "name@example.com"
+        },
+        interest: {
+          label: "Was interessiert Sie?",
+          placeholder: "Leistung auswählen",
+          options: [
+            "Landingpage",
+            "Mehrseitige Website",
+            "Website-Redesign",
+            "Bilderstellung",
+            "Videoerstellung",
+            "Komplettpaket",
+            "Anderes Anliegen",
+            "Ich brauche Beratung"
+          ]
+        },
+        message: {
+          label: "Nachricht",
+          placeholder: "Erzählen Sie von Ihrem Unternehmen und Ihrem Anliegen"
+        },
+        counter: "{length} von {limit} Zeichen",
+        submit: "Projektanfrage senden",
+        sending: "Anfrage wird gesendet …",
+        note: "Ich antworte Ihnen innerhalb eines Werktags per E-Mail.",
+        privacy: "Ich verwende Ihre Angaben aus dem Formular, um Ihre Anfrage zu beantworten. Mehr dazu in der Datenschutzerklärung.",
+        errors: {
+          name: "Geben Sie Ihren Namen ein.",
+          emailEmpty: "Geben Sie Ihre E-Mail-Adresse ein.",
+          emailFormat: "Die E-Mail-Adresse braucht das Format name@example.com.",
+          interest: "Wählen Sie aus, was Sie interessiert.",
+          message: "Beschreiben Sie Ihre Idee kurz in der Nachricht."
+        },
+        success: "Ihre Anfrage wurde gesendet. Ich lese sie und antworte Ihnen innerhalb eines Werktags per E-Mail.",
+        failure: "Ihre Anfrage wurde wegen einer technischen Störung nicht gesendet. Versuchen Sie es erneut oder schreiben Sie an olha@olhazorina.de."
+      },
     },
   },
 } as const;

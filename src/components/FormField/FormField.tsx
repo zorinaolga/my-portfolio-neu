@@ -132,13 +132,6 @@ const states = {
     "border-ink-muted bg-transparent text-ink-muted cursor-not-allowed",
 };
 
-// Список без вибору (:invalid) показує підказку приглушеним кольором.
-const selectStates = {
-  default: "invalid:text-ink-muted hover:invalid:text-ink",
-  error: "invalid:text-ink-muted",
-  disabled: "",
-};
-
 /**
  * Поле форми з підписом: пʼять варіантів і стани default, hover, focus,
  * заповнене, помилка і disabled.
@@ -177,7 +170,8 @@ export function FormField({
   const hint = placeholder || preset.placeholder;
   const limit = maxLength ?? preset.maxLength;
   const counterId = `${inputId}-counter`;
-  const showCounter = limit !== undefined;
+  // Поки в полі помилка, її текст стоїть замість лічильника.
+  const showCounter = limit !== undefined && !showError;
   // Браузер обмежує лише введення, тому задане з коду значення обрізаємо.
   const clip = (text: FormFieldProps["value"]) =>
     limit === undefined || text === undefined
@@ -232,7 +226,7 @@ export function FormField({
           defaultValue={
             value === undefined ? (defaultValue ?? "") : undefined
           }
-          className={classes("field-select", selectStates[state])}
+          className={classes("field-select")}
         >
           <option value="" disabled>
             {hint}

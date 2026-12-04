@@ -129,13 +129,16 @@ export const content = {
         sending: "Надсилаємо заявку…",
         note: "Відповім на вашу електронну пошту протягом одного робочого дня.",
         privacy: "Дані з форми я використовую, щоб відповісти на вашу заявку. Докладніше в політиці конфіденційності.",
+        summaryTitle: "Перевірте поля форми",
+        trapLabel: "Не заповнюйте це поле",
         errorPrefix: "Помилка:",
         errors: {
           name: "Введіть ваше імʼя.",
           emailEmpty: "Введіть електронну пошту.",
           emailFormat: "Електронна пошта має бути у форматі name@example.com.",
           interest: "Оберіть, що вас цікавить.",
-          message: "Опишіть коротко вашу ідею в повідомленні."
+          message: "Опишіть коротко вашу ідею в повідомленні.",
+          messageLong: "Повідомлення має містити не більше 1000 символів."
         },
         success: "Заявку надіслано. Я прочитаю її й відповім на вашу електронну пошту протягом одного робочого дня.",
         failure: "Заявка не надіслалася через збій. Спробуйте ще раз або напишіть на olha@olhazorina.de."
@@ -260,13 +263,16 @@ export const content = {
         sending: "Sending your enquiry…",
         note: "I’ll reply to your email address within one business day.",
         privacy: "I use the data from this form to reply to your enquiry. More in the privacy policy.",
+        summaryTitle: "Check the form fields",
+        trapLabel: "Do not fill in this field",
         errorPrefix: "Error:",
         errors: {
           name: "Enter your name.",
           emailEmpty: "Enter your email address.",
           emailFormat: "The email address needs the format name@example.com.",
           interest: "Select what you are interested in.",
-          message: "Briefly describe your idea in the message."
+          message: "Briefly describe your idea in the message.",
+          messageLong: "The message can be up to 1000 characters long."
         },
         success: "Your enquiry has been sent. I’ll read it and reply to your email address within one business day.",
         failure: "Your enquiry wasn’t sent because of a technical problem. Try again or write to olha@olhazorina.de."
@@ -391,13 +397,16 @@ export const content = {
         sending: "Anfrage wird gesendet …",
         note: "Ich antworte Ihnen innerhalb eines Werktags per E-Mail.",
         privacy: "Ich verwende Ihre Angaben aus dem Formular, um Ihre Anfrage zu beantworten. Mehr dazu in der Datenschutzerklärung.",
+        summaryTitle: "Prüfen Sie die Formularfelder",
+        trapLabel: "Dieses Feld nicht ausfüllen",
         errorPrefix: "Fehler:",
         errors: {
           name: "Geben Sie Ihren Namen ein.",
           emailEmpty: "Geben Sie Ihre E-Mail-Adresse ein.",
           emailFormat: "Die E-Mail-Adresse braucht das Format name@example.com.",
           interest: "Wählen Sie aus, was Sie interessiert.",
-          message: "Beschreiben Sie Ihre Idee kurz in der Nachricht."
+          message: "Beschreiben Sie Ihre Idee kurz in der Nachricht.",
+          messageLong: "Die Nachricht darf höchstens 1000 Zeichen lang sein."
         },
         success: "Ihre Anfrage wurde gesendet. Ich lese sie und antworte Ihnen innerhalb eines Werktags per E-Mail.",
         failure: "Ihre Anfrage wurde wegen einer technischen Störung nicht gesendet. Versuchen Sie es erneut oder schreiben Sie an olha@olhazorina.de."

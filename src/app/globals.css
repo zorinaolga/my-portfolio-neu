@@ -98,6 +98,15 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Список без вибору показує підказку приглушеним кольором (і без required). */
+.field-select:has(option[value=""]:checked) {
+  color: var(--color-ink-muted);
+}
+
+.field-select:has(option[value=""]:checked):hover:not(:disabled, [aria-invalid="true"]) {
+  color: var(--color-ink);
+}
+
 /*
   Випадний список FormField (variant="interest"): завширшки як саме поле.
   Системний список браузера так налаштувати не можна, тому там, де є

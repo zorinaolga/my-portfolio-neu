@@ -1,74 +1,111 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
 import { Button } from "@/components/Button/Button";
 import { FormField } from "@/components/FormField/FormField";
 import { content, type Locale } from "@/app/content";
+import {
+  submitContact,
+  type ContactField,
+  type ContactState,
+} from "@/app/contact-action";
 
 const email = "olha@olhazorina.de";
 
-type Field = "name" | "email" | "interest" | "message";
-type Errors = Partial<Record<Field, string>>;
-type Status = "idle" | "sending" | "success" | "failure";
+const fields: ContactField[] = ["name", "email", "interest", "message"];
 
-// Надсилання ще не підключене, тому заявка чесно вважається ненадісланою.
-// Коли зʼявиться сервер, довжину повідомлення перевіряти й там.
-async function send(data: FormData): Promise<boolean> {
-  void data;
-  return false;
+const initialState: ContactState = {
+  status: "idle",
+  errors: {},
+  values: { name: "", email: "", interest: "", message: "" },
+  attempt: 0,
+};
+
+// Якщо серверна функція недоступна (немає звʼязку), введене не губиться.
+async function send(
+  previous: ContactState,
+  data: FormData,
+): Promise<ContactState> {
+  try {
+    return await submitContact(previous, data);
+  } catch {
+    const read = (key: ContactField) => String(data.get(key) ?? "");
+    return {
+      status: "failure",
+      errors: {},
+      values: {
+        name: read("name"),
+        email: read("email"),
+        interest: read("interest"),
+        message: read("message"),
+      },
+      attempt: previous.attempt + 1,
+    };
+  }
 }
 
-/** Заявка на проєкт: пошта й форма з перевіркою полів. */
+/** Заявка на проєкт: пошта й форма, яку перевіряє серверна функція. */
 export function Contact({ locale }: { locale: Locale }) {
   const { title, form } = content[locale].contact;
-  const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<Status>("idle");
+  const [state, formAction, pending] = useActionState(send, initialState);
+  const summary = useRef<HTMLDivElement>(null);
+  // Поля, які людина почала виправляти після останньої відповіді.
+  const [edited, setEdited] = useState({
+    attempt: 0,
+    names: [] as ContactField[],
+  });
+  const isEdited = (name: ContactField) =>
+    edited.attempt === state.attempt && edited.names.includes(name);
 
-  const validate = (data: FormData): Errors => {
-    const value = (name: Field) => String(data.get(name) ?? "").trim();
-    const found: Errors = {};
-    if (!value("name")) found.name = form.errors.name;
-    if (!value("email")) found.email = form.errors.emailEmpty;
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email")))
-      found.email = form.errors.emailFormat;
-    if (!value("interest")) found.interest = form.errors.interest;
-    if (!value("message")) found.message = form.errors.message;
-    return found;
+  const invalid = fields.filter((name) => state.errors[name]);
+  const message = (name: ContactField) => {
+    const code = state.errors[name];
+    return code && form.errors[code];
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === "sending") return;
-    const element = event.currentTarget;
-    const data = new FormData(element);
-    const found = validate(data);
-    setErrors(found);
-    setStatus("idle");
+  // Після кожної невдалої спроби фокус переходить на зведення помилок.
+  useEffect(() => {
+    if (state.status === "invalid") summary.current?.focus();
+  }, [state]);
 
-    // Фокус на перше поле з помилкою.
-    const first = Object.keys(found)[0];
-    if (first) {
-      element.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      return;
-    }
-
-    setStatus("sending");
-    const sent = await send(data).catch(() => false);
-    setStatus(sent ? "success" : "failure");
-    if (sent) element.reset();
-  };
-
-  // Помилка зникає, щойно людина виправляє поле.
-  // id сталий, щоб на поле можна було послатися (#contact-email).
-  const field = (name: Field) => ({
+  const field = (name: ContactField) => ({
     id: `contact-${name}`,
     name,
+    required: false,
+    defaultValue: state.values[name],
+    // Помилка біля поля зникає, щойно людина його виправляє. Зведення
+    // лишається до наступної спроби, щоб форма не зсувалася під час друку.
+    error: Boolean(state.errors[name]) && !isEdited(name),
+    onChange: () => {
+      if (!state.errors[name] || isEdited(name)) return;
+      setEdited((current) => ({
+        attempt: state.attempt,
+        names: [
+          ...(current.attempt === state.attempt ? current.names : []),
+          name,
+        ],
+      }));
+    },
+    errorText: message(name),
     errorPrefix: form.errorPrefix,
-    error: Boolean(errors[name]),
-    errorText: errors[name],
-    onChange: () =>
-      setErrors((current) => ({ ...current, [name]: undefined })),
   });
+
+  const goTo = (name: ContactField) => (event: MouseEvent) => {
+    event.preventDefault();
+    document.getElementById(`contact-${name}`)?.focus();
+  };
+
+  // Повторне натискання під час надсилання нічого не робить.
+  const handleSubmit = (event: FormEvent) => {
+    if (pending) event.preventDefault();
+  };
 
   return (
     <section
@@ -90,62 +127,108 @@ export function Contact({ locale }: { locale: Locale }) {
           </a>
         </div>
 
-        <form
-          noValidate
-          onSubmit={handleSubmit}
-          className="flex w-full flex-col gap-6 border border-t-4 border-line border-t-accent bg-surface rounded-card p-4 md:w-3/4 md:p-8 xl:w-3/5"
-        >
-          <div className="grid items-start gap-6 md:grid-cols-2">
-            <FormField
-              variant="name"
-              label={form.name.label}
-              placeholder={form.name.placeholder}
-              {...field("name")}
-            />
-            <FormField
-              variant="email"
-              label={form.email.label}
-              placeholder={form.email.placeholder}
-              {...field("email")}
-            />
-          </div>
-          <FormField
-            variant="interest"
-            label={form.interest.label}
-            placeholder={form.interest.placeholder}
-            options={[...form.interest.options]}
-            {...field("interest")}
-          />
-          <FormField
-            variant="project"
-            required
-            label={form.message.label}
-            placeholder={form.message.placeholder}
-            counterText={form.counter}
-            {...field("message")}
-          />
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full"
-            disabled={status === "sending"}
+        <div className="flex w-full flex-col gap-6 md:w-3/4 xl:w-3/5">
+          {/* Область завжди в DOM, щоб скрінрідер прочитав результат. */}
+          <div
+            role="status"
+            className={`text-center text-body empty:-mb-6 ${state.status === "failure" ? "text-danger" : "text-ink"}`}
           >
-            {status === "sending" ? form.sending : form.submit}
-          </Button>
-          <div className="flex flex-col gap-3 text-center">
-            <p className="text-caption text-ink-muted">{form.note}</p>
-            {/* Посиланням на Datenschutz стане, коли буде сторінка. */}
-            <p className="text-caption text-ink-muted">{form.privacy}</p>
-            {/* Область завжди в DOM, щоб скрінрідер прочитав результат. */}
-            <p
-              role="status"
-              className={`text-body empty:-mt-3 ${status === "failure" ? "text-danger" : "text-ink"}`}
-            >
-              {status === "success" && form.success}
-              {status === "failure" && form.failure}
-            </p>
+            {state.status === "success" && form.success}
+            {state.status === "failure" && form.failure}
           </div>
-        </form>
+
+          {invalid.length > 0 && (
+            <div
+              ref={summary}
+              tabIndex={-1}
+              role="group"
+              aria-labelledby="contact-errors-title"
+              className="flex flex-col gap-3 border-2 border-danger bg-surface rounded-card p-4 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink md:p-8"
+            >
+              <h3 id="contact-errors-title" className="text-body text-ink">
+                {form.summaryTitle}
+              </h3>
+              <ul className="flex flex-col gap-2">
+                {invalid.map((name) => (
+                  <li key={name}>
+                    <a
+                      href={`#contact-${name}`}
+                      onClick={goTo(name)}
+                      className="text-caption text-danger underline outline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                    >
+                      {message(name)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {state.status !== "success" && (
+          <form
+            noValidate
+            action={formAction}
+            onSubmit={handleSubmit}
+            className="flex w-full flex-col gap-6 border border-t-4 border-line border-t-accent bg-surface rounded-card p-4 md:p-8"
+          >
+            {/* key: після відповіді поля створюються з поверненими значеннями. */}
+            <div key={state.attempt} className="flex flex-col gap-6">
+              <div className="grid items-start gap-6 md:grid-cols-2">
+                <FormField
+                  variant="name"
+                  label={form.name.label}
+                  placeholder={form.name.placeholder}
+                  {...field("name")}
+                />
+                <FormField
+                  variant="email"
+                  label={form.email.label}
+                  placeholder={form.email.placeholder}
+                  {...field("email")}
+                />
+              </div>
+              <FormField
+                variant="interest"
+                label={form.interest.label}
+                placeholder={form.interest.placeholder}
+                options={[...form.interest.options]}
+                {...field("interest")}
+              />
+              <FormField
+                variant="project"
+                label={form.message.label}
+                placeholder={form.message.placeholder}
+                counterText={form.counter}
+                {...field("message")}
+              />
+            </div>
+            {/* Пастка для ботів: людина її не бачить і не потрапляє в неї. */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-topic_ref">{form.trapLabel}</label>
+              <input
+                id="contact-topic_ref"
+                name="topic_ref"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={pending}
+            >
+              {pending ? form.sending : form.submit}
+            </Button>
+            <div className="flex flex-col gap-3 text-center">
+              <p className="text-caption text-ink-muted">{form.note}</p>
+              {/* Посиланням на Datenschutz стане, коли буде сторінка. */}
+              <p className="text-caption text-ink-muted">{form.privacy}</p>
+            </div>
+          </form>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -34,7 +34,7 @@ function FooterLinks({
   reason: string;
 }) {
   return (
-    <ul className="flex flex-col gap-2 md:flex-row md:gap-6">
+    <ul className="flex flex-wrap gap-x-6 gap-y-2">
       {items.map(({ label, href }) => (
         <li key={label}>
           {href ? (
@@ -66,16 +66,16 @@ function FooterLinks({
 export function Footer({ locale }: { locale: Locale }) {
   const reason = content[locale].footer.linkReason;
   const row =
-    "flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between";
+    "flex flex-col items-start gap-2 md:flex-row md:items-center md:justify-between";
 
   return (
     <footer
       id="footer"
-      className="bg-primary px-4 py-8 text-caption text-canvas md:px-8 lg:px-page"
+      className="bg-primary px-4 py-6 text-caption text-canvas md:px-8 md:py-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-6">
+      <div className="mx-auto flex max-w-page flex-col gap-4 md:gap-6">
         <div className={row}>
-          <p className="font-display text-heading">Olha Zorina</p>
+          <p className="font-display text-lead md:text-heading">Olha Zorina</p>
           <FooterLinks items={contacts} reason={reason} />
         </div>
         <div className={`${row} border-t border-accent pt-4`}>

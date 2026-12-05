@@ -34,7 +34,7 @@ const description = `
 
 ## Токени
 
-Кольори: \`accent\`, \`primary\`, \`ink\`, \`ink-muted\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-caption\` (звичайна), \`text-body\` (велика), шрифт \`font-sans\`, при наведенні \`font-strong\` і \`tracking-hover\`. Відступи: звичайна \`px-4 py-3\`, велика \`px-8 py-4\`, проміжок до пояснення \`gap-2\`, між текстом і стрілкою \`gap-3\`.
+Кольори: \`accent\`, \`primary\`, \`ink\`, \`ink-muted\`, \`line\`. Радіус: \`rounded-control\`. Текст: \`text-caption\` (звичайна), \`text-body\` (велика; нижче \`md\` — \`text-caption\`), шрифт \`font-sans\`, при наведенні \`font-strong\` і \`tracking-hover\`. Відступи: звичайна \`px-4 py-3\`, велика \`px-8 py-4\` (нижче \`md\` — як звичайна), проміжок до пояснення \`gap-2\`, між текстом і стрілкою \`gap-3\`.
 
 ## Коли використовувати
 

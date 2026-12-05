@@ -31,7 +31,7 @@ const base =
 
 const sizes: Record<ButtonSize, string> = {
   md: "px-4 py-3 text-caption",
-  lg: "px-8 py-4 text-body",
+  lg: "px-4 py-3 text-caption md:px-8 md:py-4 md:text-body",
 };
 
 // Жирніший текст із трекінгом при наведенні, однаково для всіх варіантів.
@@ -116,7 +116,8 @@ export function Button({
     <>
       {/* Невидима копія тримає ширину жирного тексту, щоб кнопка не росла. */}
       {/* У текстової текст притиснутий до стрілки, щоб проміжок не змінювався. */}
-      <span className={`grid ${variant === "text" ? "justify-items-end" : "justify-items-center"}`}>
+      {/* items-center: жирна копія може займати більше рядків, ніж видимий текст. */}
+      <span className={`grid items-center ${variant === "text" ? "justify-items-end text-right" : "justify-items-center text-center"}`}>
         <span
           aria-hidden="true"
           className="invisible col-start-1 row-start-1 font-strong tracking-hover"

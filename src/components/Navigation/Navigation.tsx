@@ -43,7 +43,7 @@ const interactive =
   "font-sans text-caption rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
-const itemBase = `${interactive} block px-4 py-3`;
+const itemBase = `${interactive} block px-3 py-2 md:px-4 md:py-3`;
 // group вмикає hover напису (HoverLabel), тому вимкнені елементи його не мають.
 const itemDisabled = "cursor-not-allowed text-ink-muted";
 const itemDefault = "text-ink";
@@ -63,12 +63,12 @@ export function HoverLabel({
   active?: boolean;
 }) {
   return (
-    <span className="grid items-center justify-items-center whitespace-nowrap">
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead">
+    <span className="grid items-center justify-items-center whitespace-nowrap max-md:justify-items-start">
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead max-md:text-caption max-md:font-strong">
         {children}
       </span>
       <span
-        className={`col-start-1 row-start-1 group-hover:text-lead group-hover:underline group-focus-visible:underline ${active ? "text-lead" : ""}`}
+        className={`col-start-1 row-start-1 group-hover:underline group-focus-visible:underline md:group-hover:text-lead ${active ? "text-lead max-md:text-caption max-md:font-strong" : ""}`}
       >
         {children}
       </span>
@@ -107,8 +107,19 @@ export function Navigation({
       navRef.current?.querySelector("button")?.focus();
     };
 
+    // Меню закривається, коли торкнулися, клацнули або перейшли фокусом поза нього.
+    const handleOutside = (event: Event) => {
+      if (!navRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("focusin", handleOutside);
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("focusin", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open]);
 
   return (
@@ -128,7 +139,7 @@ export function Navigation({
           onClick={() => {
             if (!disabled) setOpen((value) => !value);
           }}
-          className={`${interactive} border-2 px-4 py-3 ${
+          className={`${interactive} border-2 px-3 py-2 ${
             disabled
               ? `${itemDisabled} border-line`
               : "group cursor-pointer border-ink-muted text-ink"

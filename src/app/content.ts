@@ -143,7 +143,8 @@ export const content = {
           message: "Опишіть коротко вашу ідею в повідомленні.",
           messageLong: "Повідомлення має містити не більше 1000 символів."
         },
-        success: "Заявку надіслано. Я прочитаю її й відповім на вашу електронну пошту протягом одного робочого дня.",
+        successTitle: "Заявку надіслано",
+        successText: "Я прочитаю її й відповім на вашу електронну пошту протягом одного робочого дня.",
         failure: "Заявка не надіслалася через збій. Спробуйте ще раз або напишіть на olha@olhazorina.de."
       },
     },
@@ -280,7 +281,8 @@ export const content = {
           message: "Briefly describe your idea in the message.",
           messageLong: "The message can be up to 1000 characters long."
         },
-        success: "Your enquiry has been sent. I’ll read it and reply to your email address within one business day.",
+        successTitle: "Your enquiry has been sent",
+        successText: "I’ll read it and reply to your email address within one business day.",
         failure: "Your enquiry wasn’t sent because of a technical problem. Try again or write to olha@olhazorina.de."
       },
     },
@@ -417,7 +419,8 @@ export const content = {
           message: "Beschreiben Sie Ihre Idee kurz in der Nachricht.",
           messageLong: "Die Nachricht darf höchstens 1000 Zeichen lang sein."
         },
-        success: "Ihre Anfrage wurde gesendet. Ich lese sie und antworte Ihnen innerhalb eines Werktags per E-Mail.",
+        successTitle: "Ihre Anfrage wurde gesendet",
+        successText: "Ich lese sie und antworte Ihnen innerhalb eines Werktags per E-Mail.",
         failure: "Ihre Anfrage wurde wegen einer technischen Störung nicht gesendet. Versuchen Sie es erneut oder schreiben Sie an olha@olhazorina.de."
       },
     },

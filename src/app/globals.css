@@ -54,10 +54,10 @@
   --tracking-*: initial;
   --tracking-label: 0.03em; /* напівжирні підписи, наприклад «Роблю» */
   --tracking-caps: 0.04em; /* великі літери, наприклад рухомий рядок */
-  --tracking-hover: 1.5px; /* tracking-hover: кнопка при наведенні */
+  --tracking-hover: 1.5px; /* tracking-hover: кнопка без наведення */
 
   /* Жирність для окремих випадків: font-strong */
-  --font-weight-strong: 600; /* кнопка при наведенні */
+  --font-weight-strong: 600; /* кнопка без наведення */
 
   /* Радіуси: кути в макеті прямі */
   --radius-*: initial;

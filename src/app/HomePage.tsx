@@ -11,6 +11,8 @@ import type { Locale } from "./content";
 
 // Відгуки сховані, доки немає справжніх: тексти в content.ts вигадані.
 const showTestimonials = false;
+// Роботи сховані, доки в секції лише заголовок.
+const showWorks = false;
 
 /** Головна сторінка: секції по порядку; тексти беруться з `content.ts` за мовою. */
 export function HomePage({ locale }: { locale: Locale }) {
@@ -23,7 +25,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Services locale={locale} />
         <RibbonStrip locale={locale} />
         <About locale={locale} />
-        <Works locale={locale} />
+        {showWorks && <Works locale={locale} />}
         {showTestimonials && <Testimonials locale={locale} />}
         <Contact locale={locale} />
       </main>

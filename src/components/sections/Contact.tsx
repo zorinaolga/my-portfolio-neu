@@ -73,9 +73,10 @@ export function Contact({ locale }: { locale: Locale }) {
 
   // Після кожної невдалої спроби фокус переходить на зведення помилок.
   // Повідомлення про збій стоїть над формою: прокручуємо, щоб його було видно.
+  // Після успіху форма зникає й сторінка коротшає, тому прокручуємо так само.
   useEffect(() => {
     if (state.status === "invalid") summary.current?.focus();
-    if (state.status === "failure")
+    if (state.status === "failure" || state.status === "success")
       result.current?.scrollIntoView({ block: "center" });
   }, [state]);
 
@@ -118,18 +119,21 @@ export function Contact({ locale }: { locale: Locale }) {
       className="px-4 py-section md:px-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col items-center gap-8">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <h2 id="contact-title" className="text-heading text-primary">
-            {title}
-          </h2>
-          <p className="text-caption text-ink-muted">{form.emailLabel}</p>
-          <a
-            href={`mailto:${email}`}
-            className="text-body underline outline-offset-2 hover:text-primary focus-visible:outline-2 focus-visible:outline-ink"
-          >
-            {email}
-          </a>
-        </div>
+        {/* Після успіху заклик зникає: замість нього заголовок про надсилання. */}
+        {state.status !== "success" && (
+          <div className="flex flex-col items-center gap-3 text-center">
+            <h2 id="contact-title" className="text-heading text-primary">
+              {title}
+            </h2>
+            <p className="text-caption text-ink-muted">{form.emailLabel}</p>
+            <a
+              href={`mailto:${email}`}
+              className="text-body underline outline-offset-2 hover:text-primary focus-visible:outline-2 focus-visible:outline-ink"
+            >
+              {email}
+            </a>
+          </div>
+        )}
 
         <div className="flex w-full flex-col gap-6 md:w-3/4 xl:w-3/5">
           {/* Область завжди в DOM, щоб скрінрідер прочитав результат. */}
@@ -138,7 +142,14 @@ export function Contact({ locale }: { locale: Locale }) {
             role="status"
             className={`text-center text-body empty:-mb-6 ${state.status === "failure" ? "text-danger" : "text-ink"}`}
           >
-            {state.status === "success" && form.success}
+            {state.status === "success" && (
+              <div className="flex flex-col gap-3">
+                <h2 id="contact-title" className="text-heading text-primary">
+                  {form.successTitle}
+                </h2>
+                <p>{form.successText}</p>
+              </div>
+            )}
             {state.status === "failure" && form.failure}
           </div>
 
@@ -220,6 +231,7 @@ export function Contact({ locale }: { locale: Locale }) {
             </div>
             <Button
               type="submit"
+              variant="text"
               size="lg"
               className="w-full"
               disabled={pending}

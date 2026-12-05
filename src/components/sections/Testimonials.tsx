@@ -39,6 +39,7 @@ export function Testimonials({ locale }: { locale: Locale }) {
         {/* Кнопка вимкнена, доки немає форми чи адреси для звʼязку. */}
         <div className="self-center">
           <Button
+            variant="text"
             size="lg"
             align="center"
             disabled

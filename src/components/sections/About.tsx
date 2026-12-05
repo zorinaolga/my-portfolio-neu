@@ -52,7 +52,7 @@ export function About({ locale }: { locale: Locale }) {
           </ul>
         </div>
         <div className="self-center">
-          <Button href="#contact" size="lg">
+          <Button href="#contact" variant="text" size="lg">
             {text.about.button}
           </Button>
         </div>

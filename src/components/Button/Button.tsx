@@ -34,22 +34,23 @@ const sizes: Record<ButtonSize, string> = {
   lg: "px-4 py-3 text-caption md:px-8 md:py-4 md:text-body",
 };
 
-// Жирніший текст із трекінгом при наведенні, однаково для всіх варіантів.
-const hoverText = "hover:font-strong hover:tracking-hover";
+// Спочатку жирніший текст із трекінгом, при наведенні слова звужуються.
+const wideText = "not-hover:font-strong not-hover:tracking-hover";
+const wideDisabled = "font-strong tracking-hover";
 
 // Обводка при наведенні товщає всередину (inset-ring), тому кнопка не стрибає.
 const variants: Record<ButtonVariant, { active: string; disabled: string }> = {
   primary: {
-    active: `cursor-pointer border-accent text-ink inset-ring-accent hover:inset-ring-2 ${hoverText}`,
-    disabled: "border-line text-ink-muted cursor-not-allowed",
+    active: `cursor-pointer border-accent text-ink inset-ring-accent hover:inset-ring-2 ${wideText}`,
+    disabled: `border-line text-ink-muted cursor-not-allowed ${wideDisabled}`,
   },
   secondary: {
-    active: `cursor-pointer border-ink-muted text-ink inset-ring-ink-muted hover:inset-ring-2 ${hoverText}`,
-    disabled: "border-line text-ink-muted cursor-not-allowed",
+    active: `cursor-pointer border-ink-muted text-ink inset-ring-ink-muted hover:inset-ring-2 ${wideText}`,
+    disabled: `border-line text-ink-muted cursor-not-allowed ${wideDisabled}`,
   },
   text: {
-    active: `cursor-pointer border-transparent text-primary ${hoverText}`,
-    disabled: "border-transparent text-ink-muted cursor-not-allowed",
+    active: `cursor-pointer border-transparent text-primary ${wideText}`,
+    disabled: `border-transparent text-ink-muted cursor-not-allowed ${wideDisabled}`,
   },
 };
 

@@ -6,8 +6,12 @@ type FooterLinkItem = {
   href?: string;
 };
 
-// Адрес профілів і юридичних сторінок ще немає: додати href, коли зʼявляться.
-const social: FooterLinkItem[] = [{ label: "LinkedIn" }, { label: "Behance" }];
+const contacts: FooterLinkItem[] = [
+  { label: "olha@olhazorina.de", href: "mailto:olha@olhazorina.de" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/olha-zorina/" },
+  { label: "Behance", href: "https://www.behance.net/1f2583ab" },
+];
+// Юридичних сторінок ще немає: додати href, коли зʼявляться.
 const legal: FooterLinkItem[] = [
   { label: "Impressum" },
   { label: "Datenschutz" },
@@ -58,7 +62,7 @@ function FooterLinks({
   );
 }
 
-/** Футер: імʼя й профілі, під кораловою лінією рік і юридичні сторінки. */
+/** Футер: імʼя, пошта й профілі, під кораловою лінією рік і юридичні сторінки. */
 export function Footer({ locale }: { locale: Locale }) {
   const reason = content[locale].footer.linkReason;
   const row =
@@ -72,7 +76,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="mx-auto flex max-w-page flex-col gap-6">
         <div className={row}>
           <p className="font-display text-heading">Olha Zorina</p>
-          <FooterLinks items={social} reason={reason} />
+          <FooterLinks items={contacts} reason={reason} />
         </div>
         <div className={`${row} border-t border-accent pt-4`}>
           <p>© {year}</p>

@@ -123,12 +123,12 @@ UX/UI дизайн · ШІ-контент. Декоративна, з кнопк
 
 ### 9. Футер (`footer`)
 
-Фон `primary`, текст `canvas`. Перший ряд: імʼя шрифтом Aboreto, LinkedIn і Behance. Під кораловою лінією: рік, Impressum і Datenschutz.
+Фон `primary`, текст `canvas`. Перший ряд: імʼя шрифтом Aboreto, пошта olha@olhazorina.de, LinkedIn і Behance. Під кораловою лінією: рік, Impressum і Datenschutz.
 
 - **375:** усе одне під одним.
 - **768, 1024, 1440:** два ряди: в кожному ліворуч імʼя або рік, праворуч посилання.
 
-Адрес поки немає, тому всі чотири посилання вимкнені з поясненням «Посилання ще готується.» (`footer.linkReason` у `content.ts`). Щоб увімкнути, додати `href` у `src/components/sections/Footer.tsx`. Контур фокусу тут `canvas`.
+Пошта, LinkedIn і Behance працюють. Сторінок Impressum і Datenschutz ще немає, тому ці два посилання вимкнені з поясненням «Посилання ще готується.» (`footer.linkReason` у `content.ts`). Щоб увімкнути, додати `href` у `src/components/sections/Footer.tsx`. Контур фокусу тут `canvas`.
 
 ## Ще не вирішено
 

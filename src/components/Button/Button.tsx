@@ -26,7 +26,7 @@ export interface ButtonProps
 }
 
 const base =
-  "inline-flex items-center justify-center gap-3 border-2 bg-transparent font-sans uppercase rounded-control " +
+  "inline-flex items-center justify-center border-2 bg-transparent font-sans uppercase rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
 const sizes: Record<ButtonSize, string> = {
@@ -66,7 +66,7 @@ function Arrow() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-icon-sm w-icon-lg shrink-0"
+      className="ml-3 inline-block h-icon-sm w-icon-lg align-middle"
     >
       <path d="M2 12h43" />
       <path d="M34 4c2 5 6 7 11 8-5 1-9 3-11 8" />
@@ -113,22 +113,43 @@ export function Button({
     .filter(Boolean)
     .join(" ");
 
-  const content = (
-    <>
-      {/* Невидима копія тримає ширину жирного тексту, щоб кнопка не росла. */}
-      {/* У текстової текст притиснутий до стрілки, щоб проміжок не змінювався. */}
-      {/* items-center: жирна копія може займати більше рядків, ніж видимий текст. */}
-      <span className={`grid items-center ${variant === "text" ? "justify-items-end text-right" : "justify-items-center text-center"}`}>
-        <span
-          aria-hidden="true"
-          className="invisible col-start-1 row-start-1 font-strong tracking-hover"
-        >
+  // У текстової стрілка стоїть у рядку після останнього слова, тому кожен
+  // рядок лишається по центру кнопки, на скільки б рядків не переносився текст.
+  let label = children;
+  if (variant === "text") {
+    if (typeof children === "string") {
+      const cut = children.lastIndexOf(" ") + 1;
+      label = (
+        <>
+          {children.slice(0, cut)}
+          <span className="whitespace-nowrap">
+            {children.slice(cut)}
+            <Arrow />
+          </span>
+        </>
+      );
+    } else {
+      label = (
+        <>
           {children}
-        </span>
-        <span className="col-start-1 row-start-1">{children}</span>
+          <Arrow />
+        </>
+      );
+    }
+  }
+
+  const content = (
+    // Невидима копія тримає місце під жирний широкий текст, щоб кнопка не росла.
+    // items-center: копії можуть займати різну кількість рядків.
+    <span className="grid items-center justify-items-center text-center">
+      <span
+        aria-hidden="true"
+        className="invisible col-start-1 row-start-1 font-strong tracking-hover"
+      >
+        {label}
       </span>
-      {variant === "text" && <Arrow />}
-    </>
+      <span className="col-start-1 row-start-1">{label}</span>
+    </span>
   );
 
   // Атрибути посилання; `type` йому не потрібен.

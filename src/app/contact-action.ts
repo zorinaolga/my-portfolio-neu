@@ -30,6 +30,13 @@ const interestLimit = 100;
 const mailFrom = "Портфоліо <forma@send.olhazorina.de>";
 const mailTo = "olha@olhazorina.de";
 
+// Сервер працює за UTC, тому часовий пояс заданий явно.
+const sentAtFormat = new Intl.DateTimeFormat("uk-UA", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "Europe/Berlin",
+});
+
 /** Надсилає лист із заявкою. false: не надіслано, причина в логах сервера. */
 async function sendRequest(
   name: string,
@@ -60,7 +67,7 @@ async function sendRequest(
       to: mailTo,
       replyTo: email,
       subject: `Заявка з сайту від ${subjectName}`,
-      text: `Імʼя: ${name}\nПошта: ${email}\nНапрям: ${interest}\n\nПовідомлення:\n${message}`,
+      text: `Надіслано: ${sentAtFormat.format(new Date())} (за Берліном)\nІмʼя: ${name}\nПошта: ${email}\nНапрям: ${interest}\n\nПовідомлення:\n${message}`,
     });
     if (!error) return true;
     report(error);

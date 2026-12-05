@@ -56,6 +56,7 @@ export function Contact({ locale }: { locale: Locale }) {
   const { title, form } = content[locale].contact;
   const [state, formAction, pending] = useActionState(send, initialState);
   const summary = useRef<HTMLDivElement>(null);
+  const result = useRef<HTMLDivElement>(null);
   // Поля, які людина почала виправляти після останньої відповіді.
   const [edited, setEdited] = useState({
     attempt: 0,
@@ -71,8 +72,11 @@ export function Contact({ locale }: { locale: Locale }) {
   };
 
   // Після кожної невдалої спроби фокус переходить на зведення помилок.
+  // Повідомлення про збій стоїть над формою: прокручуємо, щоб його було видно.
   useEffect(() => {
     if (state.status === "invalid") summary.current?.focus();
+    if (state.status === "failure")
+      result.current?.scrollIntoView({ block: "center" });
   }, [state]);
 
   const field = (name: ContactField) => ({
@@ -130,6 +134,7 @@ export function Contact({ locale }: { locale: Locale }) {
         <div className="flex w-full flex-col gap-6 md:w-3/4 xl:w-3/5">
           {/* Область завжди в DOM, щоб скрінрідер прочитав результат. */}
           <div
+            ref={result}
             role="status"
             className={`text-center text-body empty:-mb-6 ${state.status === "failure" ? "text-danger" : "text-ink"}`}
           >

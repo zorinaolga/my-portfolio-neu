@@ -94,10 +94,17 @@
 - Після змін у компонентах оновлювати його історію й документацію в Storybook (одна історія на компонент, стани через Controls). Після змін у `@theme` оновлювати `src/stories/Tokens.mdx`.
 - `cursor-pointer` на кнопках тимчасовий: коли зʼявиться курсор-крапка з плану сайту, прибрати або замінити.
 
+## Форма заявки
+
+- Серверна функція (Server Action): `submitContact` у `src/app/contact-action.ts`. Перевіряє поля й пастку для ботів, потім надсилає лист.
+- Лист надсилається через Resend (`resend.emails.send()`), простим текстом. Клієнт Resend створюється всередині серверної функції.
+- Ключ у змінній `RESEND_API_KEY`: локально в `.env.local`, для опублікованого сайту в налаштуваннях Vercel (Environment Variables). У код ключ не записувати.
+- Файли `.env*` не відкривати й не читати; вони в `.gitignore`.
+- Відправник `forma@send.olhazorina.de`; домен `send.olhazorina.de` підтверджений у Resend, DNS-записи в IONOS. Отримувач `olha@olhazorina.de`.
+
 ## Посилання
 
 - Опис головної сторінки (секції, розкладки, форма заявки): [docs/homepage.md](docs/homepage.md). Після змін секцій оновлювати його.
-- Форму заявки перевіряє Server Action `src/app/contact-action.ts`; лист вона поки не надсилає.
 - План сайту: [План сайту-портфоліо — Olha Zorina (v2).md](<./План сайту-портфоліо — Olha Zorina (v2).md>)
 - Storybook (локально): `npm run storybook` → http://localhost:6006. Опублікований: https://my-portfolio-neu.vercel.app/storybook (відкритий для всіх; оновлюється разом із сайтом після пушу в `main`).
 - Сторінка токенів: Storybook → Foundations/Tokens (`src/stories/Tokens.mdx`).

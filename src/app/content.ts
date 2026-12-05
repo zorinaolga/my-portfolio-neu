@@ -91,6 +91,9 @@ export const content = {
       button: "Написати мені",
       buttonReason: "Звʼязок через сайт ще готується.",
     },
+    footer: {
+      linkReason: "Посилання ще готується.",
+    },
     works: {
       title: "Вибрані роботи",
     },
@@ -225,6 +228,9 @@ export const content = {
       button: "Write to me",
       buttonReason: "Contact through the site is not ready yet.",
     },
+    footer: {
+      linkReason: "This link is not ready yet.",
+    },
     works: {
       title: "Selected work",
     },
@@ -358,6 +364,9 @@ export const content = {
       ],
       button: "Schreiben Sie mir",
       buttonReason: "Die Kontaktaufnahme über die Website ist noch in Arbeit.",
+    },
+    footer: {
+      linkReason: "Dieser Link ist noch in Arbeit.",
     },
     works: {
       title: "Ausgewählte Arbeiten",

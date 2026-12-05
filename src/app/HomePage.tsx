@@ -28,7 +28,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Contact locale={locale} />
       </main>
 
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

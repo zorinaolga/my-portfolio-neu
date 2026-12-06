@@ -1,12 +1,16 @@
+import characterPoster from "@/assets/ai-3d-poster.webp";
+import fashionPoster from "@/assets/ai-fashion-poster.webp";
 import { content, type Locale } from "@/app/content";
 import { Button } from "@/components/Button/Button";
+import { AiReel } from "./AiReel";
 
 /**
- * Секція «ШІ Контент»: зображення ліворуч (вирівняне по верху), текст і кнопка
- * праворуч (поки внизу; вирівнювання ще можна змінити). Стрілка кнопки
- * дивиться ліворуч, на зображення.
+ * Секція «ШІ Контент»: два вертикальні кадри ліворуч (вирівняні по верху),
+ * текст і кнопка праворуч (поки внизу; вирівнювання ще можна змінити).
+ * Стрілка кнопки дивиться ліворуч, на зображення.
  *
- * Замість зображень поки заглушка: що саме показувати, ще вирішується.
+ * Модний показ іде коротким беззвучним відео з паузою, героїня 3Д лишається
+ * постером, менша й нижча (див. `AiReel`).
  * До `lg` усе йде одне під одним: зображення, заголовок, опис, кнопка.
  */
 export function AiContent({ locale }: { locale: Locale }) {
@@ -18,13 +22,21 @@ export function AiContent({ locale }: { locale: Locale }) {
       aria-labelledby="ai-content-title"
       className="px-4 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-x-4 lg:py-section">
-        {/* Заглушка під майбутні приклади (ШІ-зображення й відео). */}
-        <div
-          role="img"
-          aria-label={text.placeholderAlt}
-          className="aspect-cover w-full bg-surface lg:col-span-6 lg:self-start"
-        />
+      <div className="mx-auto flex max-w-page flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-x-4">
+        <div className="lg:col-span-6 lg:self-start">
+          <AiReel
+            href={text.href}
+            linkLabel={text.button}
+            poster={fashionPoster}
+            mp4="/video/ai-fashion.mp4"
+            webm="/video/ai-fashion.webm"
+            label={text.fashionAlt}
+            still={characterPoster}
+            stillAlt={text.characterAlt}
+            pauseLabel={text.pauseLabel}
+            playLabel={text.playLabel}
+          />
+        </div>
 
         <div className="flex flex-col gap-4 lg:col-span-5 lg:col-start-8 lg:justify-end">
           <h2 id="ai-content-title" className="text-heading text-primary">

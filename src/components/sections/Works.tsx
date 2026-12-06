@@ -25,7 +25,7 @@ export function Works({ locale }: { locale: Locale }) {
       aria-labelledby="works-title"
       className="px-4 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-x-4 lg:gap-y-0 lg:py-section">
+      <div className="mx-auto flex max-w-page flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-x-4 lg:gap-y-0">
         <div className="flex flex-col gap-4 lg:col-span-5 lg:row-start-1">
           <h2 id="works-title" className="text-heading text-primary">
             {text.title}

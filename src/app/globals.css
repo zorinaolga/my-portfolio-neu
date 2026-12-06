@@ -70,6 +70,7 @@
   --aspect-logo: 52 / 66; /* з макета */
   --aspect-cover: 4 / 3; /* обкладинка роботи (запропоновано) */
   --aspect-portrait: 4 / 5; /* портрет (запропоновано) */
+  --aspect-reel: 9 / 16; /* вертикальне відео (запропоновано) */
 
   /* Розміри значків: size-icon-sm, size-icon, size-icon-lg. Лише для значків. */
   --spacing-icon-sm: 1rem;

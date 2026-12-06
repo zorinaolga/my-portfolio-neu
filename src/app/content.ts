@@ -16,7 +16,7 @@ export const content = {
       "Створюю сайти та візуальний контент для вашого бізнесу в єдиному стилі.",
     navigation: [
       { label: "UX/UI Дизайн", href: "#works" },
-      { label: "ШІ Контент", href: "#works" },
+      { label: "ШІ Контент", href: "#ai-content" },
       { label: "Контакти", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, на головну",
@@ -95,7 +95,12 @@ export const content = {
       linkReason: "Посилання ще готується.",
     },
     works: {
-      title: "Вибрані роботи",
+      title: "UX/UI Дизайн",
+      text: "Вебсервіс Miorra та мобільний застосунок RenoFix — два проєкти з різними задачами, сценаріями й інтерфейсами.",
+      button: "Переглянути роботи",
+      miorraAlt: "Вебсервіс Miorra на планшеті",
+      renofixAlt: "Мобільний застосунок RenoFix на телефоні",
+      href: "/works",
     },
     contact: {
       title: "Розкажіть про проєкт",
@@ -154,7 +159,7 @@ export const content = {
       "I create websites and visual content for your business in one consistent style.",
     navigation: [
       { label: "UX/UI Design", href: "#works" },
-      { label: "AI Content", href: "#works" },
+      { label: "AI Content", href: "#ai-content" },
       { label: "Contact", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, home",
@@ -233,7 +238,12 @@ export const content = {
       linkReason: "This link is not ready yet.",
     },
     works: {
-      title: "Selected work",
+      title: "UX/UI Design",
+      text: "The Miorra web service and the RenoFix mobile app are two projects with different goals, scenarios, and interfaces.",
+      button: "View work",
+      miorraAlt: "The Miorra web service on a tablet",
+      renofixAlt: "The RenoFix mobile app on a phone",
+      href: "/en/works",
     },
     contact: {
       title: "Tell me about your project",
@@ -292,7 +302,7 @@ export const content = {
       "Ich gestalte Websites und visuelle Inhalte für Ihr Unternehmen in einem einheitlichen Stil.",
     navigation: [
       { label: "UX/UI-Design", href: "#works" },
-      { label: "KI-Content", href: "#works" },
+      { label: "KI-Content", href: "#ai-content" },
       { label: "Kontakt", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, zur Startseite",
@@ -371,7 +381,12 @@ export const content = {
       linkReason: "Dieser Link ist noch in Arbeit.",
     },
     works: {
-      title: "Ausgewählte Arbeiten",
+      title: "UX/UI-Design",
+      text: "Der Webservice Miorra und die mobile App RenoFix sind zwei Projekte mit unterschiedlichen Aufgaben, Szenarien und Oberflächen.",
+      button: "Arbeiten ansehen",
+      miorraAlt: "Der Webservice Miorra auf einem Tablet",
+      renofixAlt: "Die mobile App RenoFix auf einem Smartphone",
+      href: "/de/works",
     },
     contact: {
       title: "Erzählen Sie mir von Ihrem Projekt",

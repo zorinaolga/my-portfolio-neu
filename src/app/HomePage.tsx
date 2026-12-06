@@ -11,8 +11,8 @@ import type { Locale } from "./content";
 
 // Відгуки сховані, доки немає справжніх: тексти в content.ts вигадані.
 const showTestimonials = false;
-// Роботи сховані, доки в секції лише заголовок.
-const showWorks = false;
+// Секція «Роботи»: опис, кнопка й зображення двох проєктів.
+const showWorks = true;
 
 /** Головна сторінка: секції по порядку; тексти беруться з `content.ts` за мовою. */
 export function HomePage({ locale }: { locale: Locale }) {

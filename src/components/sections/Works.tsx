@@ -1,8 +1,23 @@
+import Image from "next/image";
+import Link from "next/link";
+import miorra from "@/assets/work-miorra-tablet.webp";
+import renofix from "@/assets/work-renofix-phone.webp";
 import { content, type Locale } from "@/app/content";
+import { Button } from "@/components/Button/Button";
 
-/** Вибрані роботи. Поки лише заголовок. */
+/**
+ * Секція «UX/UI Дизайн»: опис, кнопка й два зображення (планшет Miorra,
+ * телефон RenoFix). Сама секція на наведення не реагує: зображення
+ * збільшуються, коли курсор на них або в зоні навколо, а кнопка має власну
+ * анімацію. Клік по зображенню веде туди ж, куди кнопка.
+ *
+ * Від `lg` композиція асиметрична (як у ваєрфреймі): текст ліворуч, зображення
+ * біля правого краю, планшет починається на рівні останнього рядка опису.
+ * До `lg` (768 і вужче) усе йде одне під одним: заголовок, опис, зображення,
+ * кнопка.
+ */
 export function Works({ locale }: { locale: Locale }) {
-  const text = content[locale];
+  const text = content[locale].works;
 
   return (
     <section
@@ -10,10 +25,49 @@ export function Works({ locale }: { locale: Locale }) {
       aria-labelledby="works-title"
       className="px-4 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto max-w-page">
-        <h2 id="works-title" className="text-heading text-primary">
-          {text.works.title}
-        </h2>
+      <div className="mx-auto flex max-w-page flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-x-4 lg:gap-y-0 lg:py-section">
+        <div className="flex flex-col gap-4 lg:col-span-5 lg:row-start-1">
+          <h2 id="works-title" className="text-heading text-primary">
+            {text.title}
+          </h2>
+          <p className="text-body">{text.text}</p>
+        </div>
+
+        {/*
+          Те саме посилання, що й кнопка, для миші: `tabIndex={-1}` прибирає
+          його з Tab (щоб не було двох однакових зупинок), а скрінрідер
+          читає зображення й видимий лише йому підпис, куди веде клік.
+          Від `lg` верх посилання зсунуто вгору на останній рядок опису.
+        */}
+        <Link
+          href={text.href}
+          tabIndex={-1}
+          className="group flex justify-center p-4 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:-mt-8 lg:justify-end lg:p-8 lg:pt-0"
+        >
+          <div className="relative w-5/6 lg:w-2/3">
+            <div className="transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <Image
+                src={miorra}
+                alt={text.miorraAlt}
+                sizes="(min-width: 1024px) 20vw, 80vw"
+                className="h-auto w-5/6"
+              />
+              <Image
+                src={renofix}
+                alt={text.renofixAlt}
+                sizes="(min-width: 1024px) 12vw, 35vw"
+                className="absolute right-0 bottom-1/24 h-auto w-4/11"
+              />
+            </div>
+          </div>
+          <span className="sr-only">{text.button}</span>
+        </Link>
+
+        <div className="flex lg:col-span-5 lg:row-start-2 lg:mt-4 lg:self-start">
+          <Button variant="text" size="lg" href={text.href} className="-ml-4">
+            {text.button}
+          </Button>
+        </div>
       </div>
     </section>
   );

@@ -71,28 +71,31 @@ export function AiReel({
     // колонки 4-7 і рядки 3-5. Однакові розміри, тому лівий верхній кут відео
     // лягає на нижню третину й праву чверть статичного кадру.
     <div className="relative isolate w-5/8 max-lg:mx-auto lg:ml-auto lg:w-6/11">
-      <Link href={href} tabIndex={-1} className="group relative grid grid-cols-7">
-        <Image
-          src={still}
-          alt={stillAlt}
-          sizes="(min-width: 1024px) 12vw, 28vw"
-          className={`col-span-4 col-start-1 row-span-3 row-start-1 aspect-reel h-auto w-full object-cover ${zoom}`}
-        />
-        <div className={`relative z-10 col-span-4 col-start-4 row-span-3 row-start-3 ${zoom}`}>
-          <video
-            ref={video}
-            poster={poster.src}
-            muted
-            playsInline
-            onEnded={() => setPlaying(false)}
-            preload="metadata"
-            role="img"
-            aria-label={label}
-            className="aspect-reel h-auto w-full object-cover"
-          >
-            <source src={webm} type="video/webm" />
-            <source src={mp4} type="video/mp4" />
-          </video>
+      <Link href={href} tabIndex={-1} className="group relative block">
+        {/* Збільшується вся композиція разом: окремо кадри зсувалися один відносно одного й давали смугу на стику. */}
+        <div className={`grid grid-cols-7 will-change-transform ${zoom}`}>
+          <Image
+            src={still}
+            alt={stillAlt}
+            sizes="(min-width: 1024px) 12vw, 28vw"
+            className="col-span-4 col-start-1 row-span-3 row-start-1 aspect-reel h-auto w-full object-cover"
+          />
+          <div className="relative z-10 col-span-4 col-start-4 row-span-3 row-start-3">
+            <video
+              ref={video}
+              poster={poster.src}
+              muted
+              playsInline
+              onEnded={() => setPlaying(false)}
+              preload="metadata"
+              role="img"
+              aria-label={label}
+              className="aspect-reel h-auto w-full object-cover"
+            >
+              <source src={webm} type="video/webm" />
+              <source src={mp4} type="video/mp4" />
+            </video>
+          </div>
         </div>
         {/* Зона наведення: на 24 px (від 1024 на 32 px з боків) ширша за кадри, не додає розмірів. */}
         <span aria-hidden="true" className="absolute -inset-6 lg:-inset-x-8 lg:inset-y-0" />

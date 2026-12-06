@@ -43,13 +43,22 @@ export function AiContent({ locale }: { locale: Locale }) {
             {text.title}
           </h2>
           <p className="text-body">{text.text}</p>
+          {/* Стрілка дивиться на зображення лише від lg, де вони ліворуч; нижче lg вони над текстом, тож стрілка стандартна. */}
           <div className="flex">
             <Button
               variant="text"
               size="lg"
               href={text.href}
+              className="-ml-4 whitespace-nowrap lg:hidden"
+            >
+              {text.button}
+            </Button>
+            <Button
+              variant="text"
+              size="lg"
+              href={text.href}
               arrowDirection="left"
-              className="-ml-4 whitespace-nowrap"
+              className="-ml-4 whitespace-nowrap max-lg:hidden"
             >
               {text.button}
             </Button>

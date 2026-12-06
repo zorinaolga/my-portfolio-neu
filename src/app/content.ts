@@ -96,23 +96,23 @@ export const content = {
     },
     works: {
       title: "UX/UI Дизайн",
-      text: "Вебсервіс Miorra та мобільний застосунок RenoFix — два проєкти з різними задачами, сценаріями й інтерфейсами.",
+      text: "Зрозуміла структура й інтерфейси для цифрових продуктів.",
       button: "Переглянути роботи",
       miorraAlt: "Вебсервіс Miorra на планшеті",
       renofixAlt: "Мобільний застосунок RenoFix на телефоні",
       href: "/works",
     },
-     aiContent: {
+    aiContent: {
       title: "ШІ Контент",
       text: "AI-зображення та короткі відео для товарів, послуг і соцмереж",
       button: "Переглянути роботи",
       fashionAlt: "Модний показ, створений ШІ: сукні змінюють одна одну",
-      characterAlt: "Анімаційна героїня, створена ШІ, п'є каву за столом",
+      characterAlt: "Анімаційна героїня, створена ШІ, пʼє каву за столом",
       pauseLabel: "Зупинити відео",
       playLabel: "Запустити відео",
       href: "/ai-content",
     },
-   contact: {
+    contact: {
       title: "Розкажіть про проєкт",
       form: {
         emailLabel: "або напишіть мені на пошту",
@@ -249,13 +249,13 @@ export const content = {
     },
     works: {
       title: "UX/UI Design",
-      text: "The Miorra web service and the RenoFix mobile app are two projects with different goals, scenarios, and interfaces.",
+      text: "Clear structure and intuitive interfaces for digital products.",
       button: "View work",
       miorraAlt: "The Miorra web service on a tablet",
       renofixAlt: "The RenoFix mobile app on a phone",
       href: "/en/works",
     },
-     aiContent: {
+    aiContent: {
       title: "AI Content",
       text: "AI images and short videos for products, services, and social media",
       button: "View work",
@@ -265,7 +265,7 @@ export const content = {
       playLabel: "Play video",
       href: "/en/ai-content",
     },
-   contact: {
+    contact: {
       title: "Tell me about your project",
       form: {
         emailLabel: "or email me",
@@ -402,13 +402,13 @@ export const content = {
     },
     works: {
       title: "UX/UI-Design",
-      text: "Der Webservice Miorra und die mobile App RenoFix sind zwei Projekte mit unterschiedlichen Aufgaben, Szenarien und Oberflächen.",
+      text: "Klare Struktur und intuitive Benutzeroberflächen für digitale Produkte.",
       button: "Arbeiten ansehen",
       miorraAlt: "Der Webservice Miorra auf einem Tablet",
       renofixAlt: "Die mobile App RenoFix auf einem Smartphone",
       href: "/de/works",
     },
-     aiContent: {
+    aiContent: {
       title: "KI-Content",
       text: "KI-Bilder und kurze Videos für Produkte, Dienstleistungen und Social Media",
       button: "Arbeiten ansehen",
@@ -418,7 +418,7 @@ export const content = {
       playLabel: "Video abspielen",
       href: "/de/ai-content",
     },
-   contact: {
+    contact: {
       title: "Erzählen Sie mir von Ihrem Projekt",
       form: {
         emailLabel: "oder schreiben Sie mir eine E-Mail",

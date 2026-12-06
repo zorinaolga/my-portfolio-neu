@@ -24,7 +24,7 @@ export function Nav({ locale }: { locale: Locale }) {
   return (
     <header
       id="nav"
-      className={`fixed inset-x-0 top-0 z-10 border-b px-4 py-2 md:px-8 lg:px-page ${
+      className={`fixed inset-x-0 top-0 z-10 border-b px-8 py-2 md:px-8 lg:px-page ${
         scrolled ? "border-line bg-canvas" : "border-transparent"
       }`}
     >

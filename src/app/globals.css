@@ -90,7 +90,20 @@
   --spacing-page: 100px; /* px-page: бічні поля сторінки. Лише для сторінок, не для компонентів */
   /* Без цього рядка max-w-page бере --spacing-page (100px), а не ширину контенту. */
   --max-width-page: var(--container-page);
-  --spacing-section: 80px; /* py-section, gap-section: між великими секціями. Лише для сторінок, не для компонентів */
+  /* py-section, gap-section, mt-section: поля секції зверху й знизу та відстані між великими блоками (текст, зображення, кнопка). 40 на 375, 60 від 768, 80 від 1024 (значення змінюються нижче). Лише для сторінок, не для компонентів */
+  --spacing-section: 40px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --spacing-section: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --spacing-section: 80px;
+  }
 }
 
 body {

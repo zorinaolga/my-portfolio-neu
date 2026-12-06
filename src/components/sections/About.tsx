@@ -11,7 +11,7 @@ export function About({ locale }: { locale: Locale }) {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="px-4 py-section md:px-8 lg:px-page"
+      className="px-8 py-section md:px-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col gap-section md:w-3/4 lg:w-full">
         <div className="grid items-center gap-8 lg:grid-cols-2">

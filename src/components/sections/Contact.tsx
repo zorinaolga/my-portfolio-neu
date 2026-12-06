@@ -116,7 +116,7 @@ export function Contact({ locale }: { locale: Locale }) {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="px-4 py-section md:px-8 lg:px-page"
+      className="px-8 py-section md:px-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col items-center gap-8">
         {/* Після успіху заклик зникає: замість нього заголовок про надсилання. */}

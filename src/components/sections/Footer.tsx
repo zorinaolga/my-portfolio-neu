@@ -71,7 +71,7 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer
       id="footer"
-      className="bg-primary px-4 py-6 text-caption text-canvas md:px-8 md:py-8 lg:px-page"
+      className="bg-primary px-8 py-6 text-caption text-canvas md:px-8 md:py-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col gap-4 md:gap-6">
         <div className={row}>

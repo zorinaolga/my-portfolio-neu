@@ -8,7 +8,7 @@ export function Testimonials({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="testimonials-title"
-      className="px-4 py-section md:px-8 lg:px-page"
+      className="px-8 py-section md:px-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col gap-8">
         <div className="flex flex-col gap-3">

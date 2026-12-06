@@ -70,8 +70,8 @@ export function AiReel({
     // Сітка з 7 колонок: статичний кадр займає колонки 1-4 і три рядки, відео
     // колонки 4-7 і рядки 3-5. Однакові розміри, тому лівий верхній кут відео
     // лягає на нижню третину й праву чверть статичного кадру.
-    <div className="relative w-7/10 lg:w-5/11">
-      <Link href={href} tabIndex={-1} className="group grid grid-cols-7">
+    <div className="relative isolate w-5/8 max-md:mx-auto md:w-7/10 lg:ml-auto lg:w-5/11">
+      <Link href={href} tabIndex={-1} className="group relative grid grid-cols-7">
         <Image
           src={still}
           alt={stillAlt}
@@ -94,6 +94,8 @@ export function AiReel({
             <source src={mp4} type="video/mp4" />
           </video>
         </div>
+        {/* Зона наведення: на 24 px (від 1024 на 32 px з боків) ширша за кадри, не додає розмірів. */}
+        <span aria-hidden="true" className="absolute -inset-6 lg:-inset-x-8 lg:inset-y-0" />
         <span className="sr-only">{linkLabel}</span>
       </Link>
       <button

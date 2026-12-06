@@ -34,7 +34,7 @@ export function Hero({ locale }: { locale: Locale }) {
           className="absolute inset-0 size-full object-cover object-bottom"
         />
       </picture>
-      <div className="absolute inset-x-0 top-0 flex h-1/2 flex-col items-center justify-center gap-4 px-4 pt-8 text-center">
+      <div className="absolute inset-x-0 top-0 flex h-1/2 flex-col items-center justify-center gap-4 px-8 pt-8 text-center">
         <h1 className="font-display text-hero whitespace-nowrap text-primary">
           Olha Zorina
         </h1>

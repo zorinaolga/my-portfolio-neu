@@ -20,9 +20,9 @@ export function AiContent({ locale }: { locale: Locale }) {
     <section
       id="ai-content"
       aria-labelledby="ai-content-title"
-      className="px-4 py-section md:px-8 lg:px-page"
+      className="px-8 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-x-4">
+      <div className="mx-auto flex max-w-page flex-col gap-section lg:grid lg:grid-cols-12 lg:gap-x-4">
         <div className="lg:col-span-6 lg:self-start">
           <AiReel
             href={text.href}
@@ -38,11 +38,11 @@ export function AiContent({ locale }: { locale: Locale }) {
           />
         </div>
 
-        <div className="flex flex-col gap-4 lg:col-span-5 lg:col-start-8 lg:justify-end">
-          <h2 id="ai-content-title" className="text-heading text-primary">
+        <div className="flex flex-col lg:col-span-5 lg:col-start-8 lg:justify-end">
+          <h2 id="ai-content-title" className="text-heading text-primary mb-4">
             {text.title}
           </h2>
-          <p className="text-body">{text.text}</p>
+          <p className="text-body mb-section">{text.text}</p>
           {/* Стрілка дивиться на зображення лише від lg, де вони ліворуч; нижче lg вони над текстом, тож стрілка стандартна. */}
           <div className="flex">
             <Button

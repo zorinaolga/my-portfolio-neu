@@ -1,3 +1,4 @@
+import { AiContent } from "@/components/sections/AiContent";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
@@ -26,6 +27,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <RibbonStrip locale={locale} />
         <About locale={locale} />
         {showWorks && <Works locale={locale} />}
+        <AiContent locale={locale} />
         {showTestimonials && <Testimonials locale={locale} />}
         <Contact locale={locale} />
       </main>

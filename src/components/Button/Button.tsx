@@ -23,6 +23,8 @@ export interface ButtonProps
   href?: string;
   /** Вирівнювання вимкненої кнопки та її пояснення: ліворуч або по центру. */
   align?: "start" | "center";
+  /** Куди дивиться стрілка текстової кнопки: праворуч (після тексту) або ліворуч (перед текстом). */
+  arrowDirection?: "right" | "left";
 }
 
 const base =
@@ -55,7 +57,8 @@ const variants: Record<ButtonVariant, { active: string; disabled: string }> = {
 };
 
 // Фігурна стрілка текстової кнопки: прикраса, скрінрідер її не читає.
-function Arrow() {
+function Arrow({ direction }: { direction: "right" | "left" }) {
+  const left = direction === "left";
   return (
     <svg
       aria-hidden="true"
@@ -66,7 +69,7 @@ function Arrow() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="ml-3 inline-block h-icon-sm w-icon-lg align-middle"
+      className={`inline-block h-icon-sm w-icon-lg align-middle ${left ? "mr-3 -scale-x-100" : "ml-3"}`}
     >
       <path d="M2 12h43" />
       <path d="M34 4c2 5 6 7 11 8-5 1-9 3-11 8" />
@@ -85,6 +88,7 @@ export function Button({
   disabledReason,
   href,
   align = "start",
+  arrowDirection = "right",
   className,
   onClick,
   children,
@@ -117,22 +121,40 @@ export function Button({
   // рядок лишається по центру кнопки, на скільки б рядків не переносився текст.
   let label = children;
   if (variant === "text") {
+    const left = arrowDirection === "left";
+    const arrow = <Arrow direction={arrowDirection} />;
     if (typeof children === "string") {
-      const cut = children.lastIndexOf(" ") + 1;
-      label = (
+      // Стрілка тримається за крайнє слово: останнє (праворуч) або перше (ліворуч).
+      const cut = left ? Math.max(children.indexOf(" "), 0) : children.lastIndexOf(" ") + 1;
+      const head = children.slice(0, cut);
+      const tail = children.slice(cut);
+      label = left ? (
         <>
-          {children.slice(0, cut)}
           <span className="whitespace-nowrap">
-            {children.slice(cut)}
-            <Arrow />
+            {arrow}
+            {head}
+          </span>
+          {tail}
+        </>
+      ) : (
+        <>
+          {head}
+          <span className="whitespace-nowrap">
+            {tail}
+            {arrow}
           </span>
         </>
       );
     } else {
-      label = (
+      label = left ? (
+        <>
+          {arrow}
+          {children}
+        </>
+      ) : (
         <>
           {children}
-          <Arrow />
+          {arrow}
         </>
       );
     }

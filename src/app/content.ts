@@ -102,7 +102,14 @@ export const content = {
       renofixAlt: "Мобільний застосунок RenoFix на телефоні",
       href: "/works",
     },
-    contact: {
+     aiContent: {
+      title: "ШІ Контент",
+      text: "AI-зображення та короткі відео для товарів, послуг і соцмереж",
+      button: "Переглянути роботи",
+      placeholderAlt: "Місце для прикладів ШІ-контенту",
+      href: "/ai-content",
+    },
+   contact: {
       title: "Розкажіть про проєкт",
       form: {
         emailLabel: "або напишіть мені на пошту",
@@ -245,7 +252,14 @@ export const content = {
       renofixAlt: "The RenoFix mobile app on a phone",
       href: "/en/works",
     },
-    contact: {
+     aiContent: {
+      title: "AI Content",
+      text: "AI images and short videos for products, services, and social media",
+      button: "View work",
+      placeholderAlt: "Placeholder for AI content examples",
+      href: "/en/ai-content",
+    },
+   contact: {
       title: "Tell me about your project",
       form: {
         emailLabel: "or email me",
@@ -388,7 +402,14 @@ export const content = {
       renofixAlt: "Die mobile App RenoFix auf einem Smartphone",
       href: "/de/works",
     },
-    contact: {
+     aiContent: {
+      title: "KI-Content",
+      text: "KI-Bilder und kurze Videos für Produkte, Dienstleistungen und Social Media",
+      button: "Arbeiten ansehen",
+      placeholderAlt: "Platzhalter für Beispiele von KI-Content",
+      href: "/de/ai-content",
+    },
+   contact: {
       title: "Erzählen Sie mir von Ihrem Projekt",
       form: {
         emailLabel: "oder schreiben Sie mir eine E-Mail",

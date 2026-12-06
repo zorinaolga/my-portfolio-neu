@@ -14,6 +14,7 @@ const description = `
 | \`disabledReason\` | текст пояснення під вимкненою кнопкою | немає |
 | \`align\` | \`start\`, \`center\`: вирівнювання вимкненої кнопки з поясненням | \`start\` |
 | \`href\` | адреса: кнопка стає посиланням | немає |
+| \`arrowDirection\` | \`right\`, \`left\`: куди дивиться стрілка текстової кнопки (ліворуч вона стоїть перед першим словом) | \`right\` |
 
 Решта атрибутів \`<button>\` (\`onClick\`, \`type\`, \`aria-*\`) передаються далі.
 
@@ -75,6 +76,7 @@ const meta = {
     disabledReason: { control: "text" },
     href: { control: "text" },
     align: { control: "select", options: ["start", "center"] },
+    arrowDirection: { control: "select", options: ["right", "left"] },
   },
   args: {
     children: "Написати мені",
@@ -82,6 +84,7 @@ const meta = {
     size: "md",
     disabled: false,
     align: "start",
+    arrowDirection: "right",
     href: undefined,
     disabledReason: "Заповніть форму, щоб надіслати повідомлення.",
   },

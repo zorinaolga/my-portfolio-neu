@@ -22,8 +22,8 @@ export function AiContent({ locale }: { locale: Locale }) {
       aria-labelledby="ai-content-title"
       className="px-8 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-section lg:grid lg:grid-cols-12 lg:gap-x-4">
-        <div className="lg:col-span-6 lg:self-start">
+      <div className="mx-auto flex max-w-page flex-col gap-section lg:grid lg:grid-cols-12 lg:gap-x-0">
+        <div className="lg:col-span-7 lg:self-start lg:pr-split">
           <AiReel
             href={text.href}
             linkLabel={text.button}

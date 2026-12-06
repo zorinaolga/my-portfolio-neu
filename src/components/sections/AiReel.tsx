@@ -70,7 +70,7 @@ export function AiReel({
     // Сітка з 7 колонок: статичний кадр займає колонки 1-4 і три рядки, відео
     // колонки 4-7 і рядки 3-5. Однакові розміри, тому лівий верхній кут відео
     // лягає на нижню третину й праву чверть статичного кадру.
-    <div className="relative isolate w-5/8 max-md:mx-auto md:w-7/10 lg:ml-auto lg:w-5/11">
+    <div className="relative isolate w-5/8 max-lg:mx-auto lg:ml-auto lg:w-6/11">
       <Link href={href} tabIndex={-1} className="group relative grid grid-cols-7">
         <Image
           src={still}

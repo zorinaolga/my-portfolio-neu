@@ -25,7 +25,7 @@ export function Works({ locale }: { locale: Locale }) {
       aria-labelledby="works-title"
       className="px-8 py-section md:px-8 lg:px-page"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-section lg:grid lg:grid-cols-12 lg:gap-x-4 lg:gap-y-0">
+      <div className="mx-auto flex max-w-page flex-col gap-section lg:grid lg:grid-cols-12 lg:gap-0">
         <div className="flex flex-col gap-4 lg:col-span-5 lg:row-start-1">
           <h2 id="works-title" className="text-heading text-primary">
             {text.title}
@@ -42,9 +42,9 @@ export function Works({ locale }: { locale: Locale }) {
         <Link
           href={text.href}
           tabIndex={-1}
-          className="group relative flex justify-center px-6 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:-mt-8 lg:justify-end lg:px-8"
+          className="group relative flex justify-center px-6 lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:ml-split lg:-mt-8 lg:justify-start lg:px-0"
         >
-          <div className="relative w-2/3 md:w-5/6 lg:w-2/3">
+          <div className="relative w-2/3 lg:w-6/11">
             <div className="transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <Image
                 src={miorra}
@@ -61,12 +61,12 @@ export function Works({ locale }: { locale: Locale }) {
             </div>
           </div>
           {/* Зона наведення: на 24 px вище й нижче зображень, не додає висоти. */}
-          <span aria-hidden="true" className="absolute inset-x-0 -inset-y-6 lg:inset-y-0" />
+          <span aria-hidden="true" className="absolute inset-x-0 -inset-y-6 lg:-inset-x-8 lg:inset-y-0" />
           <span className="sr-only">{text.button}</span>
         </Link>
 
         <div className="flex lg:col-span-5 lg:row-start-2 lg:mt-section lg:self-start">
-          <Button variant="text" size="lg" href={text.href} className="-ml-4">
+          <Button variant="text" size="lg" href={text.href} className="-ml-4 whitespace-nowrap">
             {text.button}
           </Button>
         </div>

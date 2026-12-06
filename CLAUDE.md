@@ -90,6 +90,7 @@
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку (`project` і `company` захищає ліміт символів; помилка там лише з власним `errorText`, наприклад для порожнього повідомлення).
 - Фокус: `outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink`.
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`, звʼязане `aria-describedby`), не через атрибут `disabled`. Вимкнене посилання так само: `aria-disabled`, `role="link"`, `tabIndex={0}`, без `href`.
+- Посилання-дублікат кнопки для миші (`tabIndex={-1}`, наприклад із зображеннями в секції «Роботи») стану disabled не має. Скрінрідер читає його `alt` і прихований підпис (`sr-only`).
 - Картинки лежать у `src/assets` та імпортуються: `import logo from "@/assets/logo.svg"`.
 - Після змін у компонентах оновлювати його історію й документацію в Storybook (одна історія на компонент, стани через Controls). Після змін у `@theme` оновлювати `src/stories/Tokens.mdx`.
 - `cursor-pointer` на кнопках тимчасовий: коли зʼявиться курсор-крапка з плану сайту, прибрати або замінити.

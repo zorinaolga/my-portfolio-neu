@@ -15,10 +15,10 @@ export const content = {
     description:
       "Створюю сайти та візуальний контент для вашого бізнесу в єдиному стилі.",
     navigation: [
-      { label: "Веб-дизайн", href: "#works" },
-      { label: "ШІ Контент", href: "#ai-content" },
-      { label: "Про мене", href: "#about" },
-      { label: "Контакти", href: "#contact" },
+      { label: "Веб-дизайн", href: "/#works" },
+      { label: "ШІ Контент", href: "/#ai-content" },
+      { label: "Про мене", href: "/#about" },
+      { label: "Контакти", href: "/#contact" },
     ],
     logoLabel: "Olha Zorina, на головну",
     menuLabel: "Меню",
@@ -169,10 +169,10 @@ export const content = {
     description:
       "I create websites and visual content for your business in one consistent style.",
     navigation: [
-      { label: "Web Design", href: "#works" },
-      { label: "AI Content", href: "#ai-content" },
-      { label: "About Me", href: "#about" },
-      { label: "Contact", href: "#contact" },
+      { label: "Web Design", href: "/en#works" },
+      { label: "AI Content", href: "/en#ai-content" },
+      { label: "About Me", href: "/en#about" },
+      { label: "Contact", href: "/en#contact" },
     ],
     logoLabel: "Olha Zorina, home",
     menuLabel: "Menu",
@@ -323,10 +323,10 @@ export const content = {
     description:
       "Ich gestalte Websites und visuelle Inhalte für Ihr Unternehmen in einem einheitlichen Stil.",
     navigation: [
-      { label: "Webdesign", href: "#works" },
-      { label: "KI-Content", href: "#ai-content" },
-      { label: "Über mich", href: "#about" },
-      { label: "Kontakt", href: "#contact" },
+      { label: "Webdesign", href: "/de#works" },
+      { label: "KI-Content", href: "/de#ai-content" },
+      { label: "Über mich", href: "/de#about" },
+      { label: "Kontakt", href: "/de#contact" },
     ],
     logoLabel: "Olha Zorina, zur Startseite",
     menuLabel: "Menü",

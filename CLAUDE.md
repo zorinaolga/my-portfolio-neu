@@ -87,6 +87,7 @@
 - Ширини курсу: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
 - Секції сторінки лежать у `src/components/sections/`; це не компоненти системи, історій у Storybook вони не потребують. Токени розкладки в них дозволені.
 - Готові компоненти використовувати замість нових.
+- Шапка і футер — лише в `src/app/(uk)/layout.tsx`, `src/app/(en)/layout.tsx` і `src/app/(de)/layout.tsx`, сторінки їх не повторюють.
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку (`project` і `company` захищає ліміт символів; помилка там лише з власним `errorText`, наприклад для порожнього повідомлення).
 - Фокус: `outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink`.
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`, звʼязане `aria-describedby`), не через атрибут `disabled`. Вимкнене посилання так само: `aria-disabled`, `role="link"`, `tabIndex={0}`, без `href`.
@@ -106,6 +107,7 @@
 ## Посилання
 
 - Опис головної сторінки (секції, розкладки, форма заявки): [docs/homepage.md](docs/homepage.md). Після змін секцій оновлювати його.
+- Спільне для всіх сторінок (навігація й футер): [docs/layout.md](docs/layout.md).
 - План сайту: [План сайту-портфоліо — Olha Zorina (v2).md](<./План сайту-портфоліо — Olha Zorina (v2).md>)
 - Storybook (локально): `npm run storybook` → http://localhost:6006. Опублікований: https://my-portfolio-neu.vercel.app/storybook (відкритий для всіх; оновлюється разом із сайтом після пушу в `main`).
 - Сторінка токенів: Storybook → Foundations/Tokens (`src/stories/Tokens.mdx`).

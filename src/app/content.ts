@@ -9,6 +9,13 @@ export const homePaths = {
   de: "/de",
 } as const satisfies Record<Locale, string>;
 
+/** Адреси сторінок «Про мене» за мовами. */
+export const aboutPaths = {
+  uk: "/about",
+  en: "/en/about",
+  de: "/de/about",
+} as const satisfies Record<Locale, string>;
+
 // Сторінок напрямів ще немає, тому пункти меню ведуть на якорі секцій.
 export const content = {
   uk: {
@@ -17,7 +24,7 @@ export const content = {
     navigation: [
       { label: "Веб-дизайн", href: "/#works" },
       { label: "ШІ Контент", href: "/#ai-content" },
-      { label: "Про мене", href: "/#about" },
+      { label: "Про мене", href: "/about" },
       { label: "Контакти", href: "/#contact" },
     ],
     logoLabel: "Olha Zorina, на головну",
@@ -43,28 +50,10 @@ export const content = {
     },
     about: {
       title: "Хто я",
-      photoAlt: "Портрет Ольги",
       paragraphs: [
-        "Мене звати Ольга. Після переїзду з України до Німеччини я вирішила професійно займатися дизайном.",
-        "До цього я працювала в торгівлі та B2B-продажах. Цей досвід допомагає мені розуміти потреби бізнесу, очікування клієнтів і те, що впливає на їхній вибір.",
-        "Сьогодні я створюю сайти та візуальний контент, які допомагають бізнесу зрозуміло й привабливо представляти свою пропозицію онлайн.",
+        "Я Ольга. Досвід у торгівлі та B2B-продажах навчив мене дивитися на сайт очима вашого покупця. Спершу розбираюся в завданні, потім беруся за дизайн і доводжу його до результату.",
       ],
       button: "Обговорити проєкт",
-      whyTitle: "Чому варто працювати зі мною",
-      reasons: [
-        {
-          title: "Сайт і контент в одному стилі.",
-          text: "Вам не доведеться пояснювати свою ідею кільком виконавцям та узгоджувати їхню роботу.",
-        },
-        {
-          title: "Починаю з вашого клієнта.",
-          text: "Спочатку зʼясовую, кому і що ви пропонуєте, а вже потім працюю над проєктом.",
-        },
-        {
-          title: "Зручність на будь-якому пристрої.",
-          text: "Проєктую сайт так, щоб ваші клієнти могли легко знайти потрібну інформацію та звʼязатися з вами як із телефона, так і з компʼютера.",
-        },
-      ],
     },
     testimonials: {
       title: "Відгуки",
@@ -171,7 +160,7 @@ export const content = {
     navigation: [
       { label: "Web Design", href: "/en#works" },
       { label: "AI Content", href: "/en#ai-content" },
-      { label: "About Me", href: "/en#about" },
+      { label: "About Me", href: "/en/about" },
       { label: "Contact", href: "/en#contact" },
     ],
     logoLabel: "Olha Zorina, home",
@@ -197,28 +186,10 @@ export const content = {
     },
     about: {
       title: "About me",
-      photoAlt: "Portrait of Olha",
       paragraphs: [
-        "My name is Olha. After moving from Ukraine to Germany, I decided to pursue a career in design.",
-        "Before that, I worked in commerce and B2B sales. This experience helps me understand what businesses need, what their customers expect, and what influences their decisions.",
-        "Today, I create websites and visual content that help businesses present their offering clearly and attractively online.",
+        "I’m Olha. My experience in retail and B2B sales helps me see a website through your customers’ eyes. First I get to know what you need, then I design and see it through to the finished result.",
       ],
       button: "Discuss your project",
-      whyTitle: "Why work with me",
-      reasons: [
-        {
-          title: "Your website and content, in one consistent style.",
-          text: "You won’t have to explain your vision to several providers or coordinate their work.",
-        },
-        {
-          title: "I start by understanding your customers.",
-          text: "First, I clarify who you serve and what you offer. Then I move on to the project.",
-        },
-        {
-          title: "Easy to use on any device.",
-          text: "I design websites so your customers can easily find the information they need and contact you on both their phones and computers.",
-        },
-      ],
     },
     testimonials: {
       title: "Testimonials",
@@ -325,7 +296,7 @@ export const content = {
     navigation: [
       { label: "Webdesign", href: "/de#works" },
       { label: "KI-Content", href: "/de#ai-content" },
-      { label: "Über mich", href: "/de#about" },
+      { label: "Über mich", href: "/de/about" },
       { label: "Kontakt", href: "/de#contact" },
     ],
     logoLabel: "Olha Zorina, zur Startseite",
@@ -351,28 +322,10 @@ export const content = {
     },
     about: {
       title: "Über mich",
-      photoAlt: "Porträt von Olha",
       paragraphs: [
-        "Ich heiße Olha. Nach meinem Umzug aus der Ukraine nach Deutschland habe ich mich entschieden, beruflich im Designbereich zu arbeiten.",
-        "Zuvor war ich im Handel und im B2B-Vertrieb tätig. Diese Erfahrung hilft mir, die Bedürfnisse von Unternehmen, die Erwartungen ihrer Kundinnen und Kunden und die Faktoren hinter deren Entscheidungen zu verstehen.",
-        "Heute erstelle ich Websites und visuelle Inhalte, mit denen Unternehmen ihr Angebot online verständlich und ansprechend präsentieren können.",
+        "Ich bin Olha. Durch meine Erfahrung im Handel und im B2B-Vertrieb sehe ich eine Website mit den Augen Ihrer Kunden. Zuerst kläre ich, was Sie brauchen, dann gestalte ich und setze alles bis zum Ende um.",
       ],
       button: "Projekt besprechen",
-      whyTitle: "Warum Sie mit mir arbeiten sollten",
-      reasons: [
-        {
-          title: "Website und Content in einheitlichem Stil.",
-          text: "Sie müssen Ihre Idee nicht mehreren Dienstleistern erklären und deren Arbeit koordinieren.",
-        },
-        {
-          title: "Ich denke aus Sicht Ihrer Kundschaft.",
-          text: "Zuerst kläre ich, wer Ihre Kundinnen und Kunden sind und was Sie anbieten. Erst danach beginne ich mit der Gestaltung.",
-        },
-        {
-          title: "Auf jedem Gerät einfach zu nutzen.",
-          text: "Ich gestalte Ihre Website so, dass Ihre Kundinnen und Kunden die gewünschten Informationen sowohl auf dem Smartphone als auch am Computer leicht finden und Sie kontaktieren können.",
-        },
-      ],
     },
     testimonials: {
       title: "Kundenstimmen",
@@ -472,5 +425,81 @@ export const content = {
         failure: "Ihre Anfrage wurde wegen einer technischen Störung nicht gesendet. Versuchen Sie es erneut oder schreiben Sie an olha@olhazorina.de."
       },
     },
+  },
+} as const;
+
+/** Тексти сторінки «Про мене»; блок «Хто я» на головній має власні. */
+export const aboutStory = {
+  uk: {
+    title: "Привіт, я Ольга.",
+    photoAlt: "Портрет Ольги",
+    paragraphs: [
+      "До дизайну я багато років працювала в торгівлі та B2B-продажах. Там навчилася слухати клієнта й помічати, що допомагає йому зробити вибір, а що заважає.",
+      "Тепер із цього починається кожен мій проєкт: спершу розбираюся, чим ви займаєтеся і кого хочете зацікавити, а вже потім беруся за дизайн. Сайт доводжу від ідеї до працюючої сторінки, а зображення та відео створюю за допомогою ШІ в тому самому стилі.",
+      "Навчання: UX/UI дизайн, AI Content Maker, AI UI/UX Engineering.",
+    ],
+    whyTitle: "Чому варто зі мною працювати",
+    reasons: [
+      {
+        title: "Один стиль усюди.",
+        text: "Сайт, зображення та відео виглядають як частини одного бренду.",
+      },
+      {
+        title: "Не лише макет.",
+        text: "Ви отримуєте готову сторінку, якою вже можна користуватися.",
+      },
+      {
+        title: "Пряме спілкування.",
+        text: "Ви обговорюєте все зі мною, від першої ідеї до запуску.",
+      },
+    ],
+  },
+  en: {
+    title: "Hi, I’m Olha.",
+    photoAlt: "Portrait of Olha",
+    paragraphs: [
+      "Before moving into design, I spent many years in retail and B2B sales. That taught me to listen to customers and notice what helps them decide and what gets in the way.",
+      "Now every project of mine starts there: first I find out what you do and who you want to reach, and then I start designing. I take your website from idea to a working page, and I create images and videos with AI in the same style.",
+      "Training: UX/UI Design, AI Content Maker, AI UI/UX Engineering.",
+    ],
+    whyTitle: "Why work with me",
+    reasons: [
+      {
+        title: "One consistent style.",
+        text: "Your website, images and videos look like parts of one brand.",
+      },
+      {
+        title: "More than a mockup.",
+        text: "You get a finished page that’s ready to use.",
+      },
+      {
+        title: "Direct communication.",
+        text: "You discuss everything with me, from the first idea to launch.",
+      },
+    ],
+  },
+  de: {
+    title: "Hallo, ich bin Olha.",
+    photoAlt: "Porträt von Olha",
+    paragraphs: [
+      "Vor dem Design habe ich viele Jahre im Handel und im B2B-Vertrieb gearbeitet. Dort habe ich gelernt, Kunden zuzuhören und zu erkennen, was ihnen bei der Entscheidung hilft und was sie daran hindert.",
+      "Heute beginnt jedes meiner Projekte genau damit: Zuerst kläre ich, was Sie machen und wen Sie ansprechen möchten, erst danach beginne ich mit dem Design. Ihre Website setze ich von der Idee bis zur fertigen Seite um. Bilder und Videos erstelle ich mithilfe von KI im selben Stil.",
+      "Weiterbildung: UX/UI Design, AI Content Maker, AI UI/UX Engineering.",
+    ],
+    whyTitle: "Was Sie von mir bekommen",
+    reasons: [
+      {
+        title: "Ein Stil auf allen Kanälen.",
+        text: "Website, Bilder und Videos wirken wie Teile einer Marke.",
+      },
+      {
+        title: "Mehr als ein Entwurf.",
+        text: "Sie erhalten eine fertige Seite, die Sie direkt nutzen können.",
+      },
+      {
+        title: "Direkter Austausch.",
+        text: "Sie besprechen alles mit mir, von der ersten Idee bis zur Veröffentlichung.",
+      },
+    ],
   },
 } as const;

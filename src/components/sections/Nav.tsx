@@ -1,11 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { Language } from "@/components/Language/Language";
 import { Logo } from "@/components/Logo/Logo";
 import { Navigation } from "@/components/Navigation/Navigation";
-import { content, homePaths, type Locale } from "@/app/content";
+import {
+  aboutPaths,
+  content,
+  homePaths,
+  type Locale,
+} from "@/app/content";
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -16,6 +21,9 @@ const subscribe = (onChange: () => void) => {
 export function Nav({ locale }: { locale: Locale }) {
   const text = content[locale];
   const router = useRouter();
+  const pathname = usePathname();
+  // Перемикач мови лишає на тій самій сторінці.
+  const paths = pathname === aboutPaths[locale] ? aboutPaths : homePaths;
   const scrolled = useSyncExternalStore(
     subscribe,
     () => window.scrollY > 0,
@@ -32,12 +40,13 @@ export function Nav({ locale }: { locale: Locale }) {
         <Logo href={homePaths[locale]} label={text.logoLabel} />
         <Navigation
           items={[...text.navigation]}
+          activeHref={pathname}
           menuLabel={text.menuLabel}
           ariaLabel={text.navigationLabel}
           extra={
             <Language
               value={locale}
-              onChange={(code) => router.push(homePaths[code])}
+              onChange={(code) => router.push(paths[code])}
               ariaLabel={text.languageLabel}
             />
           }

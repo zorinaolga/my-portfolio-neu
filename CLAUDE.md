@@ -107,6 +107,7 @@
 ## Посилання
 
 - Опис головної сторінки (секції, розкладки, форма заявки): [docs/homepage.md](docs/homepage.md). Після змін секцій оновлювати його.
+- Опис сторінки «Про мене»: [docs/about.md](docs/about.md).
 - Спільне для всіх сторінок (навігація й футер): [docs/layout.md](docs/layout.md).
 - План сайту: [План сайту-портфоліо — Olha Zorina (v2).md](<./План сайту-портфоліо — Olha Zorina (v2).md>)
 - Storybook (локально): `npm run storybook` → http://localhost:6006. Опублікований: https://my-portfolio-neu.vercel.app/storybook (відкритий для всіх; оновлюється разом із сайтом після пушу в `main`).

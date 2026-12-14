@@ -11,9 +11,10 @@ export interface NavigationItem {
 }
 
 export const defaultNavigationItems: NavigationItem[] = [
-  { label: "UX/UI Дизайн", href: "/design" },
-  { label: "ШІ Контент", href: "/ai-content" },
-  { label: "Контакти", href: "/#contacts" },
+  { label: "Веб-дизайн", href: "/#works" },
+  { label: "ШІ Контент", href: "/#ai-content" },
+  { label: "Про мене", href: "/#about" },
+  { label: "Контакти", href: "/#contact" },
 ];
 
 export interface NavigationProps {
@@ -43,7 +44,7 @@ const interactive =
   "font-sans text-caption rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
-const itemBase = `${interactive} block px-3 py-2 md:px-4 md:py-3`;
+const itemBase = `${interactive} block px-3 py-2 lg:py-3 xl:px-4`;
 // group вмикає hover напису (HoverLabel), тому вимкнені елементи його не мають.
 const itemDisabled = "cursor-not-allowed text-ink-muted";
 const itemDefault = "text-ink";
@@ -63,12 +64,12 @@ export function HoverLabel({
   active?: boolean;
 }) {
   return (
-    <span className="grid items-center justify-items-center whitespace-nowrap max-md:justify-items-start">
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead max-md:text-caption max-md:font-strong">
+    <span className="grid items-center justify-items-center whitespace-nowrap max-lg:justify-items-start">
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead max-lg:text-caption max-lg:font-strong">
         {children}
       </span>
       <span
-        className={`col-start-1 row-start-1 group-hover:underline group-focus-visible:underline md:group-hover:text-lead ${active ? "text-lead max-md:text-caption max-md:font-strong" : ""}`}
+        className={`col-start-1 row-start-1 group-hover:underline group-focus-visible:underline lg:group-hover:text-lead ${active ? "text-lead max-lg:text-caption max-lg:font-strong" : ""}`}
       >
         {children}
       </span>
@@ -128,7 +129,7 @@ export function Navigation({
       aria-label={ariaLabel}
       className={`relative flex ${hasReason ? "flex-col items-end gap-2" : "justify-end"}`}
     >
-      <div className="md:hidden">
+      <div className="lg:hidden">
         {/* Не Button: її hover має заливку, якої в меню немає. */}
         <button
           type="button"
@@ -152,14 +153,14 @@ export function Navigation({
         id={listId}
         className={[
           expanded ? "flex" : "hidden",
-          "flex-col gap-2 md:flex md:flex-row md:items-center",
+          "flex-col gap-2 lg:flex lg:flex-row lg:items-center",
           // Панель на вузькому екрані: absolute, тому не зсуває сторінку.
-          "max-md:absolute max-md:top-full max-md:right-0 max-md:z-10 max-md:mt-2",
-          "max-md:w-max max-md:rounded-card max-md:border max-md:border-ink-muted",
-          "max-md:bg-surface max-md:p-2",
+          "max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:z-10 max-lg:mt-2",
+          "max-lg:w-max max-lg:rounded-card max-lg:border max-lg:border-ink-muted",
+          "max-lg:bg-surface max-lg:p-2",
         ].join(" ")}
       >
-        <ul className="flex flex-col gap-2 md:flex-row">
+        <ul className="flex flex-col gap-2 lg:flex-row">
           {items.map((item) => {
             const active = item.href === activeHref;
             const label = (
@@ -194,7 +195,7 @@ export function Navigation({
         </ul>
         {/* Налаштування: у ряду після пунктів, на телефоні під роздільником. */}
         {extra && (
-          <div className="max-md:border-t max-md:border-line max-md:pt-2">
+          <div className="max-lg:border-t max-lg:border-line max-lg:pt-2">
             {extra}
           </div>
         )}

@@ -28,7 +28,7 @@ const REPEATS = 6;
  * єдина кнопка зупиняє й запускає рух (WCAG 2.2.2).
  */
 export function Ribbon({
-  items = ["UX/UI Design", "AI Content"],
+  items = ["Web Design", "AI Content"],
   moving = true,
   pauseLabel = "Зупинити стрічку",
   playLabel = "Запустити стрічку",

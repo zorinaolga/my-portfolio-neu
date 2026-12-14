@@ -50,7 +50,7 @@ import { WorkCard } from "@/components/WorkCard/WorkCard";
 <WorkCard
   cover={cover}
   title="Miorra"
-  description="Навчальний веб-сервіс: UX/UI-дизайн."
+  description="Навчальний веб-сервіс: веб-дизайн."
   href="/work/miorra"
 />
 \`\`\`
@@ -79,7 +79,7 @@ const meta = {
   args: {
     cover,
     title: "Miorra",
-    description: "Навчальний веб-сервіс: UX/UI-дизайн.",
+    description: "Навчальний веб-сервіс: веб-дизайн.",
     href: "#",
     disabled: false,
     disabledReason: "Кейс ще готується.",

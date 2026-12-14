@@ -15,8 +15,9 @@ export const content = {
     description:
       "Створюю сайти та візуальний контент для вашого бізнесу в єдиному стилі.",
     navigation: [
-      { label: "UX/UI Дизайн", href: "#works" },
+      { label: "Веб-дизайн", href: "#works" },
       { label: "ШІ Контент", href: "#ai-content" },
+      { label: "Про мене", href: "#about" },
       { label: "Контакти", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, на головну",
@@ -25,7 +26,7 @@ export const content = {
     languageLabel: "Мова сайту",
     heroAlt:
       "Композиція з темно-зелених мармурових плит, згорнутого паперу, кулі, скляної краплі та коралової тканини",
-    directions: "UX/UI дизайн · ШІ-контент",
+    directions: "Веб-дизайн · ШІ-контент",
     intro:
       "Працюю з бізнесом, якому потрібно зрозуміло розповісти про себе та привабливо виглядати онлайн.",
     services: [
@@ -36,7 +37,7 @@ export const content = {
       "Короткі ШІ-відео",
     ],
     ribbon: {
-      items: ["UX/UI дизайн", "ШІ-контент"],
+      items: ["Веб-дизайн", "ШІ-контент"],
       pauseLabel: "Зупинити стрічку",
       playLabel: "Запустити стрічку",
     },
@@ -95,7 +96,7 @@ export const content = {
       linkReason: "Посилання ще готується.",
     },
     works: {
-      title: "UX/UI Дизайн",
+      title: "Веб-дизайн",
       text: "Зрозуміла структура й інтерфейси для цифрових продуктів.",
       button: "Переглянути роботи",
       miorraAlt: "Вебсервіс Miorra на планшеті",
@@ -168,8 +169,9 @@ export const content = {
     description:
       "I create websites and visual content for your business in one consistent style.",
     navigation: [
-      { label: "UX/UI Design", href: "#works" },
+      { label: "Web Design", href: "#works" },
       { label: "AI Content", href: "#ai-content" },
+      { label: "About Me", href: "#about" },
       { label: "Contact", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, home",
@@ -178,7 +180,7 @@ export const content = {
     languageLabel: "Site language",
     heroAlt:
       "Composition of dark green marble slabs, rolled paper, a sphere, a glass drop and coral fabric",
-    directions: "UX/UI design · AI content",
+    directions: "Web design · AI content",
     intro:
       "I work with businesses that want to explain what they do clearly and present themselves attractively online.",
     services: [
@@ -189,7 +191,7 @@ export const content = {
       "Short AI-generated videos",
     ],
     ribbon: {
-      items: ["UX/UI Design", "AI Content"],
+      items: ["Web Design", "AI Content"],
       pauseLabel: "Pause the ribbon",
       playLabel: "Play the ribbon",
     },
@@ -248,7 +250,7 @@ export const content = {
       linkReason: "This link is not ready yet.",
     },
     works: {
-      title: "UX/UI Design",
+      title: "Web Design",
       text: "Clear structure and intuitive interfaces for digital products.",
       button: "View work",
       miorraAlt: "The Miorra web service on a tablet",
@@ -321,8 +323,9 @@ export const content = {
     description:
       "Ich gestalte Websites und visuelle Inhalte für Ihr Unternehmen in einem einheitlichen Stil.",
     navigation: [
-      { label: "UX/UI-Design", href: "#works" },
+      { label: "Webdesign", href: "#works" },
       { label: "KI-Content", href: "#ai-content" },
+      { label: "Über mich", href: "#about" },
       { label: "Kontakt", href: "#contact" },
     ],
     logoLabel: "Olha Zorina, zur Startseite",
@@ -331,7 +334,7 @@ export const content = {
     languageLabel: "Sprache der Website",
     heroAlt:
       "Komposition aus dunkelgrünen Marmorplatten, gerolltem Papier, einer Kugel, einem Glastropfen und korallenrotem Stoff",
-    directions: "UX/UI-Design · KI-Content",
+    directions: "Webdesign · KI-Content",
     intro:
       "Ich unterstütze Unternehmen dabei, ihr Angebot verständlich zu präsentieren und online ansprechend aufzutreten.",
     services: [
@@ -342,7 +345,7 @@ export const content = {
       "Kurze KI-generierte Videos",
     ],
     ribbon: {
-      items: ["UX/UI-Design", "KI-Content"],
+      items: ["Webdesign", "KI-Content"],
       pauseLabel: "Laufband anhalten",
       playLabel: "Laufband starten",
     },
@@ -401,7 +404,7 @@ export const content = {
       linkReason: "Dieser Link ist noch in Arbeit.",
     },
     works: {
-      title: "UX/UI-Design",
+      title: "Webdesign",
       text: "Klare Struktur und intuitive Benutzeroberflächen für digitale Produkte.",
       button: "Arbeiten ansehen",
       miorraAlt: "Der Webservice Miorra auf einem Tablet",

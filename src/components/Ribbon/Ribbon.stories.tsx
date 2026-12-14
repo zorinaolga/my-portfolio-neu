@@ -8,7 +8,7 @@ const description = `
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
-| \`items\` | слова або фрази по черзі, між ними крапка | «UX/UI Design», «AI Content» |
+| \`items\` | слова або фрази по черзі, між ними крапка | «Web Design», «AI Content» |
 | \`moving\` | чи рухається стрічка | \`true\` |
 | \`pauseLabel\` | назва кнопки паузи для скрінрідера | «Зупинити стрічку» |
 | \`playLabel\` | назва кнопки запуску для скрінрідера | «Запустити стрічку» |
@@ -41,7 +41,7 @@ const description = `
 \`\`\`tsx
 import { Ribbon } from "@/components/Ribbon/Ribbon";
 
-<Ribbon items={["UX/UI дизайн", "ШІ-контент"]} />
+<Ribbon items={["Веб-дизайн", "ШІ-контент"]} />
 \`\`\`
 `;
 
@@ -62,7 +62,7 @@ const meta = {
     disabledReason: { control: "text" },
   },
   args: {
-    items: ["UX/UI Design", "AI Content"],
+    items: ["Web Design", "AI Content"],
     moving: true,
     pauseLabel: "Зупинити стрічку",
     playLabel: "Запустити стрічку",

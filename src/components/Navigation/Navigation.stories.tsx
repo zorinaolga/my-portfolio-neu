@@ -9,7 +9,7 @@ const description = `
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
-| \`items\` | список \`{ label, href }\` | UX/UI Дизайн (\`/design\`), ШІ Контент (\`/ai-content\`), Контакти (\`/#contacts\`) |
+| \`items\` | список \`{ label, href }\` | Веб-дизайн (\`/#works\`), ШІ Контент (\`/#ai-content\`), Про мене (\`/#about\`), Контакти (\`/#contact\`) |
 | \`activeHref\` | \`href\` пункту поточної сторінки | немає активного |
 | \`menuLabel\` | напис кнопки на вузькому екрані | «Меню» |
 | \`ariaLabel\` | назва меню для скрінрідера | «Головне меню» |
@@ -19,7 +19,7 @@ const description = `
 
 ## Варіанти
 
-Вигляд залежить від ширини екрана (поріг Tailwind \`md\`), окремого параметра немає.
+Вигляд залежить від ширини екрана (поріг Tailwind \`lg\`, 1024 px), окремого параметра немає.
 
 - **Широкий екран:** пункти в ряд, кнопки меню немає.
 - **Вузький екран:** є лише кнопка меню з рамкою \`ink-muted\`. Меню відкривається поверх контенту й не зсуває сторінку. Закривається клавішею Escape (фокус повертається на кнопку), повторним натисканням кнопки, вибором пункту, а також дотиком, клацанням або фокусом поза меню. Кнопка й пункти тут компактні (\`px-3 py-2\`), написи притиснуті ліворуч.
@@ -36,7 +36,7 @@ const description = `
 
 ## Токени
 
-Кольори: \`ink\`, \`ink-muted\`, \`line\`, \`primary\`, \`surface\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-caption\`, на hover і в активного пункту \`text-lead\`, шрифт \`font-sans\`. Відступи: пункт \`px-4 py-3\`, між пунктами \`gap-2\`, панель \`p-2\` і \`mt-2\`.
+Кольори: \`ink\`, \`ink-muted\`, \`line\`, \`primary\`, \`surface\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-caption\`, на hover і в активного пункту \`text-lead\`, шрифт \`font-sans\`. Відступи: пункт \`px-3 py-3\`, від 1280 \`px-4\`, між пунктами \`gap-2\`, панель \`p-2\` і \`mt-2\`.
 
 ## Коли використовувати
 
@@ -49,7 +49,7 @@ const description = `
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation/Navigation";
 
-<Navigation activeHref="/design" />
+<Navigation activeHref="/#works" />
 \`\`\`
 `;
 
@@ -91,7 +91,7 @@ const meta = {
   ),
   args: {
     extra: true,
-    activeHref: "/design",
+    activeHref: "/#works",
     menuLabel: "Меню",
     ariaLabel: "Головне меню",
     disabled: false,

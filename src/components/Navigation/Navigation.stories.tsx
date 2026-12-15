@@ -36,7 +36,7 @@ const description = `
 
 ## Токени
 
-Кольори: \`ink\`, \`ink-muted\`, \`line\`, \`primary\`, \`surface\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-caption\`, на hover і в активного пункту \`text-lead\`, шрифт \`font-sans\`. Відступи: пункт \`px-3 py-3\`, від 1280 \`px-4\`, між пунктами \`gap-2\`, панель \`p-2\` і \`mt-2\`.
+Кольори: \`ink\`, \`ink-muted\`, \`line\`, \`primary\`, \`surface\`. Радіуси: \`rounded-control\`, \`rounded-card\`. Текст: \`text-body\`, на hover і в активного пункту \`text-lead\`, шрифт \`font-sans\`. Відступи: пункт \`px-3 py-3\`, від 1280 \`px-4\`, між пунктами \`gap-2\`, панель \`p-2\` і \`mt-2\`.
 
 ## Коли використовувати
 

@@ -41,7 +41,7 @@ export interface NavigationProps {
 }
 
 const interactive =
-  "font-sans text-caption rounded-control " +
+  "font-sans text-body rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
 const itemBase = `${interactive} block px-3 py-2 lg:py-3 xl:px-4`;
@@ -65,11 +65,11 @@ export function HoverLabel({
 }) {
   return (
     <span className="grid items-center justify-items-center whitespace-nowrap max-lg:justify-items-start">
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead max-lg:text-caption max-lg:font-strong">
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 text-lead max-lg:text-body max-lg:font-strong">
         {children}
       </span>
       <span
-        className={`col-start-1 row-start-1 group-hover:underline group-focus-visible:underline lg:group-hover:text-lead ${active ? "text-lead max-lg:text-caption max-lg:font-strong" : ""}`}
+        className={`col-start-1 row-start-1 group-hover:underline group-focus-visible:underline lg:group-hover:text-lead ${active ? "text-lead max-lg:text-body max-lg:font-strong" : ""}`}
       >
         {children}
       </span>

@@ -44,6 +44,17 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 Розміри за назвами: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`, `text-hero`.
 
+Дві сітки: до 768 px (мобільна) і від 768 px (десктопна). Розміри нижче змінюються разом із шириною вікна.
+
+- `text-caption`: 14 / 14 px, підписи, поля, меню.
+- `text-body`: 16 / 16 px, основний текст.
+- `text-lead`: 18 / 20 px, підзаголовок (`h3`).
+- `text-heading`: 20 / 24 px, назва розділу (`h2`).
+- `text-display`: 28 / 32 px, назва сторінки (`h1`).
+- `text-hero`: 40–160 px, імʼя на першому екрані.
+
+Перше число для екрана до 768 px, друге від 768 px.
+
 <div className="sb-unstyled font-sans flex flex-col gap-4">
   <div className="text-caption">text-caption: Привіт, я Ольга</div>
   <div className="text-body">text-body: Привіт, я Ольга</div>

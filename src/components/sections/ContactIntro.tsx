@@ -11,7 +11,7 @@ export function ContactIntro({ locale }: { locale: Locale }) {
       className="px-8 pt-section pb-section md:px-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col gap-4">
-        <h1 id="contact-intro-title" className="text-heading text-primary">
+        <h1 id="contact-intro-title" className="text-display text-primary">
           {text.title}
         </h1>
         <p className="text-body">{text.lead}</p>

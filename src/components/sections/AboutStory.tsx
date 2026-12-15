@@ -18,7 +18,7 @@ export function AboutStory({ locale }: { locale: Locale }) {
       <div className="mx-auto grid max-w-page gap-8 md:w-3/4 lg:w-full lg:grid-cols-5 lg:gap-x-section">
         <h1
           id="story-title"
-          className="text-heading text-primary lg:col-span-3 lg:col-start-3"
+          className="text-display text-primary lg:col-span-3 lg:col-start-3"
         >
           {text.title}
         </h1>

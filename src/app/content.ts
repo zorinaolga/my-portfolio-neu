@@ -467,6 +467,10 @@ export const aboutStory = {
         text: "Ви обговорюєте все зі мною, від першої ідеї до запуску.",
       },
     ],
+    cta: {
+      title: "Розкажіть про ваш проєкт або ідею",
+      button: "Зв’язатися зі мною",
+    },
   },
   en: {
     title: "Hi, I’m Olha.",
@@ -491,6 +495,10 @@ export const aboutStory = {
         text: "You discuss everything with me, from the first idea to launch.",
       },
     ],
+    cta: {
+      title: "Tell me about your project or idea",
+      button: "Contact me",
+    },
   },
   de: {
     title: "Hallo, ich bin Olha.",
@@ -515,6 +523,10 @@ export const aboutStory = {
         text: "Sie besprechen alles mit mir, von der ersten Idee bis zur Veröffentlichung.",
       },
     ],
+    cta: {
+      title: "Erzählen Sie mir von Ihrem Projekt oder Ihrer Idee",
+      button: "Kontakt aufnehmen",
+    },
   },
 } as const;
 

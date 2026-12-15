@@ -8,7 +8,7 @@ export function ContactIntro({ locale }: { locale: Locale }) {
     <section
       id="contact-intro"
       aria-labelledby="contact-intro-title"
-      className="px-8 pt-section pb-section md:px-8 lg:px-page"
+      className="px-8 pt-section md:px-8 lg:px-page"
     >
       <div className="mx-auto flex max-w-page flex-col gap-4">
         <h1 id="contact-intro-title" className="text-display text-primary">

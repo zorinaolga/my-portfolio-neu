@@ -526,7 +526,6 @@ export const contactPage = {
     formTitle: "Я на зв’язку",
     sideText:
       "Маєте питання про сайт, візуальний контент чи співпрацю? Напишіть мені: без зобов’язань, лише чесні відповіді.",
-    emailLabel: "Пошта",
   },
   en: {
     title: "Contact",
@@ -534,7 +533,6 @@ export const contactPage = {
     formTitle: "I’m here to help",
     sideText:
       "Have a question about a website, visual content or working together? Write to me: no pressure, just honest answers.",
-    emailLabel: "Email",
   },
   de: {
     title: "Kontakt",
@@ -542,6 +540,5 @@ export const contactPage = {
     formTitle: "Ich bin für Sie da",
     sideText:
       "Haben Sie eine Frage zu Website, visuellen Inhalten oder zur Zusammenarbeit? Schreiben Sie mir: unverbindlich und mit ehrlichen Antworten.",
-    emailLabel: "E-Mail",
   },
 } as const;

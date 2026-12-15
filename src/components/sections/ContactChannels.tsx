@@ -10,24 +10,23 @@ const linkClass =
 
 /**
  * Лівий стовпчик сторінки «Контакти»: короткий текст, лінія й канали звʼязку
- * (пошта, LinkedIn, Behance), кожен із підписом і посиланням.
+ * (пошта, LinkedIn, Behance), кожен одним посиланням.
  */
 export function ContactChannels({ locale }: { locale: Locale }) {
   const text = contactPage[locale];
   const channels = [
-    { label: text.emailLabel, text: contactEmail, href: `mailto:${contactEmail}` },
-    ...socialLinks.map(({ label, href }) => ({ label, text: label, href })),
+    { label: contactEmail, href: `mailto:${contactEmail}` },
+    ...socialLinks,
   ];
 
   return (
     <div id="contact-channels" className="flex flex-col gap-6">
       <p className="text-body">{text.sideText}</p>
       <ul className="flex flex-col gap-4 border-t border-line pt-6">
-        {channels.map(({ label, text: linkText, href }) => (
-          <li key={label} className="flex flex-col">
-            <span className="text-caption text-ink-muted">{label}</span>
-            <a href={href} className={`${linkClass} self-start`}>
-              {linkText}
+        {channels.map(({ label, href }) => (
+          <li key={label}>
+            <a href={href} className={linkClass}>
+              {label}
             </a>
           </li>
         ))}

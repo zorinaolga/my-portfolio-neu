@@ -7,6 +7,7 @@ import { Logo } from "@/components/Logo/Logo";
 import { Navigation } from "@/components/Navigation/Navigation";
 import {
   aboutPaths,
+  contactPaths,
   content,
   homePaths,
   type Locale,
@@ -23,7 +24,9 @@ export function Nav({ locale }: { locale: Locale }) {
   const router = useRouter();
   const pathname = usePathname();
   // Перемикач мови лишає на тій самій сторінці.
-  const paths = pathname === aboutPaths[locale] ? aboutPaths : homePaths;
+  const paths =
+    [aboutPaths, contactPaths].find((set) => set[locale] === pathname) ??
+    homePaths;
   const scrolled = useSyncExternalStore(
     subscribe,
     () => window.scrollY > 0,

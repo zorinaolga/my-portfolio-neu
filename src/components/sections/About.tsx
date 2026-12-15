@@ -1,5 +1,5 @@
 import { Button } from "@/components/Button/Button";
-import { content, type Locale } from "@/app/content";
+import { aboutPaths, content, type Locale } from "@/app/content";
 
 /** Хто я: коротко; повна розповідь на сторінці «Про мене». */
 export function About({ locale }: { locale: Locale }) {
@@ -20,7 +20,7 @@ export function About({ locale }: { locale: Locale }) {
             {paragraph}
           </p>
         ))}
-        <Button href="#contact" variant="text" size="lg">
+        <Button href={aboutPaths[locale]} variant="text" size="lg">
           {text.button}
         </Button>
       </div>

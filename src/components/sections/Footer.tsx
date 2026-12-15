@@ -1,4 +1,9 @@
-import { content, type Locale } from "@/app/content";
+import {
+  content,
+  contactEmail,
+  socialLinks,
+  type Locale,
+} from "@/app/content";
 
 type FooterLinkItem = {
   label: string;
@@ -7,9 +12,8 @@ type FooterLinkItem = {
 };
 
 const contacts: FooterLinkItem[] = [
-  { label: "olha@olhazorina.de", href: "mailto:olha@olhazorina.de" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/olha-zorina/" },
-  { label: "Behance", href: "https://www.behance.net/1f2583ab" },
+  { label: contactEmail, href: `mailto:${contactEmail}` },
+  ...socialLinks,
 ];
 // Юридичних сторінок ще немає: додати href, коли зʼявляться.
 const legal: FooterLinkItem[] = [

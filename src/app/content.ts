@@ -16,6 +16,20 @@ export const aboutPaths = {
   de: "/de/about",
 } as const satisfies Record<Locale, string>;
 
+/** Адреси сторінок «Контакти» за мовами. */
+export const contactPaths = {
+  uk: "/contact",
+  en: "/en/contact",
+  de: "/de/contact",
+} as const satisfies Record<Locale, string>;
+
+/** Пошта й профілі: однакові на всіх мовах (футер і сторінка «Контакти»). */
+export const contactEmail = "olha@olhazorina.de";
+export const socialLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/olha-zorina/" },
+  { label: "Behance", href: "https://www.behance.net/1f2583ab" },
+] as const;
+
 // Сторінок напрямів ще немає, тому пункти меню ведуть на якорі секцій.
 export const content = {
   uk: {
@@ -25,7 +39,7 @@ export const content = {
       { label: "Веб-дизайн", href: "/#works" },
       { label: "ШІ Контент", href: "/#ai-content" },
       { label: "Про мене", href: "/about" },
-      { label: "Контакти", href: "/#contact" },
+      { label: "Контакти", href: "/contact" },
     ],
     logoLabel: "Olha Zorina, на головну",
     menuLabel: "Меню",
@@ -53,7 +67,7 @@ export const content = {
       paragraphs: [
         "Я Ольга. Досвід у торгівлі та B2B-продажах навчив мене дивитися на сайт очима вашого покупця. Спершу розбираюся в завданні, потім беруся за дизайн і доводжу його до результату.",
       ],
-      button: "Обговорити проєкт",
+      button: "Більше про мене",
     },
     testimonials: {
       title: "Відгуки",
@@ -161,7 +175,7 @@ export const content = {
       { label: "Web Design", href: "/en#works" },
       { label: "AI Content", href: "/en#ai-content" },
       { label: "About Me", href: "/en/about" },
-      { label: "Contact", href: "/en#contact" },
+      { label: "Contact", href: "/en/contact" },
     ],
     logoLabel: "Olha Zorina, home",
     menuLabel: "Menu",
@@ -189,7 +203,7 @@ export const content = {
       paragraphs: [
         "I’m Olha. My experience in retail and B2B sales helps me see a website through your customers’ eyes. First I get to know what you need, then I design and see it through to the finished result.",
       ],
-      button: "Discuss your project",
+      button: "More about me",
     },
     testimonials: {
       title: "Testimonials",
@@ -297,7 +311,7 @@ export const content = {
       { label: "Webdesign", href: "/de#works" },
       { label: "KI-Content", href: "/de#ai-content" },
       { label: "Über mich", href: "/de/about" },
-      { label: "Kontakt", href: "/de#contact" },
+      { label: "Kontakt", href: "/de/contact" },
     ],
     logoLabel: "Olha Zorina, zur Startseite",
     menuLabel: "Menü",
@@ -325,7 +339,7 @@ export const content = {
       paragraphs: [
         "Ich bin Olha. Durch meine Erfahrung im Handel und im B2B-Vertrieb sehe ich eine Website mit den Augen Ihrer Kunden. Zuerst kläre ich, was Sie brauchen, dann gestalte ich und setze alles bis zum Ende um.",
       ],
-      button: "Projekt besprechen",
+      button: "Mehr über mich",
     },
     testimonials: {
       title: "Kundenstimmen",
@@ -501,5 +515,33 @@ export const aboutStory = {
         text: "Sie besprechen alles mit mir, von der ersten Idee bis zur Veröffentlichung.",
       },
     ],
+  },
+} as const;
+
+/** Тексти сторінки «Контакти»; форма бере тексти з `content[locale].contact`. */
+export const contactPage = {
+  uk: {
+    title: "Контакти",
+    lead: "Розкажіть про проєкт або напишіть мені на пошту.",
+    formTitle: "Я на зв’язку",
+    sideText:
+      "Маєте питання про сайт, візуальний контент чи співпрацю? Напишіть мені: без зобов’язань, лише чесні відповіді.",
+    emailLabel: "Пошта",
+  },
+  en: {
+    title: "Contact",
+    lead: "Tell me about your project or email me directly.",
+    formTitle: "I’m here to help",
+    sideText:
+      "Have a question about a website, visual content or working together? Write to me: no pressure, just honest answers.",
+    emailLabel: "Email",
+  },
+  de: {
+    title: "Kontakt",
+    lead: "Erzählen Sie mir von Ihrem Projekt oder schreiben Sie mir eine E-Mail.",
+    formTitle: "Ich bin für Sie da",
+    sideText:
+      "Haben Sie eine Frage zu Website, visuellen Inhalten oder zur Zusammenarbeit? Schreiben Sie mir: unverbindlich und mit ehrlichen Antworten.",
+    emailLabel: "E-Mail",
   },
 } as const;

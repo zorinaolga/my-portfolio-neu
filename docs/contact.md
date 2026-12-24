@@ -2,7 +2,7 @@
 
 Складено 15 грудня 2026. Адреси: `/contact`, `/en/contact`, `/de/contact`.
 
-Тексти трьома мовами лежать в `contactPage` (`src/app/content.ts`); форма бере свої з `content[locale].contact`. Сторінка: `src/app/ContactPage.tsx`, секції в `src/components/sections/`: `ContactIntro.tsx`, `ContactChannels.tsx` і `ContactForm.tsx` (сама форма, без id секції й заголовка; її ж використовує `Contact.tsx` на головній і на «Про мене»). Шапка й футер: [layout.md](layout.md). Пошта й профілі (`contactEmail`, `socialLinks`) спільні з футером.
+Тексти трьома мовами лежать в `contactPage` (`src/app/content.ts`); форма бере свої з `content[locale].contact`. Сторінка: `src/app/ContactPage.tsx`, секції в `src/components/sections/`: `ContactIntro.tsx`, `ContactChannels.tsx` і `ContactForm.tsx` (сама форма, без id секції й заголовка; її ж використовує `Contact.tsx` на головній). Шапка й футер: [layout.md](layout.md). Пошта й профілі (`contactEmail`, `socialLinks`) спільні з футером.
 
 ## Секції зверху вниз
 

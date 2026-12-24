@@ -3,7 +3,7 @@
 import { content, contactEmail, type Locale } from "@/app/content";
 import { ContactForm } from "./ContactForm";
 
-/** Секція «Заявка» на головній і на «Про мене»: заклик, пошта й форма. */
+/** Секція «Заявка» на головній: заклик, пошта й форма. */
 export function Contact({ locale }: { locale: Locale }) {
   const { title, form } = content[locale].contact;
 

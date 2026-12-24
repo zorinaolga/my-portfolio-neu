@@ -2,7 +2,7 @@
 
 Складено 14 грудня 2026. Адреси: `/about`, `/en/about`, `/de/about`. Варіант 3 «Фото поруч».
 
-Тексти трьома мовами лежать в `aboutStory` (`src/app/content.ts`); вони окремі від блоку «Хто я» на головній (`about`). Портрет той самий, що на головній. Сторінка: `src/app/AboutPage.tsx`, розповідь: `src/components/sections/AboutStory.tsx`. Шапка й футер: [layout.md](layout.md).
+Тексти трьома мовами лежать в `aboutStory` (`src/app/content.ts`); вони окремі від короткого блоку «Про мене» на головній (`about`). Портрет є лише на цій сторінці. Сторінка: `src/app/AboutPage.tsx`, розповідь: `src/components/sections/AboutStory.tsx`. Шапка й футер: [layout.md](layout.md).
 
 ## Секції зверху вниз
 

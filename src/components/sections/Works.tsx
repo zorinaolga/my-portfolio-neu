@@ -65,7 +65,8 @@ export function Works({ locale }: { locale: Locale }) {
           <span className="sr-only">{text.button}</span>
         </Link>
 
-        <div className="flex lg:col-span-5 lg:row-start-2 lg:mt-section lg:self-start">
+        {/* До `lg` кнопка остання: відʼємний відступ гасить її прозорі поля, щоб низ секції був рівно `section`. */}
+        <div className="flex max-md:-mb-3 md:max-lg:-mb-4 lg:col-span-5 lg:row-start-2 lg:mt-section lg:self-start">
           <Button variant="text" size="lg" href={text.href} className="-ml-4 whitespace-nowrap">
             {text.button}
           </Button>

@@ -44,7 +44,8 @@ export function AiContent({ locale }: { locale: Locale }) {
           </h2>
           <p className="text-body mb-section">{text.text}</p>
           {/* Стрілка дивиться на зображення лише від lg, де вони ліворуч; нижче lg вони над текстом, тож стрілка стандартна. */}
-          <div className="flex">
+          {/* До `lg` кнопка остання: відʼємний відступ гасить її прозорі поля, щоб низ секції був рівно `section`. */}
+          <div className="flex max-md:-mb-3 md:max-lg:-mb-4">
             <Button
               variant="text"
               size="lg"

@@ -20,10 +20,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Hero locale={locale} />
       <Services locale={locale} />
       <RibbonStrip locale={locale} />
-      <About locale={locale} />
       {showWorks && <Works locale={locale} />}
       <AiContent locale={locale} />
       {showTestimonials && <Testimonials locale={locale} />}
+      <About locale={locale} />
       <Contact locale={locale} />
     </main>
   );

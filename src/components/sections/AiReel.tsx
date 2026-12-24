@@ -11,7 +11,7 @@ const zoom =
  * Медіа секції «ШІ Контент»: беззвучне вертикальне відео на 3 с (грає один раз і зупиняється на останньому кадрі) із кнопкою паузи
  * (WCAG 2.2.2) і статичний кадр поруч. Поки відео не грає, видно постер.
  * При зменшенні руху відео не запускається, кнопка прихована.
- * Клік по кадрах веде за `href` (посилання для миші, `tabIndex={-1}`);
+ * Клік по кадрах веде за `href`, якщо він є (посилання для миші, `tabIndex={-1}`);
  * кнопка паузи стоїть поза посиланням: інтерактивні елементи не вкладаються.
  */
 export function AiReel({
@@ -26,7 +26,8 @@ export function AiReel({
   pauseLabel,
   playLabel,
 }: {
-  href: string;
+  /** Адреса сторінки; без неї кадри не клікаються. */
+  href?: string;
   /** Підпис посилання для скрінрідера (видимий лише йому). */
   linkLabel: string;
   poster: StaticImageData;
@@ -66,41 +67,49 @@ export function AiReel({
     }
   };
 
+  // Збільшується вся композиція разом: окремо кадри зсувалися один відносно одного й давали смугу на стику.
+  const frames = (
+    <div className={`grid grid-cols-7 will-change-transform ${href ? zoom : ""}`}>
+      <Image
+        src={still}
+        alt={stillAlt}
+        sizes="(min-width: 1024px) 12vw, 28vw"
+        className="col-span-4 col-start-1 row-span-3 row-start-1 aspect-reel h-auto w-full object-cover"
+      />
+      <div className="relative z-10 col-span-4 col-start-4 row-span-3 row-start-3">
+        <video
+          ref={video}
+          poster={poster.src}
+          muted
+          playsInline
+          onEnded={() => setPlaying(false)}
+          preload="metadata"
+          role="img"
+          aria-label={label}
+          className="aspect-reel h-auto w-full object-cover"
+        >
+          <source src={webm} type="video/webm" />
+          <source src={mp4} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+
   return (
     // Сітка з 7 колонок: статичний кадр займає колонки 1-4 і три рядки, відео
     // колонки 4-7 і рядки 3-5. Однакові розміри, тому лівий верхній кут відео
     // лягає на нижню третину й праву чверть статичного кадру.
     <div className="relative isolate w-5/8 max-lg:mx-auto lg:ml-auto lg:w-6/11">
-      <Link href={href} tabIndex={-1} className="group relative block">
-        {/* Збільшується вся композиція разом: окремо кадри зсувалися один відносно одного й давали смугу на стику. */}
-        <div className={`grid grid-cols-7 will-change-transform ${zoom}`}>
-          <Image
-            src={still}
-            alt={stillAlt}
-            sizes="(min-width: 1024px) 12vw, 28vw"
-            className="col-span-4 col-start-1 row-span-3 row-start-1 aspect-reel h-auto w-full object-cover"
-          />
-          <div className="relative z-10 col-span-4 col-start-4 row-span-3 row-start-3">
-            <video
-              ref={video}
-              poster={poster.src}
-              muted
-              playsInline
-              onEnded={() => setPlaying(false)}
-              preload="metadata"
-              role="img"
-              aria-label={label}
-              className="aspect-reel h-auto w-full object-cover"
-            >
-              <source src={webm} type="video/webm" />
-              <source src={mp4} type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        {/* Зона наведення: на 24 px (від 1024 на 32 px з боків) ширша за кадри, не додає розмірів. */}
-        <span aria-hidden="true" className="absolute -inset-6 lg:-inset-x-8 lg:inset-y-0" />
-        <span className="sr-only">{linkLabel}</span>
-      </Link>
+      {href ? (
+        <Link href={href} tabIndex={-1} className="group relative block">
+          {frames}
+          {/* Зона наведення: на 24 px (від 1024 на 32 px з боків) ширша за кадри, не додає розмірів. */}
+          <span aria-hidden="true" className="absolute -inset-6 lg:-inset-x-8 lg:inset-y-0" />
+          <span className="sr-only">{linkLabel}</span>
+        </Link>
+      ) : (
+        frames
+      )}
       <button
         type="button"
         aria-label={playing ? pauseLabel : playLabel}

@@ -30,6 +30,9 @@ export const socialLinks = [
   { label: "Behance", href: "https://www.behance.net/1f2583ab" },
 ] as const;
 
+/** Чи готові сторінки `/works` і `/ai-content`. Доки `false`, кнопки «Переглянути роботи» вимкнені. */
+export const workPagesReady: boolean = false;
+
 // Сторінок напрямів ще немає, тому пункти меню ведуть на якорі секцій.
 export const content = {
   uk: {
@@ -106,6 +109,7 @@ export const content = {
       miorraAlt: "Вебсервіс Miorra на планшеті",
       renofixAlt: "Мобільний застосунок RenoFix на телефоні",
       href: "/works",
+      buttonReason: "Сторінка з роботами ще готується.",
     },
     aiContent: {
       title: "ШІ Контент",
@@ -116,6 +120,7 @@ export const content = {
       pauseLabel: "Зупинити відео",
       playLabel: "Запустити відео",
       href: "/ai-content",
+      buttonReason: "Сторінка з роботами ще готується.",
     },
     contact: {
       title: "Розкажіть про проєкт",
@@ -242,6 +247,7 @@ export const content = {
       miorraAlt: "The Miorra web service on a tablet",
       renofixAlt: "The RenoFix mobile app on a phone",
       href: "/en/works",
+      buttonReason: "The work page is still in progress.",
     },
     aiContent: {
       title: "AI Content",
@@ -252,6 +258,7 @@ export const content = {
       pauseLabel: "Pause video",
       playLabel: "Play video",
       href: "/en/ai-content",
+      buttonReason: "The work page is still in progress.",
     },
     contact: {
       title: "Tell me about your project",
@@ -378,6 +385,7 @@ export const content = {
       miorraAlt: "Der Webservice Miorra auf einem Tablet",
       renofixAlt: "Die mobile App RenoFix auf einem Smartphone",
       href: "/de/works",
+      buttonReason: "Die Seite mit den Arbeiten ist in Vorbereitung.",
     },
     aiContent: {
       title: "KI-Content",
@@ -388,6 +396,7 @@ export const content = {
       pauseLabel: "Video anhalten",
       playLabel: "Video abspielen",
       href: "/de/ai-content",
+      buttonReason: "Die Seite mit den Arbeiten ist in Vorbereitung.",
     },
     contact: {
       title: "Erzählen Sie mir von Ihrem Projekt",

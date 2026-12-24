@@ -1,6 +1,6 @@
 import characterPoster from "@/assets/ai-3d-poster.webp";
 import fashionPoster from "@/assets/ai-fashion-poster.webp";
-import { content, type Locale } from "@/app/content";
+import { content, workPagesReady, type Locale } from "@/app/content";
 import { Button } from "@/components/Button/Button";
 import { AiReel } from "./AiReel";
 
@@ -25,7 +25,7 @@ export function AiContent({ locale }: { locale: Locale }) {
       <div className="mx-auto flex max-w-page flex-col gap-section lg:grid lg:grid-cols-12 lg:gap-x-0">
         <div className="lg:col-span-7 lg:self-start lg:pr-split">
           <AiReel
-            href={text.href}
+            href={workPagesReady ? text.href : undefined}
             linkLabel={text.button}
             poster={fashionPoster}
             mp4="/video/ai-fashion.mp4"
@@ -44,22 +44,27 @@ export function AiContent({ locale }: { locale: Locale }) {
           </h2>
           <p className="text-body mb-section">{text.text}</p>
           {/* Стрілка дивиться на зображення лише від lg, де вони ліворуч; нижче lg вони над текстом, тож стрілка стандартна. */}
-          {/* До `lg` кнопка остання: відʼємний відступ гасить її прозорі поля, щоб низ секції був рівно `section`. */}
-          <div className="flex max-md:-mb-3 md:max-lg:-mb-4">
+          <div className="lg:hidden">
             <Button
               variant="text"
               size="lg"
               href={text.href}
-              className="-ml-4 whitespace-nowrap lg:hidden"
+              disabled={!workPagesReady}
+              disabledReason={text.buttonReason}
+              className="-ml-4 whitespace-nowrap"
             >
               {text.button}
             </Button>
+          </div>
+          <div className="max-lg:hidden">
             <Button
               variant="text"
               size="lg"
               href={text.href}
+              disabled={!workPagesReady}
+              disabledReason={text.buttonReason}
               arrowDirection="left"
-              className="-ml-4 whitespace-nowrap max-lg:hidden"
+              className="-ml-4 whitespace-nowrap"
             >
               {text.button}
             </Button>
